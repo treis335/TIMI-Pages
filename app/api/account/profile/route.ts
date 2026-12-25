@@ -75,7 +75,7 @@ export async function PATCH(request: Request) {
     const profile = await getOrClaimProfile(user);
     if (!profile) return NextResponse.json({ error: "Ainda não existe uma página ativa associada a este email." }, { status: 404 });
 
-    const base = process.env.TIMI_SUPABASE_URL?.replace(/\\/$/, "");
+    const base = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
     const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
     if (!base || !key) throw new Error("Missing server configuration");
     const query = new URLSearchParams({ id: `eq.${String(profile.id)}`, owner_user_id: `eq.${user.id}`, select: "id,order_id,slug,name,bio,whatsapp,city,photo_url,active,expires_at" });
