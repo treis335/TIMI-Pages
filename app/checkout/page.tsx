@@ -11,7 +11,7 @@ export default function CheckoutPage() {
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
   const [done,setDone] = useState(false);
-  const set = (key:keyof typeof form,value:string|boolean) => setForm(old=>({...old,[key]:value}));
+  const set = <K extends keyof typeof form,>(key:K,value:typeof form[K]) => setForm(old=>({...old,[key]:value}));
 
   async function submit(e:React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setError("");
