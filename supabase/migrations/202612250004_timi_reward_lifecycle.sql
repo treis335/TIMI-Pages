@@ -1,8 +1,51 @@
 -- Separate the quoted checkout amount from money actually received.
 -- A future payment integration must set purchase_amount_cents only after settlement.
 alter table public.timi_orders
+  add column if not exists referred_by_order_id uuid references public.timi_orders(id) on delete set null,
   add column if not exists quoted_amount_cents integer
     check (quoted_amount_cents is null or quoted_amount_cents in (5000, 10000));
+
+
+-- Preserve the exact referring account at request time, even if its public page expires later.
+create or replace function private.timi_create_direct_referral_reward()
+returns trigger
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $
+declare
+  referring_order_id uuid;
+begin
+  if old.payment_confirmed_at is null
+     and new.payment_confirmed_at is not null
+     and new.referred_by_slug is not null
+     and new.referred_by_order_id is not null
+     and new.purchase_amount_cents = 5000
+  then
+    select id
+      into referring_order_id
+      from public.timi_orders
+     where id = new.referred_by_order_id
+       and lower(email) <> lower(new.email)
+     limit 1;
+
+    if referring_order_id is not null then
+      insert into public.timi_referral_rewards (
+        referred_order_id, referrer_order_id, referrer_slug,
+        amount_cents, available_at
+      )
+      values (
+        new.id, referring_order_id, new.referred_by_slug,
+        2000, now() + interval '14 days'
+      )
+      on conflict (referred_order_id) do nothing;
+    end if;
+  end if;
+  return new;
+end;
+$;
+
+revoke all on function private.timi_create_direct_referral_reward() from public, anon, authenticated;
 
 -- Release eligible rewards through a trusted scheduled call, never from a public client.
 create or replace function private.timi_release_matured_rewards()
