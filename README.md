@@ -16,14 +16,15 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 
 ## Configuração independente
 Configurar apenas as variáveis em `TIMI-ENV.example`. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
-Aplicar `supabase/migrations/202612250001_timi_pages.sql` num projeto Supabase exclusivo do TIMI Pages.
+Aplicar por ordem as migrations `supabase/migrations/202612250001_timi_pages.sql` e `supabase/migrations/202612250002_timi_referrals.sql` num projeto Supabase exclusivo do TIMI Pages.
 A chave `TIMI_SUPABASE_SERVICE_ROLE_KEY` é exclusivamente server-side e nunca deve ser exposta no browser.
 
 ## Rotas
 - `/` — apresentação comercial.
 - `/checkout` — formulário para pedir uma página, sem pagamento.
 - `/demo` — demonstração de perfil.
-- `/p/[slug]` — página pública de um perfil ativo.
+- `/p/[slug]` — página pública de um perfil ativo, com convite para outros promotores criarem a sua página.
+- Os pedidos iniciados a partir de uma página pública guardam o slug do promotor que fez a recomendação (`referred_by_slug`).
 
 ## Fora de âmbito nesta fase
 - Checkout, Stripe, pagamentos crypto, carteiras e webhooks.
