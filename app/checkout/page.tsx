@@ -66,11 +66,11 @@ export default function CheckoutPage() {
         </form>
         <aside style={{background:"#142019",border:"1px solid #a8f36b40",borderRadius:14,padding:23,color:"#f2f6f3"}}>
           <div style={{fontSize:10,color:"#a8f36b",fontWeight:800,letterSpacing:1.5}}>A TUA PÁGINA</div>
-          <div style={{font:"800 44px Manrope",letterSpacing:-2,marginTop:10}}>29 €</div>
-          <div style={{fontSize:12,color:"#a9b6ad"}}>Preço previsto · 12 meses</div>
+          <div style={{font:"800 44px Manrope",letterSpacing:-2,marginTop:10}}>{price} €</div>
+          <div style={{fontSize:12,color:"#a9b6ad"}}>{referral ? "Preço especial com referência · 12 meses" : "Preço direto · 12 meses"}</div>
           <div style={{height:1,background:"#ffffff20",margin:"22px 0"}}/>
           {["Página pessoal personalizada","Alojamento durante 12 meses","Design para telemóvel e computador","Link pessoal para partilhar"].map(x=><div key={x} style={{display:"flex",gap:9,alignItems:"center",fontSize:11,margin:"13px 0"}}><Check size={15} color="#a8f36b"/>{x}</div>)}
-          <div style={{display:"flex",gap:9,marginTop:23,paddingTop:17,borderTop:"1px solid #ffffff20",fontSize:11,lineHeight:1.6}}><ShieldCheck size={18} color="#a8f36b"/><span>Renovação prevista: 29 € por mais 12 meses.</span></div>
+          <div style={{display:"flex",gap:9,marginTop:23,paddingTop:17,borderTop:"1px solid #ffffff20",fontSize:11,lineHeight:1.6}}><ShieldCheck size={18} color="#a8f36b"/><span>Recomendação direta: 20 € acumulados em saldo por cada compra validada.</span></div>
           <p style={{fontSize:10,lineHeight:1.6,color:"#a9b6ad",margin:"18px 0 0"}}>O preço e as condições serão confirmados antes de qualquer pagamento.</p>
         </aside>
       </div>
