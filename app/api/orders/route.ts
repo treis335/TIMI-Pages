@@ -10,6 +10,31 @@ function text(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+async function readLimited(request: Request, maxBytes: number): Promise<string> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error("BODY_TOO_LARGE");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(bytes);
+}
+
 export async function POST(request: Request) {
   const url = process.env.TIMI_SUPABASE_URL;
   const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
@@ -40,7 +65,8 @@ export async function POST(request: Request) {
   try {
     const clientIp = request.headers.get("x-real-ip")
       || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-      || "unknown";
+      || (process.env.NODE_ENV === "production" ? "" : "local-development");
+    if (!clientIp) return json({ error: "Não foi possível validar a origem do pedido." }, 503);
     const fingerprint = createHmac("sha256", rateLimitSecret).update(clientIp).digest("hex");
     const rateLimit = await fetch(`${url}/rest/v1/rpc/timi_consume_order_rate_limit`, {
       method: "POST",
@@ -58,10 +84,7 @@ export async function POST(request: Request) {
       return json({ error: "Atingiste o limite de pedidos. Tenta novamente mais tarde." }, 429);
     }
 
-    const raw = await request.text();
-    if (new TextEncoder().encode(raw).byteLength > 8192) {
-      return json({ error: "O pedido excede o tamanho permitido." }, 413);
-    }
+    const raw = await readLimited(request, 8192);
 
     const body: unknown = JSON.parse(raw);
     if (!body || typeof body !== "object" || Array.isArray(body)) {
@@ -172,6 +195,7 @@ export async function POST(request: Request) {
 
     return json({ ok: true }, 201);
   } catch (error) {
+    if (error instanceof Error && error.message === "BODY_TOO_LARGE") return json({ error: "O pedido excede o tamanho permitido." }, 413);
     if (error instanceof SyntaxError) return json({ error: "O conteúdo do pedido não é válido." }, 400);
     if (error instanceof Error && error.name === "TimeoutError") {
       return json({ error: "O serviço demorou demasiado tempo. Tenta novamente." }, 504);
