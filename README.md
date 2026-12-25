@@ -19,7 +19,7 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 
 ## Configuração independente
 Configurar apenas as variáveis em `TIMI-ENV.example`. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
-Aplicar por ordem as migrations `202612250001` a `202612250009` em `supabase/migrations/` num projeto Supabase exclusivo do TIMI Pages.
+Aplicar por ordem as migrations `202612250001` a `202612250010` em `supabase/migrations/` num projeto Supabase exclusivo do TIMI Pages.
 A chave `TIMI_SUPABASE_SERVICE_ROLE_KEY` é exclusivamente server-side e nunca deve ser exposta no browser.
 Definir `TIMI_ADMIN_SECRET` com uma palavra-passe longa e aleatória; a sessão administrativa é guardada num cookie HttpOnly, Secure em produção e SameSite=Strict.
 
