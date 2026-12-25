@@ -20,15 +20,22 @@ export async function POST(request: Request) {
     const city = String(body.city ?? "").trim().slice(0, 80);
     const photo = String(body.photoUrl ?? "").trim().slice(0, 500);
     const consent = body.consent === true;
-    const referredBy = typeof body.referredBy === "string" && /^[a-z0-9-]{2,60}$/i.test(body.referredBy) ? body.referredBy.toLowerCase() : null;
+    let referredBy = typeof body.referredBy === "string" && /^[a-z0-9-]{2,60}$/i.test(body.referredBy) ? body.referredBy.toLowerCase() : null;
 
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !whatsapp || !bio || !consent) {
       return NextResponse.json({ error: "Confirma os campos obrigatórios e o consentimento." }, { status: 400 });
     }
     if (photo && !/^https:\/\//i.test(photo)) return NextResponse.json({ error: "A fotografia tem de usar HTTPS." }, { status: 400 });
 
-    const id = randomUUID();
     const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" };
+    if (referredBy) {
+      const lookup = new URLSearchParams({ select: "slug", slug: `eq.${referredBy}`, active: "eq.true", expires_at: `gt.${new Date().toISOString()}`, limit: "1" });
+      const profile = await fetch(`${url}/rest/v1/timi_profiles?${lookup}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store" });
+      if (!profile.ok) throw new Error("Não foi possível validar o link de recomendação.");
+      const matches = await profile.json();
+      if (!Array.isArray(matches) || matches.length === 0) referredBy = null;
+    }
+    const id = randomUUID();
     const saved = await fetch(`${url}/rest/v1/timi_orders`, {
       method: "POST", headers,
       body: JSON.stringify({ id, name, email, whatsapp, bio, city: city || null, photo_url: photo || null, status: "request_received", referred_by_slug: referredBy, consent_at: new Date().toISOString() }),
