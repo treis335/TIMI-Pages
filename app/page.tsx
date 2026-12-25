@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, Check, ChevronDown, Globe2, LayoutTemplate, MessageCircle, ShieldCheck, Sparkles, Zap } from "lucide-react";
 
 const benefits = [
+  { icon: Sparkles, title: "Recomenda e acumula saldo", text: "Cada representante tem um link próprio. Uma recomendação direta que resulte numa compra validada acumula 20 € em saldo." },
   { icon: LayoutTemplate, title: "A tua página, com a tua identidade", text: "Apresenta-te, explica o que partilhas e dá às pessoas um ponto de contacto claro." },
   { icon: MessageCircle, title: "Contactos num só lugar", text: "Facilita pedidos de informação através dos teus canais de contacto." },
   { icon: Globe2, title: "Sempre pronta a partilhar", text: "Um endereço simples para colocares na bio, enviares por mensagem ou partilhares nas redes." },
@@ -66,12 +67,12 @@ export default function Home() {
     </div></section>
 
     <section className="price-section wrap" id="preco">
-      <div className="price-copy"><div className="eyebrow"><Sparkles size={14}/> PREÇO SIMPLES E TRANSPARENTE</div><h2>A tua página.<br/><em>Sem mensalidades.</em></h2><p>Uma página pessoal, pronta a apresentar-te e a facilitar novos contactos. Sem mensalidades.</p><div className="price-includes"><span><Check/> Página pessoal personalizada</span><span><Check/> Alojamento e manutenção técnica durante 12 meses</span><span><Check/> Design adaptado a telemóvel e computador</span><span><Check/> Endereço para partilhares</span></div></div>
-      <div className="price-card"><div className="price-label">12 MESES · PAGAMENTO ÚNICO</div><div className="price"><span>€</span>29<small> / 12 meses</small></div><p>Preço previsto para o serviço completo durante 12 meses.</p><div className="price-rule"/><div className="renewal"><ShieldCheck size={18}/><span>Renovação anual: <b>29 €</b><small>A renovação será opcional quando o serviço estiver ativo.</small></span></div><a className="button button-primary button-wide" href="/checkout">Pedir a minha página <ArrowRight size={18}/></a><small className="secure-note">Pré-lançamento: o formulário é gratuito e não cobra nada. Confirmaremos preço, condições e disponibilidade antes de qualquer pagamento ou publicação.</small></div>
+      <div className="price-copy"><div className="eyebrow"><Sparkles size={14}/> PREÇO SIMPLES E TRANSPARENTE</div><h2>A tua página.<br/><em>Sem mensalidades.</em></h2><p>Uma ferramenta profissional para apresentar a oportunidade, captar contactos e partilhar a tua presença online. Recomenda diretamente e acumula saldo.</p><div className="price-includes"><span><Check/> Página pessoal personalizada</span><span><Check/> Alojamento e manutenção técnica durante 12 meses</span><span><Check/> Design adaptado a telemóvel e computador</span><span><Check/> Endereço para partilhares</span></div></div>
+      <div className="price-card"><div className="price-label">12 MESES · PAGAMENTO ÚNICO</div><div className="price"><span>€</span>100<small> / 12 meses</small></div><p>Preço direto. Com um link de recomendação válido, pagas apenas 50 €.</p><div className="price-rule"/><div className="renewal"><ShieldCheck size={18}/><span>Recomenda diretamente: <b>ganha 20 €</b><small>Saldo em euros por cada compra referenciada e validada. Sem níveis nem comissões em cadeia.</small></span></div><a className="button button-primary button-wide" href="/checkout">Pedir a minha página <ArrowRight size={18}/></a><small className="secure-note">Pré-lançamento: o formulário é gratuito e não cobra nada. Confirmaremos preço, condições e disponibilidade antes de qualquer pagamento ou publicação.</small></div>
     </section>
 
     <section className="faq-section" id="duvidas"><div className="wrap faq-layout"><div><div className="eyebrow">AINDA TENS DÚVIDAS?</div><h2>Respostas diretas.<br/><em>Sem surpresas.</em></h2></div><div className="faq-list">
-      <details><summary>O pagamento é mensal? <ChevronDown size={18}/></summary><p>Não. O preço previsto é 29 € por 12 meses, pago uma única vez quando o serviço estiver ativo. Neste momento só estamos a recolher pedidos de interesse — não há cobrança.</p></details>
+      <details><summary>O pagamento é mensal? <ChevronDown size={18}/></summary><p>Não. O preço direto previsto é 100 € por 12 meses. Através de um link de recomendação válido, o preço é 50 €. Nesta fase não há cobrança.</p></details>
       <details><summary>O que preciso de enviar? <ChevronDown size={18}/></summary><p>Os dados básicos para personalizar a página: nome, apresentação, fotografia (opcional) e contactos. Os detalhes serão confirmados no processo de adesão.</p></details>
       <details><summary>Quando tenho de pagar? <ChevronDown size={18}/></summary><p>Não tens de pagar agora. Primeiro recolhemos o teu pedido e, quando a adesão estiver disponível, confirmamos contigo o preço e as condições. Só avançamos com a tua autorização.</p></details>
       <details><summary>Posso abrir a página no telemóvel? <ChevronDown size={18}/></summary><p>Sim. O design adapta-se a telemóveis, tablets e computadores.</p></details>
@@ -79,6 +80,6 @@ export default function Home() {
     </div></div></section>
 
     <section className="last-cta"><div className="wrap last-cta-inner"><div><div className="eyebrow">O PRÓXIMO PASSO É TEU</div><h2>Gostaste do modelo?<br/><em>Vamos preparar a tua página.</em></h2><p>Deixa os teus dados. É gratuito nesta fase e não ficas obrigado a avançar.</p></div><div className="last-cta-actions"><a className="button button-primary" href="/checkout">Quero a minha página <ArrowRight size={18}/></a><a className="text-link" href="/demo">Voltar a ver o modelo</a></div></div></section><footer className="footer"><div className="wrap footer-inner"><Brand/><span>Uma presença digital mais simples.</span><small>© {new Date().getFullYear()} TIMI Pages · Serviço independente.</small></div></footer>
-    <div className="mobile-sticky-cta"><a href="/checkout">Quero a minha página · 29 € <ArrowRight size={17}/></a></div>
+    <div className="mobile-sticky-cta"><a href="/checkout">Quero a minha página · desde 50 € <ArrowRight size={17}/></a></div>
   </main>;
 }
