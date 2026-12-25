@@ -1,19 +1,22 @@
 # TIMI Pages
 
-Landing page comercial e demonstração de páginas pessoais para promotores.
+Produto independente para criação e alojamento de páginas pessoais para promotores.
 
-## Desenvolvimento
+## Oferta
+- 29 € pagamento único por 12 meses.
+- Renovação opcional: 29 € por mais 12 meses.
+- Página individual com nome, apresentação, fotografia opcional e WhatsApp.
+- Publicação automática após confirmação do pagamento.
 
-```bash
-npm install
-npm run dev
-```
+## Configuração independente
+Configurar as variáveis de ambiente em `TIMI-ENV.example`. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
+Aplicar `supabase/migrations/202612250001_timi_pages.sql` no projeto Supabase exclusivo do TIMI Pages.
+Criar no Stripe exclusivo do TIMI Pages um webhook para `/api/webhooks/stripe` com o evento `checkout.session.completed`.
 
 ## Rotas
-- `/` — apresentação do serviço e oferta anual.
-- `/demo` — demonstração ilustrativa com dados fictícios.\n- `/p/alex-exemplo` — exemplo de página pública individual por slug.
+- `/` — apresentação comercial.
+- `/checkout` — dados do promotor e pagamento.
+- `/sucesso` — confirmação da encomenda.
+- `/p/[slug]` — página pública do promotor.
 
-## Estado atual
-Esta versão é uma interface inicial. Não inclui checkout, autenticação, base de dados, publicação automática de páginas, gestão de validade ou recolha de leads. O botão de adesão encaminha para contacto por email até serem definidos o processo de pagamento e os dados de operação.
-
-TIMI Pages é apresentado como serviço independente. A utilização de marcas, logótipos, imagens e materiais de terceiros depende das respetivas autorizações.
+O checkout e a publicação automática ficam ativos após configurar as credenciais independentes.
