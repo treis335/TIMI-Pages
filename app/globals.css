@@ -187,3 +187,6 @@ button,input,textarea,select{max-width:100%;font:inherit}
 .footer-legal a{font-size:10px;color:#a8f36b}
 .footer-legal a:hover{text-decoration:underline}
 @media(max-width:800px){.legal-card{margin:25px auto 45px}.footer-legal{order:3;width:100%;padding-bottom:4px}}
+
+.public-profile-avatar{overflow:hidden}
+.public-profile-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
