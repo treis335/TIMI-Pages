@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, ShieldCheck } from "lucide-react";
 
@@ -8,6 +8,9 @@ const label: React.CSSProperties = { display:"grid", gap:8, color:"#26372b", fon
 
 export default function CheckoutPage() {
   const [form,setForm] = useState({name:"",email:"",whatsapp:"",bio:"",city:"",photoUrl:"",consent:false});
+  const [referral,setReferral] = useState("");
+  useEffect(() => { setReferral(new URLSearchParams(window.location.search).get("ref") || ""); }, []);
+  const price = referral ? 50 : 100;
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
   const [done,setDone] = useState(false);
@@ -16,7 +19,7 @@ export default function CheckoutPage() {
   async function submit(e:React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setError("");
     try {
-      const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,referredBy:new URLSearchParams(window.location.search).get("ref")||null})});
+      const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,referredBy:referral||null})});
       const d=await r.json();
       if(!r.ok) throw new Error(d.error||"Não foi possível registar o pedido.");
       setDone(true);
