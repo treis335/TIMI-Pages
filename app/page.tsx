@@ -49,7 +49,7 @@ export default function Home() {
           </div>
         </div>
         <div className="float-note"><span className="float-check"><Check size={15}/></span><div><b>O teu espaço online</b><small>Um link fácil de partilhar.</small></div></div><a className="button button-primary model-button" href="/demo">Explorar o modelo completo <ArrowRight size={17}/></a>
-        <a className="button button-primary" href="/demo">Ver este modelo por dentro <ArrowRight size={17}/></a>
+        
       </div>
       <a className="scroll-cue" href="#vantagens"><ArrowDown size={15}/> DESCOBRE COMO FUNCIONA</a>
     </section>
