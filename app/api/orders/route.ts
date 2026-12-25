@@ -20,6 +20,7 @@ export async function POST(request: Request) {
     const city = String(body.city ?? "").trim().slice(0, 80);
     const photo = String(body.photoUrl ?? "").trim().slice(0, 500);
     const consent = body.consent === true;
+    const referredBy = typeof body.referredBy === "string" && /^[a-z0-9-]{2,60}$/i.test(body.referredBy) ? body.referredBy.toLowerCase() : null;
 
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !whatsapp || !bio || !consent) {
       return NextResponse.json({ error: "Confirma os campos obrigatórios e o consentimento." }, { status: 400 });
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" };
     const saved = await fetch(`${url}/rest/v1/timi_orders`, {
       method: "POST", headers,
-      body: JSON.stringify({ id, name, email, whatsapp, bio, city: city || null, photo_url: photo || null, status: "request_received", consent_at: new Date().toISOString() }),
+      body: JSON.stringify({ id, name, email, whatsapp, bio, city: city || null, photo_url: photo || null, status: "request_received", referred_by_slug: referredBy, consent_at: new Date().toISOString() }),
       cache: "no-store",
     });
     if (!saved.ok) {
