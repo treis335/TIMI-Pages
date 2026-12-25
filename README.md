@@ -27,8 +27,9 @@ A chave `TIMI_SUPABASE_SERVICE_ROLE_KEY` é exclusivamente server-side e nunca d
 - `/demo` — demonstração de perfil.
 - `/p/[slug]` — página pública de um perfil ativo, com convite para outros promotores criarem a sua página.
 - `/privacidade` e `/termos` — informação preliminar, a completar com a identificação legal, contactos, fornecedores e condições finais antes do lançamento.
+- `/api/referrals/validate` — valida no servidor os links de recomendação antes de apresentar o preço reduzido.
 - `/robots.txt` e `/sitemap.xml` — regras de indexação e páginas públicas.
-- Os pedidos iniciados a partir de uma página pública guardam o slug do promotor que fez a recomendação (`referred_by_slug`).
+- Os pedidos iniciados a partir de uma página pública guardam o slug e o ID do pedido do promotor que fez a recomendação (`referred_by_slug` e `referred_by_order_id`). O preço apresentado fica em `quoted_amount_cents`; nunca é tratado como pagamento recebido.
 - A migration `202612250003_timi_direct_referral_rewards.sql` cria um registo privado de recompensas em euros, apenas para referências diretas. A recompensa de 20 € é criada após confirmação explícita do pagamento de uma encomenda referenciada de 50 €, fica pendente durante 14 dias e não permite comissões em cadeia.
 - O registo de recompensas é privado e não existe ainda painel de saldo nem mecanismo de levantamento.
 
