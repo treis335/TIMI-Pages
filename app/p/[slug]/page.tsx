@@ -5,6 +5,11 @@ import { ArrowLeft, ArrowRight, MessageCircle, Zap, Globe2 } from "lucide-react"
 
 export const dynamic = "force-dynamic";
 type Profile = { name:string; slug:string; bio:string; whatsapp:string; city:string|null; photo_url:string|null; expires_at:string; active:boolean };
+function safePhoto(value:string|null):string|null {
+ if(!value)return null;
+ try { const parsed=new URL(value); return parsed.protocol==="https:"&&!parsed.username&&!parsed.password?parsed.toString():null; }
+ catch { return null; }
+}
 const demo:Profile = { name:"Alex",slug:"alex-exemplo",bio:"Gosto de conhecer pessoas e partilhar soluções e projetos que possam ser interessantes para o dia a dia.",whatsapp:"",city:"Perfil de demonstração",photo_url:null,expires_at:"2099-01-01T00:00:00.000Z",active:true };
 
 async function getProfile(slug:string):Promise<Profile|null>{
@@ -22,11 +27,11 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 }
 export default async function PublicProfilePage({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const p=await getProfile(slug);if(!p)notFound();
- const demoMode=slug==="alex-exemplo";const initials=p.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();const phone=p.whatsapp.replace(/[^\d+]/g,"").replace(/^\+/,"");
+ const demoMode=slug==="alex-exemplo";const photoUrl=safePhoto(p.photo_url);const initials=p.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();const phone=p.whatsapp.replace(/[^\d+]/g,"").replace(/^\+/,"");
  return <main className="public-profile-page">
   <header className="public-profile-nav"><Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link><Link href="/" className="back-link"><ArrowLeft size={16}/> TIMI Pages</Link></header>
   <section className="public-profile-card"><div className="public-profile-cover"><span className="public-profile-orbit public-profile-orbit-one"/><span className="public-profile-orbit public-profile-orbit-two"/>{demoMode&&<span className="public-profile-demo-label">EXEMPLO ILUSTRATIVO</span>}</div>
-   <div className="public-profile-content"><div className="public-profile-avatar" style={p.photo_url?{backgroundImage:`url("${p.photo_url}")`,backgroundSize:"cover",backgroundPosition:"center",color:"transparent"}:undefined}>{initials}</div>
+   <div className="public-profile-content"><div className="public-profile-avatar">{photoUrl?<img src={photoUrl} alt={`Fotografia de ${p.name}`} loading="lazy" referrerPolicy="no-referrer"/>:initials}</div>
     <div className="profile-tag">PROMOTOR INDEPENDENTE</div><h1>Olá, sou {p.name}.</h1><p className="public-profile-bio">{p.bio}</p>
     {p.city&&<div className="public-profile-location"><Globe2 size={15}/>{p.city}</div>}<div className="public-profile-divider"/>
     <div className="public-profile-info"><span className="feature-icon"><Zap size={18}/></span><div><b>Conhece a proposta</b><small>Coloca as tuas questões e pede mais informação.</small></div><ArrowRight size={17}/></div>
