@@ -21,7 +21,11 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 Configurar apenas as variáveis em `TIMI-ENV.example`. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
 Aplicar por ordem as migrations `202612250001` a `202612250011` em `supabase/migrations/` num projeto Supabase exclusivo do TIMI Pages.
 A chave `TIMI_SUPABASE_SERVICE_ROLE_KEY` é exclusivamente server-side e nunca deve ser exposta no browser.
-Definir `TIMI_ADMIN_SECRET` com uma palavra-passe longa e aleatória; a sessão administrativa é guardada num cookie HttpOnly, Secure em produção e SameSite=Strict.\nConfigurar em Supabase Auth > URL Configuration o Site URL e os Redirect URLs que terminam em `/auth/callback` para cada ambiente (localhost e domínio final). O acesso do representante usa Magic Link por email. Antes do lançamento, configurar SMTP próprio e testar entrega, expiração e utilização única dos links.
+Definir `TIMI_ADMIN_SECRET` com uma palavra-passe longa e aleatória; a sessão administrativa é guardada num cookie HttpOnly, Secure em produção e SameSite=Strict.\nConfigurar em Supabase Auth > URL Configuration o Site URL e os Redirect URLs para cada ambiente. O acesso do representante usa Magic Link por email e PKCE. Atualizar os modelos **Magic link or OTP** e **Confirm sign up** para usarem token hash:
+
+`<a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email">Entrar na TIMI Pages</a>`
+
+No modelo **Confirm sign up**, usar `type=signup` no mesmo URL. Antes do lançamento, configurar SMTP próprio e testar entrega, expiração e utilização única dos links.
 
 ## Rotas
 - `/` — apresentação comercial.
