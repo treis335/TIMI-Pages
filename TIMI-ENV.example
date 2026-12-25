@@ -3,3 +3,4 @@ TIMI_SUPABASE_ANON_KEY=
 TIMI_SUPABASE_SERVICE_ROLE_KEY=
 NEXT_PUBLIC_SITE_URL=
 TIMI_RATE_LIMIT_SECRET=replace-with-a-random-secret-at-least-32-characters
+TIMI_ADMIN_SECRET=replace-with-a-long-random-admin-password
