@@ -7,9 +7,9 @@ const benefits = [
 ];
 
 const steps = [
-  ["01", "Envias o teu pedido", "Indicas os dados que queres apresentar na tua página."],
-  ["02", "Preparamos a estrutura", "Organizamos a tua apresentação e os contactos."],
-  ["03", "Confirmamos os próximos passos", "A ativação e publicação serão disponibilizadas numa fase seguinte."],
+  ["01", "Mostras-nos quem és", "Preenches um formulário curto com os teus dados e contactos."],
+  ["02", "Recebemos o teu pedido", "A equipa analisa a informação e entra em contacto contigo."],
+  ["03", "Preparas o lançamento", "Quando o serviço estiver ativo, confirmas as condições antes de pagar e publicar."],
 ];
 
 function Brand() {
@@ -30,7 +30,7 @@ export default function Home() {
         <h1>A tua atividade.<br/><em>A tua página.</em><br/>O teu próximo contacto.</h1>
         <p className="hero-text">Uma presença digital profissional, simples de partilhar e feita para apresentar quem és, o que fazes e como podem falar contigo.</p>
         <div className="hero-actions"><a className="button button-primary" href="/checkout">Quero a minha página <ArrowRight size={18}/></a><a className="text-link" href="/p/alex-exemplo">Ver página de exemplo <span>↗</span></a></div>
-        <div className="hero-proof"><span><Check size={15}/> Sem mensalidades</span><span><Check size={15}/> Adaptada a telemóvel</span><span><Check size={15}/> Alojamento incluído</span></div>
+        <div className="hero-proof"><span><Check size={15}/> Sem mensalidades</span><span><Check size={15}/> Adaptada a telemóvel</span><span><Check size={15}/> Alojamento previsto por 12 meses</span></div>
       </div>
       <div className="visual-stage" aria-label="Pré-visualização de uma página pessoal">
         <div className="orb orb-one"/><div className="orb orb-two"/>
@@ -60,18 +60,19 @@ export default function Home() {
     </section>
 
     <section className="how-section" id="como-funciona"><div className="wrap how-layout">
-      <div><div className="eyebrow">SEM PROCESSOS COMPLICADOS</div><h2>Da ideia ao teu link<br/><em>em três passos.</em></h2><p className="muted">Tratamos da parte técnica. Tu concentras-te em apresentar a tua atividade.</p><a className="text-link" href="#preco">Começar agora <ArrowRight size={16}/></a></div>
+      <div><div className="eyebrow">SEM PROCESSOS COMPLICADOS</div><h2>Da ideia ao teu link<br/><em>em três passos.</em></h2><p className="muted">Um processo simples, sem editor complicado nem configurações técnicas. Nesta fase, o formulário serve para manifestar interesse — ainda não há cobrança nem publicação.</p><a className="text-link" href="#preco">Pedir a minha página <ArrowRight size={16}/></a></div>
       <div className="steps">{steps.map(([n,title,text])=><div className="step" key={n}><span className="step-number">{n}</span><div><h3>{title}</h3><p>{text}</p></div><Check className="step-check" size={18}/></div>)}</div>
     </div></section>
 
     <section className="price-section wrap" id="preco">
-      <div className="price-copy"><div className="eyebrow"><Sparkles size={14}/> PREÇO SIMPLES E TRANSPARENTE</div><h2>A tua página.<br/><em>Sem mensalidades.</em></h2><p>Uma solução acessível para teres um espaço profissional que podes partilhar sempre que quiseres.</p><div className="price-includes"><span><Check/> Página pessoal personalizada</span><span><Check/> Alojamento e manutenção técnica</span><span><Check/> Design adaptado a telemóvel e computador</span><span><Check/> Endereço para partilhares</span></div></div>
-      <div className="price-card"><div className="price-label">PLANO ANUAL</div><div className="price"><span>€</span>29<small> / 12 meses</small></div><p>Preço previsto para 12 meses. Sem mensalidades.</p><div className="price-rule"/><div className="renewal"><ShieldCheck size={18}/><span>Renovação anual: <b>29 €</b><small>A renovação será opcional quando o serviço estiver ativo.</small></span></div><a className="button button-primary button-wide" href="/checkout">Pedir a minha página <ArrowRight size={18}/></a><small className="secure-note">Serviço independente de criação de páginas. Não é o site oficial da TIMI.</small></div>
+      <div className="price-copy"><div className="eyebrow"><Sparkles size={14}/> PREÇO SIMPLES E TRANSPARENTE</div><h2>A tua página.<br/><em>Sem mensalidades.</em></h2><p>Uma página pessoal, pronta a apresentar-te e a facilitar novos contactos. Sem mensalidades.</p><div className="price-includes"><span><Check/> Página pessoal personalizada</span><span><Check/> Alojamento e manutenção técnica durante 12 meses</span><span><Check/> Design adaptado a telemóvel e computador</span><span><Check/> Endereço para partilhares</span></div></div>
+      <div className="price-card"><div className="price-label">PLANO ANUAL</div><div className="price"><span>€</span>29<small> / 12 meses</small></div><p>Preço previsto para 12 meses. Nesta fase, o pedido é gratuito e não cria qualquer obrigação.</p><div className="price-rule"/><div className="renewal"><ShieldCheck size={18}/><span>Renovação anual: <b>29 €</b><small>A renovação será opcional quando o serviço estiver ativo.</small></span></div><a className="button button-primary button-wide" href="/checkout">Pedir a minha página <ArrowRight size={18}/></a><small className="secure-note">Ainda não estás a comprar. O preço e as condições serão confirmados antes de qualquer pagamento. Serviço independente; não é o site oficial da TIMI.</small></div>
     </section>
 
     <section className="faq-section"><div className="wrap faq-layout"><div><div className="eyebrow">AINDA TENS DÚVIDAS?</div><h2>O essencial,<br/><em>sem letras pequenas.</em></h2></div><div className="faq-list">
-      <details><summary>O pagamento é mensal? <ChevronDown size={18}/></summary><p>Não. O preço previsto é 29 € por 12 meses. Os pagamentos ainda não estão ativos.</p></details>
+      <details><summary>O pagamento é mensal? <ChevronDown size={18}/></summary><p>Não. O preço previsto é 29 € por 12 meses, pago uma única vez quando o serviço estiver ativo. Neste momento só estamos a recolher pedidos de interesse — não há cobrança.</p></details>
       <details><summary>O que preciso de enviar? <ChevronDown size={18}/></summary><p>Os dados básicos para personalizar a página: nome, apresentação, fotografia (opcional) e contactos. Os detalhes serão confirmados no processo de adesão.</p></details>
+      <details><summary>Quando tenho de pagar? <ChevronDown size={18}/></summary><p>Não tens de pagar agora. Primeiro recolhemos o teu pedido e, quando a adesão estiver disponível, confirmamos contigo o preço e as condições. Só avançamos com a tua autorização.</p></details>
       <details><summary>Posso abrir a página no telemóvel? <ChevronDown size={18}/></summary><p>Sim. O design adapta-se a telemóveis, tablets e computadores.</p></details>
       <details><summary>É um serviço oficial da TIMI? <ChevronDown size={18}/></summary><p>Não. TIMI Pages é um serviço independente de criação de páginas para promotores. A utilização de marcas e materiais TIMI depende das respetivas autorizações e regras oficiais.</p></details>
     </div></div></section>
