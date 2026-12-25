@@ -16,7 +16,7 @@ export default function CheckoutPage() {
   async function submit(e:React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setError("");
     try {
-      const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});
+      const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,referredBy:new URLSearchParams(window.location.search).get("ref")||null})});
       const d=await r.json();
       if(!r.ok) throw new Error(d.error||"Não foi possível registar o pedido.");
       setDone(true);
