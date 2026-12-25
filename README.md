@@ -18,7 +18,7 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 
 ## Configuração independente
 Configurar apenas as variáveis em `TIMI-ENV.example`. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
-Aplicar por ordem as migrations `supabase/migrations/202612250001_timi_pages.sql`, `supabase/migrations/202612250002_timi_referrals.sql` e `supabase/migrations/202612250003_timi_direct_referral_rewards.sql` e `supabase/migrations/202612250004_timi_reward_lifecycle.sql` num projeto Supabase exclusivo do TIMI Pages.
+Aplicar por ordem as migrations `supabase/migrations/202612250001_timi_pages.sql`, `supabase/migrations/202612250002_timi_referrals.sql` e `supabase/migrations/202612250003_timi_direct_referral_rewards.sql` e `supabase/migrations/202612250004_timi_reward_lifecycle.sql` e `supabase/migrations/202612250005_timi_order_rate_limit.sql` num projeto Supabase exclusivo do TIMI Pages.
 A chave `TIMI_SUPABASE_SERVICE_ROLE_KEY` é exclusivamente server-side e nunca deve ser exposta no browser.
 
 ## Rotas
@@ -45,13 +45,13 @@ TIMI Pages é um serviço independente e não representa o site oficial da TIMI.
 - `npm run typecheck` — validação TypeScript.
 - `npm run build` — build de produção.
 - GitHub Actions executa estas verificações em cada push para `main` e em pull requests.
-- Aplicar as quatro migrations por ordem num projeto Supabase exclusivo do TIMI Pages.
-- A API de pedidos exige origem same-origin, JSON, campos validados e timeouts de ligação.
+- Aplicar as cinco migrations por ordem num projeto Supabase exclusivo do TIMI Pages.
+- A API de pedidos exige origem same-origin, JSON, campos validados, timeouts e limite de cinco submissões por 15 minutos por origem de rede, com fingerprint HMAC sem guardar o IP bruto.
 - O preço apresentado no pedido é guardado como `quoted_amount_cents`; `purchase_amount_cents` deve ser preenchido apenas quando um pagamento real for confirmado.
 
 ## Bloqueios antes de abrir ao público
 - Criar e configurar um projeto Supabase exclusivo do TIMI Pages; não utilizar o projeto do SiteFácil.
-- Configurar as variáveis do ficheiro `TIMI-ENV.example` no ambiente de produção.
+- Configurar as variáveis do ficheiro `TIMI-ENV.example` no ambiente de produção, incluindo um `TIMI_RATE_LIMIT_SECRET` aleatório com pelo menos 32 caracteres.
 - Completar e validar juridicamente as páginas de privacidade e condições com os dados reais do prestador.
 - Definir e testar o processo de confirmação de pagamentos, cancelamentos/reembolsos e tarefa agendada para libertar recompensas após 14 dias.
 - Testar pedidos, perfis, links de recomendação e fluxos mobile num ambiente de staging.
