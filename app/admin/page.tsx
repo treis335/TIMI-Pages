@@ -26,6 +26,15 @@ export default function AdminPage() {
   }, []);
 
   useEffect(() => {
+    let active = true;
+    fetch("/api/admin/session", { cache: "no-store" })
+      .then(async (response) => response.ok ? response.json() : { authenticated: false })
+      .then((data) => { if (active && data.authenticated) setAuthenticated(true); })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
     if (authenticated) load().catch((e) => setError(e instanceof Error ? e.message : "Erro inesperado."));
   }, [authenticated, load]);
 
