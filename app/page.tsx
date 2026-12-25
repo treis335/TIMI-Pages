@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowDown, ArrowRight, Check, ChevronDown, Globe2, LayoutTemplate, MessageCircle, ShieldCheck, Sparkles, Zap } from "lucide-react";
 
 const benefits = [
@@ -80,7 +81,7 @@ export default function Home() {
       <details><summary>É um serviço oficial da TIMI? <ChevronDown size={18}/></summary><p>Não. TIMI Pages é um serviço independente de criação de páginas para promotores. A utilização de marcas e materiais TIMI depende das respetivas autorizações e regras oficiais.</p></details>
     </div></div></section>
 
-    <section className="last-cta"><div className="wrap last-cta-inner"><div><div className="eyebrow">O PRÓXIMO PASSO É TEU</div><h2>Gostaste do modelo?<br/><em>Vamos preparar a tua página.</em></h2><p>Deixa os teus dados. É gratuito nesta fase e não ficas obrigado a avançar.</p></div><div className="last-cta-actions"><a className="button button-primary" href="/checkout">Quero a minha página <ArrowRight size={18}/></a><a className="text-link" href="/demo">Voltar a ver o modelo</a></div></div></section><footer className="footer"><div className="wrap footer-inner"><Brand/><span>Uma presença digital mais simples.</span><small>© {new Date().getFullYear()} TIMI Pages · Serviço independente.</small></div></footer>
+    <section className="last-cta"><div className="wrap last-cta-inner"><div><div className="eyebrow">O PRÓXIMO PASSO É TEU</div><h2>Gostaste do modelo?<br/><em>Vamos preparar a tua página.</em></h2><p>Deixa os teus dados. É gratuito nesta fase e não ficas obrigado a avançar.</p></div><div className="last-cta-actions"><a className="button button-primary" href="/checkout">Quero a minha página <ArrowRight size={18}/></a><a className="text-link" href="/demo">Voltar a ver o modelo</a></div></div></section><footer className="footer"><div className="wrap footer-inner"><Brand/><span>Uma presença digital mais simples.</span><div className="footer-legal"><Link href="/privacidade">Privacidade</Link><Link href="/termos">Condições</Link></div><small>© {new Date().getFullYear()} TIMI Pages · Serviço independente.</small></div></footer>
     <div className="mobile-sticky-cta"><a href="/checkout">Quero a minha página · desde 50 € <ArrowRight size={17}/></a></div>
   </main>;
 }
