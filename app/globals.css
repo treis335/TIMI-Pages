@@ -154,3 +154,21 @@ button,input,textarea,select{max-width:100%;font:inherit}
   .price-card{padding:19px}
   .public-profile-content,.demo-profile{padding-left:16px;padding-right:16px}
 }
+
+
+/* Product-wide finishing pass */
+.benefit-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.skip-link{position:fixed;z-index:100;top:10px;left:10px;padding:12px 16px;border-radius:8px;background:var(--green);color:#10170e;font-weight:800;font-size:13px;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0)}
+:where(a,button,summary,input,textarea,select):focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.nav-links a,.text-link,.back-link,.footer a{transition:color .18s ease}
+.benefit-card{transition:border-color .2s ease,transform .2s ease}
+.benefit-card:hover{border-color:#a8f36b55;transform:translateY(-3px)}
+.faq-list summary{padding:3px 0}
+.faq-list details[open] summary{color:var(--green)}
+.public-profile-info[href]{border-radius:8px;transition:background .18s ease}
+.public-profile-info[href]:hover{background:#edf3e9}
+@media(max-width:1000px){.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.benefit-grid{grid-template-columns:minmax(0,1fr)}}
+@media(hover:none){.benefit-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.skip-link,.benefit-card,.nav-links a,.text-link,.back-link{transition:none}}
