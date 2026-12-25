@@ -11,7 +11,7 @@ create index if not exists timi_order_rate_limits_window_idx
 alter table private.timi_order_rate_limits enable row level security;
 revoke all on private.timi_order_rate_limits from public, anon, authenticated;
 
-create or replace function private.timi_consume_order_rate_limit(
+create or replace function public.timi_consume_order_rate_limit(
   p_fingerprint text,
   p_limit integer default 5,
   p_window_seconds integer default 900
@@ -52,9 +52,9 @@ begin
 end;
 $rate_limit$;
 
-revoke all on function private.timi_consume_order_rate_limit(text, integer, integer) from public, anon, authenticated;
+revoke all on function public.timi_consume_order_rate_limit(text, integer, integer) from public, anon, authenticated;
 grant usage on schema private to service_role;
-grant execute on function private.timi_consume_order_rate_limit(text, integer, integer) to service_role;
+grant execute on function public.timi_consume_order_rate_limit(text, integer, integer) to service_role;
 
 comment on table private.timi_order_rate_limits is
   'Private rate-limit counters keyed by HMAC-SHA256 fingerprints; raw client IP addresses are never stored.';
