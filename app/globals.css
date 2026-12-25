@@ -117,3 +117,40 @@ button,input,textarea,select{max-width:100%;font:inherit}
   .footer-inner>small{text-align:left;overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* Final mobile polish: viewport, tap targets and safe-area spacing */
+:where(a,button,input,textarea,select,summary){-webkit-tap-highlight-color:transparent}
+:where(a,button){touch-action:manipulation}
+.button,.nav-cta,.mobile-sticky-cta a{min-height:44px}
+.hero h1,.section-heading h2,.how-layout h2,.price-copy h2,.faq-layout h2,.last-cta h2,.demo-convert h2{text-wrap:balance}
+.hero-text,.section-heading>p,.muted,.price-copy>p,.last-cta p{overflow-wrap:break-word}
+@media(max-width:800px){
+  .nav{width:calc(100% - 32px)}
+  .hero-copy,.section-heading,.how-layout,.price-copy,.faq-layout,.last-cta-inner{width:100%}
+  .benefit-card{overflow-wrap:anywhere}
+  .step{gap:14px}
+  .step>div{min-width:0}
+  .step h3,.step p{overflow-wrap:anywhere}
+  .price-includes span{align-items:flex-start;line-height:1.55}
+  .faq-list summary{gap:12px;line-height:1.5}
+  .faq-list summary svg{flex:none}
+  .footer-inner{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  .mobile-sticky-cta{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .demo-bottom{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+  .nav{width:calc(100% - 24px)}
+  .nav-cta{font-size:9px;max-width:52%;padding:8px}
+  .hero h1{font-size:34px;letter-spacing:-1.7px}
+  .hero-actions .button{width:100%;padding:14px 12px;font-size:12px}
+  .hero-actions .text-link{font-size:12px}
+  .visual-stage{height:365px}
+  .browser-top{padding:0 8px;font-size:7px}
+  .profile-content{padding-left:15px;padding-right:15px}
+  .profile-content h3{font-size:20px}
+  .float-note{max-width:185px;bottom:40px}
+  .price{font-size:51px}
+  .price-card{padding:19px}
+  .public-profile-content,.demo-profile{padding-left:16px;padding-right:16px}
+}
