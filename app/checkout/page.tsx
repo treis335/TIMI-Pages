@@ -55,10 +55,10 @@ export default function CheckoutPage() {
             <label style={label}>Pequena apresentação *<textarea required maxLength={450} rows={4} style={{...field,resize:"vertical"}} value={form.bio} onChange={e=>set("bio",e.target.value)} placeholder="Conta brevemente quem és e o que gostas de partilhar."/></label>
             <label style={label}>Localidade<input maxLength={80} style={field} value={form.city} onChange={e=>set("city",e.target.value)} placeholder="Ex.: Lisboa"/></label>
             <label style={label}>Fotografia (link opcional)<input type="url" maxLength={500} style={field} value={form.photoUrl} onChange={e=>set("photoUrl",e.target.value)} placeholder="https://..."/></label>
-            <label style={{display:"flex",alignItems:"flex-start",gap:10,fontSize:11,lineHeight:1.6,color:"#526154",fontWeight:500}}>
+            <div style={{display:"flex",alignItems:"flex-start",gap:10,fontSize:11,lineHeight:1.6,color:"#526154",fontWeight:500}}>
               <input required type="checkbox" checked={form.consent} onChange={e=>set("consent",e.target.checked)} style={{marginTop:3,accentColor:"#5f9846"}}/>
-              Li a <Link href="/privacidade" target="_blank" style={{color:"#477c35",textDecoration:"underline"}}>Política de Privacidade</Link> e autorizo a utilização destes dados para tratar do meu pedido.
-            </label>
+              <span>Li a <Link href="/privacidade" target="_blank" style={{color:"#477c35",textDecoration:"underline"}}>Política de Privacidade</Link> e autorizo a utilização destes dados para tratar do meu pedido.</span>
+            </div>
           </div>
           {error&&<p role="alert" style={{color:"#b42318",fontSize:12,marginTop:16}}>{error}</p>}
           <button disabled={busy} className="button button-primary" style={{width:"100%",marginTop:24,fontSize:14,opacity:busy?0.65:1}}>{busy?"A enviar pedido…":<>Enviar pedido <ArrowRight size={17}/></>}</button>
