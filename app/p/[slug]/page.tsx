@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, MessageCircle, Zap, Globe2 } from "lucide-react";
+import ProfileShare from "./profile-share";
 
 export const dynamic = "force-dynamic";
 type Profile = { name:string; slug:string; bio:string; whatsapp:string; city:string|null; photo_url:string|null; expires_at:string; active:boolean };
@@ -37,6 +38,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
     <div className="public-profile-info"><span className="feature-icon"><Zap size={18}/></span><div><b>Conhece a proposta</b><small>Coloca as tuas questões e pede mais informação.</small></div><ArrowRight size={17}/></div>
     {phone?<a className="public-profile-info" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer"><span className="feature-icon"><MessageCircle size={18}/></span><div><b>Fala comigo no WhatsApp</b><small>Envia-me uma mensagem.</small></div><ArrowRight size={17}/></a>:<div className="public-profile-info"><span className="feature-icon"><MessageCircle size={18}/></span><div><b>Contacto</b><small>Contacta diretamente o promotor.</small></div></div>}
     {phone&&<a className="button button-primary" style={{width:"100%",marginTop:16}} href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer">Entrar em contacto <ArrowRight size={16}/></a>}
+    <ProfileShare path={`/p/${encodeURIComponent(p.slug)}`} name={p.name}/>
     {demoMode&&<p className="public-profile-disclaimer">Perfil de exemplo com dados fictícios. TIMI Pages é um serviço independente e não representa o site oficial da TIMI.</p>}
    </div></section><section style={{width:"min(490px,calc(100% - 32px))",margin:"0 auto 24px",textAlign:"center",padding:"22px 18px",border:"1px solid #a8f36b35",borderRadius:13,background:"#101a14"}}><p style={{font:"700 15px Manrope",margin:"0 0 7px",color:"#f2f6f3"}}>Também queres uma página como esta?</p><p style={{fontSize:11,lineHeight:1.7,color:"#9aa9a1",margin:"0 0 15px"}}>Cria a tua página pessoal e partilha-a com quem quiseres.</p><Link href={demoMode ? "/checkout" : `/checkout?ref=${encodeURIComponent(slug)}`} className="button button-primary">Quero a minha página <ArrowRight size={16}/></Link></section><footer className="public-profile-footer"><span>Uma página criada com</span><Link href="/">TIMI Pages</Link></footer>
  </main>;
