@@ -57,7 +57,7 @@ export default function CheckoutPage() {
             <label style={label}>Fotografia (link opcional)<input type="url" maxLength={500} style={field} value={form.photoUrl} onChange={e=>set("photoUrl",e.target.value)} placeholder="https://..."/></label>
             <label style={{display:"flex",alignItems:"flex-start",gap:10,fontSize:11,lineHeight:1.6,color:"#526154",fontWeight:500}}>
               <input required type="checkbox" checked={form.consent} onChange={e=>set("consent",e.target.checked)} style={{marginTop:3,accentColor:"#5f9846"}}/>
-              Autorizo a utilização destes dados exclusivamente para tratar deste pedido de criação de página.
+              Li a <Link href="/privacidade" target="_blank" style={{color:"#477c35",textDecoration:"underline"}}>Política de Privacidade</Link> e autorizo a utilização destes dados para tratar do meu pedido.
             </label>
           </div>
           {error&&<p role="alert" style={{color:"#b42318",fontSize:12,marginTop:16}}>{error}</p>}
