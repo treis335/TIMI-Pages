@@ -11,7 +11,7 @@ npm run dev
 
 ## Rotas
 - `/` — apresentação do serviço e oferta anual.
-- `/demo` — demonstração ilustrativa com dados fictícios.
+- `/demo` — demonstração ilustrativa com dados fictícios.\n- `/p/alex-exemplo` — exemplo de página pública individual por slug.
 
 ## Estado atual
 Esta versão é uma interface inicial. Não inclui checkout, autenticação, base de dados, publicação automática de páginas, gestão de validade ou recolha de leads. O botão de adesão encaminha para contacto por email até serem definidos o processo de pagamento e os dados de operação.
