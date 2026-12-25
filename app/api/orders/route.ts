@@ -81,6 +81,7 @@ export async function POST(request: Request) {
       "Content-Type": "application/json",
     };
     let verifiedReferral: string | null = null;
+    let verifiedReferralOrderId: string | null = null;
 
     if (referredBy) {
       const lookup = new URLSearchParams({
@@ -120,6 +121,7 @@ export async function POST(request: Request) {
         return json({ error: "Não podes utilizar o teu próprio link de recomendação." }, 400);
       }
       verifiedReferral = referredBy;
+      verifiedReferralOrderId = String(matches[0].order_id);
     }
 
     const saved = await fetch(`${url}/rest/v1/timi_orders`, {
@@ -135,6 +137,7 @@ export async function POST(request: Request) {
         photo_url: photo || null,
         status: "request_received",
         referred_by_slug: verifiedReferral,
+        referred_by_order_id: verifiedReferralOrderId,
         quoted_amount_cents: verifiedReferral ? 5000 : 10000,
         consent_at: new Date().toISOString(),
       }),
