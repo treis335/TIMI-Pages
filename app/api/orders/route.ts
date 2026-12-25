@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 
 export const runtime = "nodejs";
 
@@ -13,7 +13,8 @@ function text(value: unknown, max: number): string {
 export async function POST(request: Request) {
   const url = process.env.TIMI_SUPABASE_URL;
   const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return json({ error: "O registo de pedidos ainda não está configurado." }, 503);
+  const rateLimitSecret = process.env.TIMI_RATE_LIMIT_SECRET;
+  if (!url || !key || !rateLimitSecret || rateLimitSecret.length < 32) return json({ error: "O registo de pedidos ainda não está configurado." }, 503);
 
   let databaseUrl: URL;
   try {
@@ -37,6 +38,26 @@ export async function POST(request: Request) {
   if (declaredLength > 8192) return json({ error: "O pedido excede o tamanho permitido." }, 413);
 
   try {
+    const clientIp = request.headers.get("x-real-ip")
+      || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+      || "unknown";
+    const fingerprint = createHmac("sha256", rateLimitSecret).update(clientIp).digest("hex");
+    const rateLimit = await fetch(`${url}/rest/v1/rpc/timi_consume_order_rate_limit`, {
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ p_fingerprint: fingerprint, p_limit: 5, p_window_seconds: 900 }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!rateLimit.ok) throw new Error("O serviço de registo não está disponível.");
+    if (await rateLimit.json() !== true) {
+      return json({ error: "Atingiste o limite de pedidos. Tenta novamente mais tarde." }, 429);
+    }
+
     const raw = await request.text();
     if (new TextEncoder().encode(raw).byteLength > 8192) {
       return json({ error: "O pedido excede o tamanho permitido." }, 413);
