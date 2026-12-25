@@ -1,0 +1,45 @@
+import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
+
+export const runtime = "nodejs";
+
+export async function POST(request: Request) {
+  const url = process.env.TIMI_SUPABASE_URL;
+  const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return NextResponse.json({ error: "O registo de pedidos ainda não está configurado." }, { status: 503 });
+
+  const origin = request.headers.get("origin");
+  if (origin && new URL(request.url).origin !== origin) return NextResponse.json({ error: "Pedido não autorizado." }, { status: 403 });
+
+  try {
+    const body = await request.json();
+    const name = String(body.name ?? "").trim().slice(0, 70);
+    const email = String(body.email ?? "").trim().toLowerCase().slice(0, 150);
+    const whatsapp = String(body.whatsapp ?? "").trim().slice(0, 30);
+    const bio = String(body.bio ?? "").trim().slice(0, 450);
+    const city = String(body.city ?? "").trim().slice(0, 80);
+    const photo = String(body.photoUrl ?? "").trim().slice(0, 500);
+    const consent = body.consent === true;
+
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !whatsapp || !bio || !consent) {
+      return NextResponse.json({ error: "Confirma os campos obrigatórios e o consentimento." }, { status: 400 });
+    }
+    if (photo && !/^https:\/\//i.test(photo)) return NextResponse.json({ error: "A fotografia tem de usar HTTPS." }, { status: 400 });
+
+    const id = randomUUID();
+    const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" };
+    const saved = await fetch(`${url}/rest/v1/timi_orders`, {
+      method: "POST", headers,
+      body: JSON.stringify({ id, name, email, whatsapp, bio, city: city || null, photo_url: photo || null, status: "request_received", consent_at: new Date().toISOString() }),
+      cache: "no-store",
+    });
+    if (!saved.ok) {
+      const detail = await saved.text();
+      console.error("TIMI Pages order insert failed", saved.status, detail);
+      throw new Error("Não foi possível guardar o pedido. Tenta novamente.");
+    }
+    return NextResponse.json({ ok: true }, { status: 201 });
+  } catch (error) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Erro inesperado." }, { status: 500 });
+  }
+}
