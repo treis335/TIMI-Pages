@@ -39,7 +39,7 @@ export async function getOrClaimProfile(user: AuthUser) {
   if (owned[0]) return owned[0];
 
   const claimQuery = new URLSearchParams({
-    select: PROFILE_SELECT,
+    select: `${PROFILE_SELECT},timi_orders!inner(email,status)`,
     "timi_orders.email": `eq.${email}`,
     "timi_orders.status": "eq.active",
     active: "eq.true",
