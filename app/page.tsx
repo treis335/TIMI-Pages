@@ -20,7 +20,7 @@ export default function Home() {
   return <main>
     <nav className="nav wrap">
       <Brand />
-      <div className="nav-links"><a href="#vantagens">Vantagens</a><a href="#como-funciona">Como funciona</a><a href="#preco">Preço</a></div>
+      <div className="nav-links"><a href="/demo">Ver modelo</a><a href="#vantagens">Vantagens</a><a href="#como-funciona">Como funciona</a><a href="#preco">Preço</a></div>
       <a className="nav-cta" href="/checkout">Pedir a minha página <ArrowRight size={16}/></a>
     </nav>
 
@@ -29,7 +29,7 @@ export default function Home() {
         <div className="eyebrow"><span className="pulse"/> PARA PROMOTORES TIMI</div>
         <h1>A tua atividade.<br/><em>A tua página.</em><br/>O teu próximo contacto.</h1>
         <p className="hero-text">Uma presença digital profissional, simples de partilhar e feita para apresentar quem és, o que fazes e como podem falar contigo.</p>
-        <div className="hero-actions"><a className="button button-primary" href="/checkout">Quero a minha página <ArrowRight size={18}/></a><a className="text-link" href="/p/alex-exemplo">Ver página de exemplo <span>↗</span></a></div>
+        <div className="hero-actions"><a className="button button-primary" href="/checkout">Quero a minha página <ArrowRight size={18}/></a><a className="text-link" href="/demo">Ver modelo completo <span>↗</span></a></div>
         <div className="hero-proof"><span><Check size={15}/> Sem mensalidades</span><span><Check size={15}/> Adaptada a telemóvel</span><span><Check size={15}/> Alojamento previsto por 12 meses</span></div>
       </div>
       <div className="visual-stage" aria-label="Pré-visualização de uma página pessoal">
@@ -48,6 +48,7 @@ export default function Home() {
           </div>
         </div>
         <div className="float-note"><span className="float-check"><Check size={15}/></span><div><b>Pronta a partilhar</b><small>Um link. Mais clareza.</small></div></div>
+        <a className="button button-primary" href="/demo">Ver este modelo por dentro <ArrowRight size={17}/></a>
       </div>
       <a className="scroll-cue" href="#vantagens"><ArrowDown size={15}/> DESCOBRE COMO FUNCIONA</a>
     </section>
