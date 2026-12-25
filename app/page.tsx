@@ -14,7 +14,7 @@ const steps = [
 ];
 
 function Brand() {
-  return <a className="brand" href="#" aria-label="TIMI Pages início"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></a>;
+  return <a className="brand" href="#top" aria-label="TIMI Pages início"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></a>;
 }
 
 export default function Home() {
@@ -25,7 +25,7 @@ export default function Home() {
       <a className="nav-cta" href="/checkout">Pedir a minha página <ArrowRight size={16}/></a>
     </nav>
 
-    <section className="hero wrap">
+    <section className="hero wrap" id="conteudo">
       <div className="hero-copy">
         <div className="eyebrow"><span className="pulse"/> PARA PROMOTORES TIMI</div>
         <h1>Deixa de enviar só mensagens.<br/><em>Partilha a tua própria página.</em></h1>
