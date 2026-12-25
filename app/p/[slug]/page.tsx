@@ -16,7 +16,7 @@ async function getProfile(slug:string):Promise<Profile|null>{
  const url=process.env.TIMI_SUPABASE_URL; const key=process.env.TIMI_SUPABASE_ANON_KEY;
  if(url&&key){
   const query=new URLSearchParams({select:"name,slug,bio,whatsapp,city,photo_url,expires_at,active",slug:`eq.${slug}`,active:"eq.true",expires_at:`gt.${new Date().toISOString()}`,limit:"1"});
-  const response=await fetch(`${url}/rest/v1/timi_profiles?${query}`,{headers:{apikey:key,Authorization:`Bearer ${key}`},cache:"no-store"});
+  const response=await fetch(`${url}/rest/v1/timi_public_profiles?${query}`,{headers:{apikey:key,Authorization:`Bearer ${key}`},cache:"no-store"});
   if(response.ok){const rows=await response.json();if(rows[0])return rows[0] as Profile;}
  }
  return slug==="alex-exemplo"?demo:null;
