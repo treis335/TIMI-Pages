@@ -18,7 +18,8 @@ function Brand() {
 }
 
 export default function Home() {
-  return <main>
+  return <main id="top">
+    <a className="skip-link" href="#conteudo">Saltar para conteúdo</a>
     <nav className="nav wrap">
       <Brand />
       <div className="nav-links"><a href="#modelo">Ver modelo</a><a href="#vantagens">O que inclui</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a></div>
