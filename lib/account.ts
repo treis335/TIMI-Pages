@@ -3,7 +3,7 @@ type AuthUser = { id: string; email?: string; email_confirmed_at?: string | null
 const PROFILE_SELECT = "id,order_id,slug,name,bio,whatsapp,city,photo_url,active,expires_at,owner_user_id";
 
 function serviceConfig() {
-  const url = process.env.TIMI_SUPABASE_URL?.replace(/\\/$/, "");
+  const url = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error("A ligação segura à base de dados não está configurada.");
   return { url, key };
