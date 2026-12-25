@@ -3,56 +3,157 @@ import { randomUUID } from "node:crypto";
 
 export const runtime = "nodejs";
 
+const json = (body: Record<string, unknown>, status = 200) =>
+  NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+function text(value: unknown, max: number): string {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
 export async function POST(request: Request) {
   const url = process.env.TIMI_SUPABASE_URL;
   const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return NextResponse.json({ error: "O registo de pedidos ainda não está configurado." }, { status: 503 });
+  if (!url || !key) return json({ error: "O registo de pedidos ainda não está configurado." }, 503);
+
+  let databaseUrl: URL;
+  try {
+    databaseUrl = new URL(url);
+    if (databaseUrl.protocol !== "https:" && process.env.NODE_ENV === "production") {
+      return json({ error: "A configuração segura do registo está incompleta." }, 503);
+    }
+  } catch {
+    return json({ error: "A configuração do registo é inválida." }, 503);
+  }
 
   const origin = request.headers.get("origin");
-  if (origin && new URL(request.url).origin !== origin) return NextResponse.json({ error: "Pedido não autorizado." }, { status: 403 });
+  if (!origin || origin !== new URL(request.url).origin) {
+    return json({ error: "Pedido não autorizado." }, 403);
+  }
+  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+    return json({ error: "Formato de pedido inválido." }, 415);
+  }
+
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > 8192) return json({ error: "O pedido excede o tamanho permitido." }, 413);
 
   try {
-    const body = await request.json();
-    const name = String(body.name ?? "").trim().slice(0, 70);
-    const email = String(body.email ?? "").trim().toLowerCase().slice(0, 150);
-    const whatsapp = String(body.whatsapp ?? "").trim().slice(0, 30);
-    const bio = String(body.bio ?? "").trim().slice(0, 450);
-    const city = String(body.city ?? "").trim().slice(0, 80);
-    const photo = String(body.photoUrl ?? "").trim().slice(0, 500);
-    const consent = body.consent === true;
-    let referredBy = typeof body.referredBy === "string" && /^[a-z0-9-]{2,60}$/i.test(body.referredBy) ? body.referredBy.toLowerCase() : null;
-
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !whatsapp || !bio || !consent) {
-      return NextResponse.json({ error: "Confirma os campos obrigatórios e o consentimento." }, { status: 400 });
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).byteLength > 8192) {
+      return json({ error: "O pedido excede o tamanho permitido." }, 413);
     }
-    if (photo && !/^https:\/\//i.test(photo)) return NextResponse.json({ error: "A fotografia tem de usar HTTPS." }, { status: 400 });
 
-    const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" };
+    const body: unknown = JSON.parse(raw);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return json({ error: "Dados do pedido inválidos." }, 400);
+    }
+    const data = body as Record<string, unknown>;
+    const name = text(data.name, 70);
+    const email = text(data.email, 150).toLowerCase();
+    const whatsapp = text(data.whatsapp, 30);
+    const bio = text(data.bio, 450);
+    const city = text(data.city, 80);
+    const photo = text(data.photoUrl, 500);
+    const consent = data.consent === true;
+    const referralInput = text(data.referredBy, 60);
+    const referredBy = referralInput && /^[a-z0-9-]{2,60}$/i.test(referralInput)
+      ? referralInput.toLowerCase()
+      : null;
+
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        whatsapp.replace(/\D/g, "").length < 6 || !bio || !consent) {
+      return json({ error: "Confirma os campos obrigatórios e o consentimento." }, 400);
+    }
+
+    if (photo) {
+      try {
+        const photoUrl = new URL(photo);
+        if (photoUrl.protocol !== "https:" || photoUrl.username || photoUrl.password) {
+          return json({ error: "A fotografia tem de usar um endereço HTTPS válido." }, 400);
+        }
+      } catch {
+        return json({ error: "O endereço da fotografia é inválido." }, 400);
+      }
+    }
+
+    const headers = {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+    };
+    let verifiedReferral: string | null = null;
+
     if (referredBy) {
-      const lookup = new URLSearchParams({ select: "slug,order_id", slug: `eq.${referredBy}`, active: "eq.true", expires_at: `gt.${new Date().toISOString()}`, limit: "1" });
-      const profile = await fetch(`${url}/rest/v1/timi_profiles?${lookup}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store" });
+      const lookup = new URLSearchParams({
+        select: "slug,order_id",
+        slug: `eq.${referredBy}`,
+        active: "eq.true",
+        expires_at: `gt.${new Date().toISOString()}`,
+        limit: "1",
+      });
+      const profile = await fetch(`${url}/rest/v1/timi_profiles?${lookup}`, {
+        headers,
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
       if (!profile.ok) throw new Error("Não foi possível validar o link de recomendação.");
       const matches = await profile.json();
-      if (!Array.isArray(matches) || matches.length === 0) return NextResponse.json({ error: "Este link de recomendação já não está ativo." }, { status: 400 });
-      const ownerQuery = new URLSearchParams({ select: "email", id: `eq.${matches[0].order_id}`, limit: "1" });
-      const ownerResponse = await fetch(`${url}/rest/v1/timi_orders?${ownerQuery}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store" });
+      if (!Array.isArray(matches) || matches.length === 0) {
+        return json({ error: "Este link de recomendação já não está ativo." }, 400);
+      }
+
+      const ownerQuery = new URLSearchParams({
+        select: "email",
+        id: `eq.${matches[0].order_id}`,
+        limit: "1",
+      });
+      const ownerResponse = await fetch(`${url}/rest/v1/timi_orders?${ownerQuery}`, {
+        headers,
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
       if (!ownerResponse.ok) throw new Error("Não foi possível validar o representante.");
       const owners = await ownerResponse.json();
-      if (owners[0]?.email?.toLowerCase() === email) return NextResponse.json({ error: "Não podes utilizar o teu próprio link de recomendação." }, { status: 400 });
+      if (!Array.isArray(owners) || !owners[0]?.email) {
+        throw new Error("Não foi possível validar o representante.");
+      }
+      if (String(owners[0].email).toLowerCase() === email) {
+        return json({ error: "Não podes utilizar o teu próprio link de recomendação." }, 400);
+      }
+      verifiedReferral = referredBy;
     }
-    const id = randomUUID();
+
     const saved = await fetch(`${url}/rest/v1/timi_orders`, {
-      method: "POST", headers,
-      body: JSON.stringify({ id, name, email, whatsapp, bio, city: city || null, photo_url: photo || null, status: "request_received", referred_by_slug: referredBy, purchase_amount_cents: referredBy ? 5000 : 10000, consent_at: new Date().toISOString() }),
+      method: "POST",
+      headers: { ...headers, Prefer: "return=minimal" },
+      body: JSON.stringify({
+        id: randomUUID(),
+        name,
+        email,
+        whatsapp,
+        bio,
+        city: city || null,
+        photo_url: photo || null,
+        status: "request_received",
+        referred_by_slug: verifiedReferral,
+        quoted_amount_cents: verifiedReferral ? 5000 : 10000,
+        consent_at: new Date().toISOString(),
+      }),
       cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     });
     if (!saved.ok) {
-      const detail = await saved.text();
-      console.error("TIMI Pages order insert failed", saved.status, detail);
+      console.error("TIMI Pages order insert failed", saved.status);
       throw new Error("Não foi possível guardar o pedido. Tenta novamente.");
     }
-    return NextResponse.json({ ok: true }, { status: 201 });
+
+    return json({ ok: true }, 201);
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Erro inesperado." }, { status: 500 });
+    if (error instanceof SyntaxError) return json({ error: "O conteúdo do pedido não é válido." }, 400);
+    if (error instanceof Error && error.name === "TimeoutError") {
+      return json({ error: "O serviço demorou demasiado tempo. Tenta novamente." }, 504);
+    }
+    return json({
+      error: error instanceof Error ? error.message : "Erro inesperado.",
+    }, 500);
   }
 }
