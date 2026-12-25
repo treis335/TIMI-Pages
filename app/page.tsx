@@ -7,9 +7,9 @@ const benefits = [
 ];
 
 const steps = [
-  ["01", "Fazes a tua encomenda", "Escolhes criar a tua página pessoal."],
-  ["02", "Envias os teus dados", "Partilhas o nome, fotografia, contactos e informação que queres apresentar."],
-  ["03", "Publicamos a tua página", "Recebes um endereço para começares a partilhá-la."],
+  ["01", "Envias o teu pedido", "Indicas os dados que queres apresentar na tua página."],
+  ["02", "Preparamos a estrutura", "Organizamos a tua apresentação e os contactos."],
+  ["03", "Confirmamos os próximos passos", "A ativação e publicação serão disponibilizadas numa fase seguinte."],
 ];
 
 function Brand() {
@@ -21,7 +21,7 @@ export default function Home() {
     <nav className="nav wrap">
       <Brand />
       <div className="nav-links"><a href="#vantagens">Vantagens</a><a href="#como-funciona">Como funciona</a><a href="#preco">Preço</a></div>
-      <a className="nav-cta" href="#preco">Criar a minha página <ArrowRight size={16}/></a>
+      <a className="nav-cta" href="#preco">Pedir a minha página <ArrowRight size={16}/></a>
     </nav>
 
     <section className="hero wrap">
@@ -66,11 +66,11 @@ export default function Home() {
 
     <section className="price-section wrap" id="preco">
       <div className="price-copy"><div className="eyebrow"><Sparkles size={14}/> PREÇO SIMPLES E TRANSPARENTE</div><h2>A tua página.<br/><em>Sem mensalidades.</em></h2><p>Uma solução acessível para teres um espaço profissional que podes partilhar sempre que quiseres.</p><div className="price-includes"><span><Check/> Página pessoal personalizada</span><span><Check/> Alojamento e manutenção técnica</span><span><Check/> Design adaptado a telemóvel e computador</span><span><Check/> Endereço para partilhares</span></div></div>
-      <div className="price-card"><div className="price-label">PLANO ANUAL</div><div className="price"><span>€</span>29<small> / 12 meses</small></div><p>Pagamento único. Sem mensalidades.</p><div className="price-rule"/><div className="renewal"><ShieldCheck size={18}/><span>Renovação anual: <b>29 €</b><small>A página mantém-se online enquanto a subscrição estiver válida.</small></span></div><a className="button button-primary button-wide" href="/checkout">Quero criar a minha página <ArrowRight size={18}/></a><small className="secure-note">Serviço independente de criação de páginas. Não é o site oficial da TIMI.</small></div>
+      <div className="price-card"><div className="price-label">PLANO ANUAL</div><div className="price"><span>€</span>29<small> / 12 meses</small></div><p>Preço previsto para 12 meses. Sem mensalidades.</p><div className="price-rule"/><div className="renewal"><ShieldCheck size={18}/><span>Renovação anual: <b>29 €</b><small>A renovação será opcional quando o serviço estiver ativo.</small></span></div><a className="button button-primary button-wide" href="/checkout">Pedir a minha página <ArrowRight size={18}/></a><small className="secure-note">Serviço independente de criação de páginas. Não é o site oficial da TIMI.</small></div>
     </section>
 
     <section className="faq-section"><div className="wrap faq-layout"><div><div className="eyebrow">AINDA TENS DÚVIDAS?</div><h2>O essencial,<br/><em>sem letras pequenas.</em></h2></div><div className="faq-list">
-      <details><summary>O pagamento é mensal? <ChevronDown size={18}/></summary><p>Não. O valor é de 29 € por 12 meses, pago de uma só vez. A renovação é anual por mais 29 €.</p></details>
+      <details><summary>O pagamento é mensal? <ChevronDown size={18}/></summary><p>Não. O preço previsto é 29 € por 12 meses. Os pagamentos ainda não estão ativos.</p></details>
       <details><summary>O que preciso de enviar? <ChevronDown size={18}/></summary><p>Os dados básicos para personalizar a página: nome, apresentação, fotografia (opcional) e contactos. Os detalhes serão confirmados no processo de adesão.</p></details>
       <details><summary>Posso abrir a página no telemóvel? <ChevronDown size={18}/></summary><p>Sim. O design adapta-se a telemóveis, tablets e computadores.</p></details>
       <details><summary>É um serviço oficial da TIMI? <ChevronDown size={18}/></summary><p>Não. TIMI Pages é um serviço independente de criação de páginas para promotores. A utilização de marcas e materiais TIMI depende das respetivas autorizações e regras oficiais.</p></details>
