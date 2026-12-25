@@ -40,8 +40,8 @@ export async function getOrClaimProfile(user: AuthUser) {
 
   const claimQuery = new URLSearchParams({
     select: PROFILE_SELECT,
-    "timi_orders!inner.email": `eq.${email}`,
-    "timi_orders!inner.status": "eq.active",
+    "timi_orders.email": `eq.${email}`,
+    "timi_orders.status": "eq.active",
     active: "eq.true",
     expires_at: `gt.${new Date().toISOString()}`,
     limit: "2",
