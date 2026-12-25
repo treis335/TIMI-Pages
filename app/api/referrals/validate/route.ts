@@ -22,7 +22,7 @@ export async function GET(request: Request) {
       expires_at: `gt.${new Date().toISOString()}`,
       limit: "1",
     });
-    const response = await fetch(`${url}/rest/v1/timi_profiles?${query}`, {
+    const response = await fetch(`${url}/rest/v1/timi_public_profiles?${query}`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       cache: "no-store",
       signal: AbortSignal.timeout(6000),
