@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TIMI Pages — A tua presença digital, pronta a partilhar",
-  description: "Uma página profissional para apresentares a tua atividade como promotor TIMI e receberes contactos.",
+  title: "TIMI Pages — Cria a tua página pessoal por 29 €",
+  description: "Cria uma página pessoal profissional para apresentar a tua atividade como promotor TIMI. Preço previsto: 29 € por 12 meses, sem mensalidades.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
