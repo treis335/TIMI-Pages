@@ -9,7 +9,16 @@ const label: React.CSSProperties = { display:"grid", gap:8, color:"#26372b", fon
 export default function CheckoutPage() {
   const [form,setForm] = useState({name:"",email:"",whatsapp:"",bio:"",city:"",photoUrl:"",consent:false});
   const [referral,setReferral] = useState("");
-  useEffect(() => { setReferral(new URLSearchParams(window.location.search).get("ref") || ""); }, []);
+  useEffect(() => {
+    let mounted = true;
+    const candidate = new URLSearchParams(window.location.search).get("ref") || "";
+    if (!candidate) return () => { mounted = false; };
+    fetch(`/api/referrals/validate?slug=${encodeURIComponent(candidate)}`)
+      .then(response => response.ok ? response.json() : null)
+      .then(result => { if (mounted && result?.valid === true) setReferral(candidate); })
+      .catch(() => undefined);
+    return () => { mounted = false; };
+  }, []);
   const price = referral ? 50 : 100;
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
