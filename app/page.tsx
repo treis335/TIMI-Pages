@@ -33,7 +33,7 @@ export default function Home() {
         <h1>Deixa de enviar só mensagens.<br/><em>Partilha a tua própria página.</em></h1>
         <p className="hero-text">Apresenta-te de forma profissional, explica o que partilhas e facilita o contacto com quem quer saber mais. Tudo num único link.</p>
         <div className="hero-actions"><a className="button button-primary" href="/checkout">Quero criar a minha página <ArrowRight size={18}/></a><a className="text-link" href="/demo">Ver modelo completo <span>↗</span></a></div>
-        <div className="hero-proof"><span><Check size={15}/> Sem mensalidades</span><span><Check size={15}/> Adaptada a telemóvel</span><span><Check size={15}/> Alojamento previsto por 12 meses</span></div>
+        <div className="hero-proof"><span><Check size={15}/> Sem mensalidades</span><span><Check size={15}/> Adaptada a telemóvel</span><span><Check size={15}/> Alojamento previsto por 12 meses</span></div><p className="hero-account-link">Já tens uma página? <a href="/entrar">Entra na tua área de representante <ArrowRight size={13}/></a></p>
       </div>
       <div className="visual-stage" id="modelo" aria-label="Modelo de página pessoal">
         <div className="orb orb-one"/><div className="orb orb-two"/>
