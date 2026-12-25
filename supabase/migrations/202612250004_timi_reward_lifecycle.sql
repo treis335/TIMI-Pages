@@ -12,7 +12,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = pg_catalog, public
-as $
+as $function$
 declare
   referring_order_id uuid;
 begin
@@ -43,7 +43,7 @@ begin
   end if;
   return new;
 end;
-$;
+$function$;
 
 revoke all on function private.timi_create_direct_referral_reward() from public, anon, authenticated;
 
