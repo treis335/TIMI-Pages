@@ -172,3 +172,18 @@ button,input,textarea,select{max-width:100%;font:inherit}
 @media(max-width:800px){.benefit-grid{grid-template-columns:minmax(0,1fr)}}
 @media(hover:none){.benefit-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.skip-link,.benefit-card,.nav-links a,.text-link,.back-link{transition:none}}
+
+
+/* Legal pages */
+.legal-page{padding-bottom:60px}
+.legal-card{width:min(820px,calc(100% - 36px));margin:46px auto 70px;padding:clamp(24px,5vw,54px);border:1px solid var(--line);border-radius:16px;background:#101816}
+.legal-card h1{font:800 clamp(32px,5vw,48px)/1.1 Manrope;letter-spacing:-2px;margin:17px 0}
+.legal-lead{font-size:14px;line-height:1.85;color:#c0cdc4;padding:18px 20px;border:1px solid #a8f36b33;background:#a8f36b0b;border-radius:10px;margin-bottom:32px}
+.legal-card section{padding:21px 0;border-bottom:1px solid var(--line)}
+.legal-card section h2{font:700 16px Manrope;margin:0 0 9px;color:#e8f0ea}
+.legal-card section p{font-size:13px;line-height:1.85;color:var(--muted);margin:0}
+.legal-warning{padding:15px 17px;border-radius:8px;background:#241d12;border:1px solid #e8b65b55;color:#f0d7a4;font-size:12px;line-height:1.7;margin:25px 0}
+.footer-legal{display:flex;align-items:center;gap:15px}
+.footer-legal a{font-size:10px;color:#a8f36b}
+.footer-legal a:hover{text-decoration:underline}
+@media(max-width:800px){.legal-card{margin:25px auto 45px}.footer-legal{order:3;width:100%;padding-bottom:4px}}
