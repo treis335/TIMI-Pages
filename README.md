@@ -18,7 +18,7 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 
 ## Configuração independente
 Configurar apenas as variáveis em `TIMI-ENV.example`. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
-Aplicar por ordem as migrations `supabase/migrations/202612250001_timi_pages.sql`, `supabase/migrations/202612250002_timi_referrals.sql` e `supabase/migrations/202612250003_timi_direct_referral_rewards.sql` e `supabase/migrations/202612250004_timi_reward_lifecycle.sql` e `supabase/migrations/202612250005_timi_order_rate_limit.sql` e `supabase/migrations/202612250006_timi_public_profile_view.sql` e `supabase/migrations/202612250007_timi_public_view_invoker.sql` num projeto Supabase exclusivo do TIMI Pages.
+Aplicar por ordem as migrations `supabase/migrations/202612250001_timi_pages.sql`, `supabase/migrations/202612250002_timi_referrals.sql` e `supabase/migrations/202612250003_timi_direct_referral_rewards.sql` e `supabase/migrations/202612250004_timi_reward_lifecycle.sql` e `supabase/migrations/202612250005_timi_order_rate_limit.sql` e `supabase/migrations/202612250006_timi_public_profile_view.sql` e `supabase/migrations/202612250007_timi_public_view_invoker.sql` e `supabase/migrations/202612250008_timi_cancelled_order_guard.sql` num projeto Supabase exclusivo do TIMI Pages.
 A chave `TIMI_SUPABASE_SERVICE_ROLE_KEY` é exclusivamente server-side e nunca deve ser exposta no browser.
 
 ## Rotas
@@ -45,7 +45,7 @@ TIMI Pages é um serviço independente e não representa o site oficial da TIMI.
 - `npm run typecheck` — validação TypeScript.
 - `npm run build` — build de produção.
 - GitHub Actions executa estas verificações em cada push para `main` e em pull requests.
-- Aplicar as sete migrations por ordem num projeto Supabase exclusivo do TIMI Pages.
+- Aplicar as oito migrations por ordem num projeto Supabase exclusivo do TIMI Pages.
 - Os perfis públicos são servidos por uma view `security_invoker` e permissões ao nível das colunas; os identificadores internos das encomendas não ficam acessíveis a utilizadores anónimos. A API de pedidos exige origem same-origin, JSON, campos validados, timeouts e limite de cinco submissões por 15 minutos por origem de rede, com fingerprint HMAC sem guardar o IP bruto.
 - O preço apresentado no pedido é guardado como `quoted_amount_cents`; `purchase_amount_cents` deve ser preenchido apenas quando um pagamento real for confirmado.
 
