@@ -655,3 +655,36 @@ button,input,textarea,select{max-width:100%;font:inherit}
 .profile-photo-status,.profile-photo-success{display:flex;align-items:center;gap:6px;font-size:11px}
 .profile-photo-success{color:#4c9651}
 @media(max-width:520px){.profile-photo-row{align-items:flex-start;flex-direction:column}.profile-photo-actions{width:100%}}
+
+
+/* Horizon — luminous, confident blue with soft editorial surfaces */
+.rep-theme-horizon{--bg:#edf3fb;--panel:#e1eaf7;--panel2:#d5e2f3;--text:#14243b;--muted:#52647d;--green:#315fcb;--green2:#234ba8;--line:rgba(25,54,104,.15);background:#edf3fb;color:#14243b}
+.rep-theme-horizon .rep-nav{border-color:var(--line)}
+.rep-theme-horizon .rep-brand,.rep-theme-horizon .rep-nav-link,.rep-theme-horizon .rep-secondary-cta{color:#314967}
+.rep-theme-horizon .rep-brand-mark{background:#315fcb;color:#fff}
+.rep-theme-horizon .rep-eyebrow,.rep-theme-horizon .rep-section-kicker,.rep-theme-horizon .rep-overline{color:#315fcb}
+.rep-theme-horizon .rep-eyebrow>span{background:#315fcb;box-shadow:0 0 14px #315fcb66}
+.rep-theme-horizon .rep-hero h1{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-4px}
+.rep-theme-horizon .rep-hero h1 span{color:#315fcb}
+.rep-theme-horizon .rep-bio,.rep-theme-horizon .rep-intro-grid>div p,.rep-theme-horizon .rep-steps article p,.rep-theme-horizon .rep-contact-card>p{color:#52647d}
+.rep-theme-horizon .rep-portrait{background:linear-gradient(145deg,#b7d0f7,#597fca);border:8px solid #fff;box-shadow:0 28px 75px #315fcb2b}
+.rep-theme-horizon .rep-portrait-caption{background:#14243bf0;color:#fff;border:1px solid #ffffff22}
+.rep-theme-horizon .rep-portrait-caption small{color:#c4d4ed}
+.rep-theme-horizon .rep-intro-section,.rep-theme-horizon .rep-contact-section{background:#e2ebf8;border-color:var(--line)}
+.rep-theme-horizon .rep-intro-grid h2 em,.rep-theme-horizon .rep-steps-heading h2 em,.rep-theme-horizon .rep-contact-card h2 em{color:#315fcb}
+.rep-theme-horizon .rep-primary-cta{background:#315fcb;color:#fff;box-shadow:0 10px 28px #315fcb28}
+.rep-theme-horizon .rep-primary-cta:hover{background:#234ba8}
+.rep-theme-horizon .rep-trust-line,.rep-theme-horizon .rep-demo-note,.rep-theme-horizon .rep-footer{color:#657790}
+.rep-theme-horizon .rep-orbit{border-color:#315fcb25}
+.rep-theme-horizon .rep-steps article{border-color:var(--line)}
+.shot-horizon{background:#edf3fb;color:#14243b}
+.shot-horizon .template-shot-body>b{font:800 23px/1 Manrope;letter-spacing:-1px}
+.shot-horizon .template-shot-kicker{color:#315fcb}
+.shot-horizon .template-shot-button{background:#315fcb;color:#fff}
+.shot-horizon .template-shot-photo{background:linear-gradient(145deg,#b7d0f7,#597fca);color:#14243b;border-radius:48% 48% 8px 8px}
+.guest-swatch-horizon{background:linear-gradient(135deg,#edf3fb 0%,#315fcb 100%)}
+.guest-site-horizon{background:#edf3fb;color:#14243b}
+.guest-site-horizon .guest-site-nav{border-color:#14243b22}
+.guest-site-horizon .guest-site-nav b span,.guest-site-horizon .guest-site-copy h3 em,.guest-site-horizon .guest-site-about>small,.guest-site-horizon .guest-site-contact>b{color:#315fcb}
+.guest-site-horizon .guest-site-copy button{background:#315fcb;color:#fff}
+.guest-site-horizon .guest-site-photo{background:linear-gradient(145deg,#b7d0f7,#597fca);color:#14243b}

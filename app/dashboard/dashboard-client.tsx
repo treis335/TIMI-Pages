@@ -6,7 +6,7 @@ import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, User
 
 type Profile = {
   id: string; order_id: string; slug: string; name: string; bio: string; whatsapp: string;
-  city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal" | "studio"; website_layout: "split" | "portrait-left" | "centered"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
+  city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal" | "studio" | "horizon"; website_layout: "split" | "portrait-left" | "centered"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
 };
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
 type Lead = {
@@ -218,10 +218,10 @@ export default function DashboardClient() {
       <div className="account-editor-heading"><div><span className="account-eyebrow">A TUA PÁGINA</span><h2>Os teus dados</h2></div><span className={profile.active && expiry.getTime() > Date.now() ? "account-status active" : "account-status"}>{profile.active && expiry.getTime() > Date.now() ? "Ativa" : "Expirada"}</span></div>
       <p className="account-expiry">Válida até {date}</p>
       <div className="website-theme-picker">
-        <span className="account-eyebrow">APARÊNCIA DO WEBSITE</span><h3>Escolhe o estilo da tua página</h3><p className="website-theme-intro">Quatro identidades visuais diferentes. O conteúdo é teu; o design adapta-se à tua escolha.</p>
+        <span className="account-eyebrow">APARÊNCIA DO WEBSITE</span><h3>Escolhe o estilo da tua página</h3><p className="website-theme-intro">Cinco identidades visuais diferentes. O conteúdo é teu; o design adapta-se à tua escolha.</p>
         <div className="website-theme-gallery">
           {([
-            ["signature", "Signature", "Escuro, moderno e marcante"],["editorial", "Editorial", "Elegante e inspirado em revistas"],["minimal", "Minimal", "Claro, leve e direto"],["studio", "Studio", "Arrojado, gráfico e contemporâneo"],
+            ["signature", "Signature", "Escuro, moderno e marcante"],["editorial", "Editorial", "Elegante e inspirado em revistas"],["minimal", "Minimal", "Claro, leve e direto"],["studio", "Studio", "Arrojado, gráfico e contemporâneo"],["horizon", "Horizon", "Luminoso, fresco e contemporâneo"],
           ] as const).map(([value, title, description]) => (
             <button type="button" key={value} aria-pressed={profile.website_theme === value} className={profile.website_theme === value ? "website-template-card selected" : "website-template-card"} onClick={() => setProfile({ ...profile, website_theme: value })}>
               <span className={"website-template-shot shot-" + value}><span className="template-shot-nav"><i>t.</i><i/><i/></span><span className="template-shot-body"><span className="template-shot-kicker">APRESENTAÇÃO PESSOAL</span><b>{profile.name || "O teu nome"}</b><span className="template-shot-copy">{profile.bio || "A tua apresentação aparece aqui."}</span><span className="template-shot-button">{profile.cta_label || "Fala comigo"}</span></span><span className="template-shot-photo">{(profile.name || "T").trim().charAt(0).toUpperCase()}</span></span>
