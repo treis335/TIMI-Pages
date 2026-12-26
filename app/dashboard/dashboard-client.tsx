@@ -210,7 +210,7 @@ export default function DashboardClient() {
         <div className="account-team-list">{team.map((member) => <article className="account-team-member" key={member.id}>
           <div className="account-team-avatar">{member.name.trim().charAt(0).toUpperCase()}</div>
           <div className="account-team-member-main"><b>{member.name}</b><small>Registado em {new Date(member.created_at).toLocaleDateString("pt-PT")}</small>{member.slug && <Link href={"/p/" + member.slug} target="_blank">Ver página <ExternalLink size={12}/></Link>}</div>
-          <span className={member.active ? "account-status active" : "account-status"}>{member.active ? "Página ativa" : "Pedido em preparação"}</span>
+          <span className={member.active ? "account-status active" : "account-status"}>{member.active ? "Página ativa" : member.status === "request_received" ? "Pedido recebido" : "Sem página ativa"}</span>
         </article>)}</div>}
       <p className="account-reward-note">Esta área mostra apenas recomendações diretas. Não existe ainda cálculo nem atribuição de comissões de segundo nível.</p>
     </section>
