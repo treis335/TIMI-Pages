@@ -1063,3 +1063,26 @@ input,textarea,select{transition:border-color .18s ease,box-shadow .18s ease}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Admin demo: compact, usable navigation on phones */
+.timi-admin-demo-sidebar .timi-admin-demo-nav button{white-space:nowrap}
+@media(max-width:760px){
+  .timi-admin-demo{display:flex!important;flex-direction:column!important}
+  .timi-admin-demo-sidebar{width:100%!important;flex:none!important;padding:14px 14px 10px!important;gap:12px!important;border-right:0!important;border-bottom:1px solid #ffffff18!important}
+  .timi-admin-demo-sidebar>.brand{padding:3px 2px}
+  .timi-admin-demo-sidebar>.timi-admin-demo-nav{display:flex!important;gap:6px!important;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 7px;scrollbar-width:thin}
+  .timi-admin-demo-sidebar>.timi-admin-demo-nav button{flex:0 0 auto;min-height:40px;padding:10px 12px!important;font-size:11px!important}
+  .timi-admin-demo-sidebar>div:last-child{display:flex!important;align-items:center;justify-content:space-between;gap:8px!important;margin-top:0!important}
+  .timi-admin-demo-sidebar>div:last-child>div{padding:7px 4px!important;border-top:0!important;font-size:9px!important}
+  .timi-admin-demo-sidebar>div:last-child>button{padding:8px!important;font-size:11px}
+  .timi-admin-demo-content{width:100%;max-width:none!important;margin:0!important;padding:20px 14px 42px!important}
+  .timi-admin-demo-content>header h1{font-size:23px!important}
+}
+@media(max-width:420px){
+  .timi-admin-demo-sidebar>div:nth-child(2){padding:9px!important}
+  .timi-admin-demo-sidebar>div:nth-child(2) p{font-size:10px!important}
+  .timi-admin-demo-content{padding-inline:11px!important}
+  .timi-admin-demo-content>header{align-items:flex-start!important}
+  .timi-admin-demo-content>header>div:last-child>span{display:none}
+}
