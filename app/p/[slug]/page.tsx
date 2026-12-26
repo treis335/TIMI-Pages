@@ -6,7 +6,7 @@ import ProfileShare from "./profile-share";
 import LeadCaptureForm from "./lead-capture-form";
 
 export const dynamic = "force-dynamic";
-type Profile = { name:string; slug:string; bio:string; whatsapp:string; city:string|null; photo_url:string|null; website_theme:string; expires_at:string; active:boolean };
+type Profile = { name:string; slug:string; bio:string; whatsapp:string; city:string|null; photo_url:string|null; website_theme:string; headline:string|null; about_title:string|null; about_text:string|null; expires_at:string; active:boolean };
 
 function safePhoto(value:string|null):string|null {
   if(!value)return null;
@@ -17,7 +17,7 @@ function safePhoto(value:string|null):string|null {
 const demo:Profile = {
   name:"Alex",slug:"alex-exemplo",
   bio:"Gosto de conhecer pessoas e partilhar soluções e projetos que possam ser interessantes para o dia a dia.",
-  whatsapp:"",city:"Perfil de demonstração",photo_url:null,website_theme:"signature",expires_at:"2099-01-01T00:00:00.000Z",active:true
+  whatsapp:"",city:"Perfil de demonstração",photo_url:null,website_theme:"signature",headline:"",about_title:"Vamos falar sobre o que pode fazer sentido para ti.",about_text:"Esta é a minha página pessoal. Aqui podes conhecer-me, perceber porque decidi partilhar esta proposta e falar comigo diretamente.\n\nPrefiro explicar com clareza, ouvir as tuas perguntas e ajudar-te a perceber se é algo que queres conhecer melhor.",expires_at:"2099-01-01T00:00:00.000Z",active:true
 };
 
 async function getProfile(slug:string):Promise<Profile|null>{
@@ -25,7 +25,7 @@ async function getProfile(slug:string):Promise<Profile|null>{
   const key=process.env.TIMI_SUPABASE_ANON_KEY;
   if(url&&key){
     const query=new URLSearchParams({
-      select:"name,slug,bio,whatsapp,city,photo_url,website_theme,expires_at,active",
+      select:"name,slug,bio,whatsapp,city,photo_url,website_theme,headline,about_title,about_text,expires_at,active",
       slug:`eq.${slug}`,active:"eq.true",expires_at:`gt.${new Date().toISOString()}`,limit:"1"
     });
     const response=await fetch(`${url}/rest/v1/timi_public_profiles?${query}`,{
@@ -69,7 +69,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
     <section className="rep-hero">
       <div className="rep-hero-copy">
         <div className="rep-eyebrow"><span/> APRESENTAÇÃO PESSOAL</div>
-        <p className="rep-overline">Olá, sou</p>
+        <p className="rep-overline">{p.headline || "Olá, sou"}</p>
         <h1>{p.name}<span>.</span></h1>
         <p className="rep-bio">{p.bio}</p>
         {p.city&&<div className="rep-location"><Globe2 size={15}/>{p.city}</div>}
@@ -94,8 +94,8 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
     <section className="rep-intro-section" id="sobre">
       <div className="rep-section-kicker"><Sparkles size={15}/> UM PONTO DE PARTIDA</div>
       <div className="rep-intro-grid">
-        <h2>Vamos falar sobre<br/><em>o que pode fazer sentido para ti.</em></h2>
-        <div><p>Esta é a minha página pessoal. Aqui podes conhecer-me, perceber porque decidi partilhar esta proposta e falar comigo diretamente.</p><p>Prefiro explicar com clareza, ouvir as tuas perguntas e ajudar-te a perceber se é algo que queres conhecer melhor.</p></div>
+        <h2>{p.about_title || "Vamos falar sobre o que pode fazer sentido para ti."}</h2>
+        <div className="rep-about-copy"><p>{p.about_text || "Esta é a minha página pessoal. Aqui podes conhecer-me e falar comigo diretamente."}</p></div>
       </div>
     </section>
 
