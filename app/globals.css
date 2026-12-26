@@ -306,3 +306,7 @@ button,input,textarea,select{max-width:100%;font:inherit}
 .account-lead-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
 .account-lead-actions a,.account-lead-actions button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:#17221d;color:#dce9df;font:600 10px 'DM Sans';text-decoration:none;cursor:pointer}
 .account-lead-actions a:hover,.account-lead-actions button:hover{border-color:var(--green);color:var(--green)}
+
+.account-lead-actions .account-lead-delete{color:#d99b94;border-color:#553632}
+.account-lead-actions .account-lead-delete:hover{color:#ffb5a9;border-color:#a65b50}
+.account-lead-actions button:disabled{opacity:.55;cursor:wait}
