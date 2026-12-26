@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, Users, Mail, MessageCircle, Trash2 } from "lucide-react";
 
@@ -30,6 +30,8 @@ export default function DashboardClient() {
   const [copiedLeadId, setCopiedLeadId] = useState("");
   const [updatingLead, setUpdatingLead] = useState("");
   const [deletingLead, setDeletingLead] = useState("");
+  const [leadSearch, setLeadSearch] = useState("");
+  const [leadStatusFilter, setLeadStatusFilter] = useState("all");
 
   async function load() {
     setLoading(true);
@@ -136,6 +138,14 @@ export default function DashboardClient() {
   const date = expiry.toLocaleDateString("pt-PT", { day: "2-digit", month: "long", year: "numeric" });
   const money = (cents: number) => new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" }).format(cents / 100);
   const newLeads = leads.filter((lead) => lead.status === "new").length;
+  const filteredLeads = useMemo(() => {
+    const term = leadSearch.trim().toLocaleLowerCase("pt-PT");
+    return leads.filter((lead) => {
+      const matchesStatus = leadStatusFilter === "all" || lead.status === leadStatusFilter;
+      const searchable = [lead.name, lead.email, lead.whatsapp || "", lead.message || ""].join(" ").toLocaleLowerCase("pt-PT");
+      return matchesStatus && (!term || searchable.includes(term));
+    });
+  }, [leads, leadSearch, leadStatusFilter]);
 
   return <section className="account-dashboard">
     <div className="account-dashboard-top"><div><span className="account-eyebrow">O TEU ESPAÇO</span><h1>Olá, {profile.name.split(" ")[0]}.</h1><p>Gere a tua página e acompanha os contactos que chegam até ti.</p></div><button className="account-logout" onClick={logout}><LogOut size={15}/> Sair</button></div>
@@ -149,8 +159,16 @@ export default function DashboardClient() {
 
     <section className="account-leads">
       <div className="account-leads-heading"><div><span className="account-eyebrow">A TUA CAIXA DE ENTRADA</span><h2><Users size={19} style={{verticalAlign:"-3px",marginRight:8}}/>Interessados</h2><p>Pedidos de informação enviados através da tua página pessoal.</p></div><span className="account-status active">{newLeads} novos</span></div>
-      {leads.length === 0 ? <div className="account-leads-empty">Ainda não recebeste contactos.<br/>Partilha o teu link pessoal para começares a receber pedidos de informação.</div> :
-        <div className="account-lead-list">{leads.map((lead) => <article className="account-lead" key={lead.id}>
+      {leads.length === 0 ? <div className="account-leads-empty">Ainda não recebeste contactos.<br/>Partilha o teu link pessoal para começares a receber pedidos de informação.</div> : <>
+        <div className="account-lead-toolbar">
+          <input type="search" value={leadSearch} onChange={(event) => setLeadSearch(event.target.value)} placeholder="Pesquisar nome, email, telefone…" aria-label="Pesquisar contactos"/>
+          <select value={leadStatusFilter} onChange={(event) => setLeadStatusFilter(event.target.value)} aria-label="Filtrar por estado">
+            <option value="all">Todos os estados</option>
+            {Object.entries(statusLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </div>
+        {filteredLeads.length === 0 ? <div className="account-leads-empty">Não existem contactos que correspondam à pesquisa.</div> :
+        <div className="account-lead-list">{filteredLeads.map((lead) => <article className="account-lead" key={lead.id}>
           <div className="account-lead-main"><b>{lead.name}</b>
             <a href={"mailto:" + encodeURIComponent(lead.email)}><Mail size={12} style={{verticalAlign:"-2px",marginRight:4}}/>{lead.email}</a>
             {lead.whatsapp && <a href={"https://wa.me/" + lead.whatsapp.replace(/\D/g,"")} target="_blank" rel="noreferrer"><MessageCircle size={12} style={{verticalAlign:"-2px",marginRight:4}}/>{lead.whatsapp}</a>}
@@ -166,8 +184,8 @@ export default function DashboardClient() {
           <select aria-label={"Estado do contacto de " + lead.name} value={lead.status} disabled={updatingLead === lead.id} onChange={(event) => void updateLead(lead.id, event.target.value as Lead["status"])}>
             {Object.entries(statusLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
           </select>
-        </article>)}</div>
-      }
+        </article>)}</div>}
+      </>}
     </section>
 
     <div className="account-editor">
