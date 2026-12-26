@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, ExternalLink, LockKeyhole, LogOut, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ExternalLink, LockKeyhole, LogOut, RefreshCw, ShieldCheck, Newspaper, Send, Trash2 } from "lucide-react";
+
+type Announcement = { id: string; title: string; body: string; category: "product" | "update" | "campaign" | "news"; published_at: string };
 
 type Order = {
   id: string; name: string; email: string; whatsapp: string; bio: string;
@@ -14,6 +16,11 @@ export default function AdminPage() {
   const [password, setPassword] = useState("");
   const [authenticated, setAuthenticated] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+  const [announcementTitle, setAnnouncementTitle] = useState("");
+  const [announcementBody, setAnnouncementBody] = useState("");
+  const [announcementCategory, setAnnouncementCategory] = useState<Announcement["category"]>("update");
+  const [publishing, setPublishing] = useState(false);
   const [overview, setOverview] = useState<{orders:number;pendingOrders:number;activeProfiles:number;pendingRewards:number;availableRewards:number} | null>(null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
@@ -24,6 +31,10 @@ export default function AdminPage() {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Não foi possível carregar os pedidos.");
     setOrders(data.orders || []);
+    const announcementsResponse = await fetch("/api/admin/announcements", { cache: "no-store" });
+    const announcementsData = await announcementsResponse.json();
+    if (!announcementsResponse.ok) throw new Error(announcementsData.error || "Não foi possível carregar as novidades.");
+    setAnnouncements(announcementsData.announcements || []);
     const summaryResponse = await fetch("/api/admin/overview", { cache: "no-store" });
     const summary = await summaryResponse.json();
     if (!summaryResponse.ok) throw new Error(summary.error || "Não foi possível carregar as estatísticas.");
@@ -73,6 +84,36 @@ export default function AdminPage() {
     finally { setBusy(""); }
   }
 
+  async function publishAnnouncement(event: React.FormEvent) {
+    event.preventDefault(); setPublishing(true); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/admin/announcements", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: announcementTitle, body: announcementBody, category: announcementCategory }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Não foi possível publicar.");
+      setAnnouncementTitle(""); setAnnouncementBody("");
+      await load();
+      setNotice("Novidade publicada no painel de todos os representantes.");
+    } catch (e) { setError(e instanceof Error ? e.message : "Erro inesperado."); }
+    finally { setPublishing(false); }
+  }
+
+  async function deleteAnnouncement(id: string) {
+    if (!window.confirm("Apagar esta publicação para todos os representantes?")) return;
+    setBusy("announcement:" + id); setError("");
+    try {
+      const response = await fetch("/api/admin/announcements", {
+        method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Não foi possível apagar.");
+      setAnnouncements((items) => items.filter((item) => item.id !== id));
+    } catch (e) { setError(e instanceof Error ? e.message : "Erro inesperado."); }
+    finally { setBusy(""); }
+  }
+
   async function logout() {
     await fetch("/api/admin/session", { method: "DELETE" });
     setAuthenticated(false); setOrders([]);
@@ -112,6 +153,21 @@ export default function AdminPage() {
           <ShieldCheck size={19} color="#a8f36b"/>
           <p style={{fontSize:12,lineHeight:1.7,color:"#c4d1c7",margin:0}}><b style={{color:"#a8f36b"}}>Modo de teste:</b> a ativação publica a página durante 12 meses como oferta gratuita. Não confirma pagamento, não cria comissão e não permite levantamentos.</p>
         </div>
+        <section style={{padding:22,border:"1px solid #26352c",borderRadius:14,background:"#101814",marginBottom:22}}>
+          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16}}><Newspaper size={19} color="#a8f36b"/><div><h2 style={{font:"700 18px Manrope",margin:0}}>Mural da equipa</h2><p style={{fontSize:11,color:"#9aa9a1",margin:"4px 0 0"}}>Publica lançamentos, novos produtos, atualizações e notícias para os representantes.</p></div></div>
+          <form onSubmit={publishAnnouncement} style={{display:"grid",gap:10}}>
+            <input required minLength={3} maxLength={120} value={announcementTitle} onChange={(event)=>setAnnouncementTitle(event.target.value)} placeholder="Título da novidade" style={{padding:12,border:"1px solid #344238",borderRadius:9,background:"#080d0c",color:"#f2f6f3",font:"inherit"}}/>
+            <select value={announcementCategory} onChange={(event)=>setAnnouncementCategory(event.target.value as Announcement["category"])} style={{padding:12,border:"1px solid #344238",borderRadius:9,background:"#080d0c",color:"#f2f6f3"}}><option value="product">Novo produto</option><option value="update">Atualização</option><option value="campaign">Campanha</option><option value="news">Notícia</option></select>
+            <textarea required minLength={3} maxLength={3000} rows={4} value={announcementBody} onChange={(event)=>setAnnouncementBody(event.target.value)} placeholder="Escreve a mensagem que toda a equipa vai receber…" style={{padding:12,border:"1px solid #344238",borderRadius:9,background:"#080d0c",color:"#f2f6f3",font:"inherit",resize:"vertical"}}/>
+            <button disabled={publishing} className="button button-primary" style={{justifySelf:"start"}}>{publishing?"A publicar…":"Publicar para a equipa"} <Send size={15}/></button>
+          </form>
+          <div style={{display:"grid",gap:9,marginTop:20}}>
+            {announcements.length===0 ? <p style={{fontSize:12,color:"#9aa9a1"}}>Ainda não existem publicações.</p> : announcements.map((item)=><article key={item.id} style={{padding:14,border:"1px solid #26352c",borderRadius:10,display:"flex",gap:12,justifyContent:"space-between"}}>
+              <div><div style={{fontSize:9,color:"#a8f36b",letterSpacing:1,textTransform:"uppercase"}}>{({product:"Novo produto",update:"Atualização",campaign:"Campanha",news:"Notícia"})[item.category]} · {new Date(item.published_at).toLocaleDateString("pt-PT")}</div><b style={{display:"block",margin:"6px 0",fontSize:13}}>{item.title}</b><p style={{fontSize:11,color:"#b9c5bd",lineHeight:1.6,whiteSpace:"pre-wrap",margin:0}}>{item.body}</p></div>
+              <button type="button" aria-label="Apagar publicação" disabled={busy==="announcement:"+item.id} onClick={()=>void deleteAnnouncement(item.id)} style={{background:"transparent",border:0,color:"#ffb4a9",cursor:"pointer",alignSelf:"start"}}><Trash2 size={16}/></button>
+            </article>)}
+          </div>
+        </section>
         {notice&&<p role="status" style={{padding:13,borderRadius:10,background:"#14291c",color:"#b8f58a",fontSize:13}}>Página publicada sem pagamento: <a href={notice} target="_blank" rel="noreferrer" style={{textDecoration:"underline"}}>{notice} <ExternalLink size={12} style={{display:"inline"}}/></a></p>}
         {error&&<p role="alert" style={{color:"#ffb4a9",fontSize:13}}>{error}</p>}
         <div style={{display:"grid",gap:14}}>

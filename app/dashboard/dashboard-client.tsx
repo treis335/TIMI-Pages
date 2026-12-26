@@ -11,6 +11,7 @@ type Profile = {
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
 type TeamMember = { id: string; name: string; slug: string | null; photo_url: string | null; status: string; created_at: string; active: boolean; paid: boolean };
 type TeamSummary = { totalOrders: number; confirmedSales: number; pendingOrders: number; activePages: number; truncated: boolean };
+type Announcement = { id: string; title: string; body: string; category: "product" | "update" | "campaign" | "news"; published_at: string };
 type Lead = {
   id: string; name: string; email: string; whatsapp: string | null; message: string | null;
   status: "new" | "contacted" | "qualified" | "not_interested"; created_at: string;
@@ -24,6 +25,7 @@ export default function DashboardClient() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
   const [leads, setLeads] = useState<Lead[]>([]);
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [team, setTeam] = useState<TeamMember[]>([]);
   const [teamSummary, setTeamSummary] = useState<TeamSummary | null>(null);
   const [teamLoading, setTeamLoading] = useState(false);
@@ -49,6 +51,12 @@ export default function DashboardClient() {
       if (!response.ok) throw new Error(result.error || "Não foi possível carregar a conta.");
       setProfile(result.profile);
       setStats(result.stats);
+      if (result.profile) {
+        const announcementsResponse = await fetch("/api/account/announcements", { cache: "no-store" });
+        const announcementsResult = await announcementsResponse.json();
+        if (!announcementsResponse.ok) throw new Error(announcementsResult.error || "Não foi possível carregar as novidades.");
+        setAnnouncements(Array.isArray(announcementsResult.announcements) ? announcementsResult.announcements : []);
+      } else setAnnouncements([]);
       if (result.profile) {
         setTeamLoading(true);
         const teamResponse = await fetch("/api/account/team", { cache: "no-store" });
@@ -201,6 +209,15 @@ export default function DashboardClient() {
       <article><span>SALDO DISPONÍVEL</span><strong>{money(stats?.availableCents ?? 0)}</strong><small>Levantamentos ainda não disponíveis</small></article>
     </div>
 
+
+    <section className="account-announcements">
+      <div className="account-leads-heading"><div><span className="account-eyebrow">COMUNICAÇÃO DA TIMI PAGES</span><h2><MessageCircle size={19} style={{verticalAlign:"-3px",marginRight:8}}/>Novidades e atualizações</h2><p>Lançamentos, novos produtos, campanhas e informação importante para a equipa.</p></div><span className="account-status active">{announcements.length} publicações</span></div>
+      {announcements.length === 0 ? <div className="account-leads-empty">Ainda não existem novidades publicadas. Quando houver anúncios, aparecem aqui.</div> :
+        <div className="account-announcement-list">{announcements.map((item) => <article className="account-announcement" key={item.id}>
+          <div className="account-announcement-meta"><span className={"account-announcement-tag " + item.category}>{({product:"NOVO PRODUTO",update:"ATUALIZAÇÃO",campaign:"CAMPANHA",news:"NOTÍCIA"})[item.category]}</span><time>{new Date(item.published_at).toLocaleDateString("pt-PT",{day:"2-digit",month:"long",year:"numeric"})}</time></div>
+          <h3>{item.title}</h3><p>{item.body}</p>
+        </article>)}</div>}
+    </section>
 
     <section className="account-leads account-team">
       <div className="account-leads-heading"><div><span className="account-eyebrow">REDE DE RECOMENDAÇÃO</span><h2><Users size={19} style={{verticalAlign:"-3px",marginRight:8}}/>A minha equipa</h2><p>Representantes que chegaram através do teu link pessoal.</p></div><span className="account-status active">{teamSummary?.totalOrders ?? team.length} diretos</span></div>
