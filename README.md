@@ -42,7 +42,8 @@ No modelo **Confirm sign up**, usar `type=signup` no mesmo URL. Antes do lançam
 - `/dashboard` — área privada do representante.
 - `/api/referrals/validate` — valida links de recomendação ativos.
 - `/api/leads` — recebe pedidos de informação das páginas pessoais, com rate limit e consentimento explícito.
-- `/api/account/leads` — lista, atualiza e apaga contactos do representante autenticado.\n- As respostas por WhatsApp e email são preparadas localmente; não há envio automático nem campanhas.
+- `/api/account/leads` — lista, atualiza e apaga contactos do representante autenticado.
+- As respostas por WhatsApp e email são preparadas localmente; não há envio automático nem campanhas.
 - Os pedidos iniciados a partir de uma página pública guardam o slug e o ID do pedido do promotor que fez a recomendação.
 - O preço apresentado fica em `quoted_amount_cents`; nunca é tratado como pagamento recebido.
 - As recompensas de 20 € só são criadas quando uma confirmação real de pagamento preenche `payment_confirmed_at` e `purchase_amount_cents`. As ativações gratuitas não satisfazem essas condições.
