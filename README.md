@@ -12,14 +12,14 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 
 ## Estado atual
 - A apresentação comercial, o formulário de pedidos e o perfil público estão preparados.
-- A área privada em `/admin` permite consultar pedidos e ativar manualmente páginas durante 12 meses em modo gratuito de teste.\n- A área do representante em `/dashboard` usa acesso sem palavra-passe por link enviado ao email; a propriedade da página só é associada depois de o email ser confirmado e corresponder exatamente ao email do pedido.\n- O representante pode editar os dados da sua página, copiar o link pessoal e consultar recomendações diretas e saldo. O saldo permanece apenas informativo/teste enquanto não existirem pagamentos reais.
+- A área privada em `/admin` permite consultar pedidos e ativar manualmente páginas durante 12 meses em modo gratuito de teste.\n- A caixa de entrada em `/dashboard` recebe pedidos de informação enviados através das páginas replicadas; os dados ficam privados e o representante pode atualizar o estado de cada contacto.\n- A captura de contactos permanece desligada por defeito. Só ativar `TIMI_LEADS_ENABLED=true` depois de completar a política de privacidade, identificar o responsável pelo tratamento e validar os textos de consentimento.\n- A área do representante em `/dashboard` usa acesso sem palavra-passe por link enviado ao email; a propriedade da página só é associada depois de o email ser confirmado e corresponder exatamente ao email do pedido.\n- O representante pode editar os dados da sua página, copiar o link pessoal e consultar recomendações diretas e saldo. O saldo permanece apenas informativo/teste enquanto não existirem pagamentos reais.
 - A ativação de teste define `activation_mode=complimentary`; não preenche dados de pagamento, não cria recompensas e não representa uma venda.
 - Stripe, pagamentos em criptomoeda, checkout real e levantamentos estão deliberadamente fora do produto nesta fase.
 - A publicação de páginas de teste é manual; não existe cobrança nem renovação automática.
 
 ## Configuração independente
 Configurar apenas as variáveis em `TIMI-ENV.example`. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
-Aplicar por ordem as migrations `202612250001` a `202612250011` em `supabase/migrations/` num projeto Supabase exclusivo do TIMI Pages.
+Aplicar por ordem as migrations `202612250001` a `202612260001` em `supabase/migrations/` num projeto Supabase exclusivo do TIMI Pages.
 A chave `TIMI_SUPABASE_SERVICE_ROLE_KEY` é exclusivamente server-side e nunca deve ser exposta no browser.
 Definir `TIMI_ADMIN_SECRET` com uma palavra-passe longa e aleatória; a sessão administrativa é guardada num cookie HttpOnly, Secure em produção e SameSite=Strict.\nConfigurar em Supabase Auth > URL Configuration o Site URL e os Redirect URLs para cada ambiente. O acesso do representante usa Magic Link por email e PKCE. Atualizar os modelos **Magic link or OTP** e **Confirm sign up** para usarem token hash:
 
@@ -33,7 +33,7 @@ No modelo **Confirm sign up**, usar `type=signup` no mesmo URL. Antes do lançam
 - `/demo` — demonstração de perfil.
 - `/p/[slug]` — página pública de um perfil ativo.
 - `/admin` — painel privado para gerir pedidos e ativar páginas de teste.\n- `/entrar` — pedido de link de acesso por email.\n- `/dashboard` — área privada do representante.
-- `/api/referrals/validate` — valida links de recomendação ativos.
+- `/api/referrals/validate` — valida links de recomendação ativos.\n- `/api/leads` — recebe pedidos de informação das páginas pessoais, com rate limit e consentimento explícito.\n- `/api/account/leads` — lista e atualiza contactos do representante autenticado.
 - Os pedidos iniciados a partir de uma página pública guardam o slug e o ID do pedido do promotor que fez a recomendação.
 - O preço apresentado fica em `quoted_amount_cents`; nunca é tratado como pagamento recebido.
 - As recompensas de 20 € só são criadas quando uma confirmação real de pagamento preenche `payment_confirmed_at` e `purchase_amount_cents`. As ativações gratuitas não satisfazem essas condições.
