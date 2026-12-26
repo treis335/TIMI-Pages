@@ -17,7 +17,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <section className="account-auth-card">
       <span className="account-eyebrow">A TUA ÁREA TIMI PAGES</span>
       <h1>Entra na tua conta.</h1>
-      <p>Continua com a tua conta Google. É simples, rápido e seguro.</p>
+      <p>Entra no painel temporário ou utiliza a tua conta Google quando a autenticação definitiva estiver configurada.</p>
       {status && messages[status] && <div className="account-alert">{messages[status]}</div>}
       <LoginForm />
       <small>Usa a mesma conta Google associada à tua página.</small>
