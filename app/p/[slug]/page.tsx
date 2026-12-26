@@ -6,7 +6,7 @@ import ProfileShare from "./profile-share";
 import LeadCaptureForm from "./lead-capture-form";
 
 export const dynamic = "force-dynamic";
-type WebsiteTheme = "signature" | "editorial" | "minimal" | "studio" | "horizon";
+type WebsiteTheme = "signature" | "editorial" | "minimal" | "studio" | "horizon" | "atelier";
 type Profile = { name:string; slug:string; bio:string; whatsapp:string; city:string|null; photo_url:string|null; website_theme:string; website_layout:string; headline:string|null; about_title:string|null; about_text:string|null; cta_label:string|null; contact_text:string|null; expires_at:string; active:boolean };
 
 function safePhoto(value:string|null):string|null {
@@ -64,7 +64,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
   if(!p)notFound();
 
   const demoMode=slug==="alex-exemplo";
-  const websiteTheme: WebsiteTheme = ["signature","editorial","minimal","studio","horizon"].includes(p.website_theme) ? p.website_theme as WebsiteTheme : "signature";
+  const websiteTheme: WebsiteTheme = ["signature","editorial","minimal","studio","horizon","atelier"].includes(p.website_theme) ? p.website_theme as WebsiteTheme : "signature";
   const photoUrl=safePhoto(p.photo_url);
   const initials=p.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
   const phone=p.whatsapp.replace(/[^\d+]/g,"").replace(/^\+/,"");
