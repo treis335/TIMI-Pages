@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, LockKeyhole } from "lucide-react";
 
 const field: React.CSSProperties = { width:"100%", border:"1px solid #dce5dc", background:"#fff", color:"#17221b", borderRadius:9, padding:"14px 15px", font:"inherit", fontSize:14 };
 const label: React.CSSProperties = { display:"grid", gap:8, color:"#26372b", fontSize:12, fontWeight:700 };
@@ -70,7 +70,7 @@ export default function CheckoutPage() {
             </div>
           </div>
           {error&&<p role="alert" style={{color:"#b42318",fontSize:12,marginTop:16}}>{error}</p>}
-          <button disabled={busy} className="button button-primary" style={{width:"100%",marginTop:24,fontSize:14,opacity:busy?0.65:1}}>{busy?"A enviar pedido…":<>Enviar pedido <ArrowRight size={17}/></>}</button>
+          <button disabled={busy} className="button button-primary" style={{width:"100%",marginTop:24,fontSize:14,opacity:busy?0.65:1}}>{busy?"A enviar pedido…":<>Enviar pedido de adesão <ArrowRight size={17}/></>}</button>
           <p style={{fontSize:10,color:"#879187",lineHeight:1.6,textAlign:"center",margin:"13px 0 0"}}>Não é efetuado qualquer pagamento nesta etapa.</p>
         </form>
         <aside style={{background:"#142019",border:"1px solid #a8f36b40",borderRadius:14,padding:23,color:"#f2f6f3"}}>
