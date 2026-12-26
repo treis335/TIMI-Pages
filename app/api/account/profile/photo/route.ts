@@ -39,7 +39,25 @@ export async function POST(request: Request) {
     const profile = await getOrClaimProfile(user);
     if (!profile) return NextResponse.json({ error: "Ainda não existe uma página ativa associada a este email." }, { status: 404 });
 
-    const form = await request.formData();
+    const reader = request.body?.getReader();
+    if (!reader) return NextResponse.json({ error: "Pedido inválido." }, { status: 400 });
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BYTES + 64 * 1024) {
+        await reader.cancel();
+        return NextResponse.json({ error: "A imagem não pode ultrapassar 4 MB." }, { status: 413 });
+      }
+      chunks.push(value);
+    }
+    const body = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { body.set(chunk, offset); offset += chunk.byteLength; }
+    const boundedRequest = new Request(request.url, { method: "POST", headers: request.headers, body });
+    const form = await boundedRequest.formData();
     const file = form.get("photo");
     if (!(file instanceof File)) return NextResponse.json({ error: "Seleciona uma fotografia." }, { status: 400 });
     if (file.size < 1 || file.size > MAX_BYTES) return NextResponse.json({ error: "A imagem não pode ultrapassar 4 MB." }, { status: 413 });
