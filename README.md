@@ -23,7 +23,7 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 
 ## Configuração independente
 Configurar apenas as variáveis em `TIMI-ENV.example`. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
-Aplicar por ordem as migrations `202612250001` a `202612260001` em `supabase/migrations/` num projeto Supabase exclusivo do TIMI Pages.
+Aplicar por ordem as migrations `202612250001` a `202612260003` em `supabase/migrations/` num projeto Supabase exclusivo do TIMI Pages.
 A chave `TIMI_SUPABASE_SERVICE_ROLE_KEY` é exclusivamente server-side e nunca deve ser exposta no browser.
 Definir `TIMI_ADMIN_SECRET` com uma palavra-passe longa e aleatória; a sessão administrativa é guardada num cookie HttpOnly, Secure em produção e SameSite=Strict.
 Configurar em Supabase Auth > URL Configuration o Site URL e os Redirect URLs para cada ambiente. O acesso do representante usa Magic Link por email e PKCE. Atualizar os modelos **Magic link or OTP** e **Confirm sign up** para usarem token hash:
@@ -36,7 +36,7 @@ No modelo **Confirm sign up**, usar `type=signup` no mesmo URL. Antes do lançam
 - `/` — apresentação comercial.
 - `/checkout` — formulário para pedir uma página, sem pagamento.
 - `/demo` — demonstração de perfil.
-- `/p/[slug]` — página pública de um perfil ativo.
+- `/p/[slug]` — website público de um perfil ativo, com três temas visuais e conteúdo pessoal editável (headline, apresentação, secção sobre e chamada para contacto).
 - `/admin` — painel privado para gerir pedidos e ativar páginas de teste.
 - `/entrar` — pedido de link de acesso por email.
 - `/dashboard` — área privada do representante.
