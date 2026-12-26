@@ -19,7 +19,6 @@ export default function CheckoutPage() {
       .catch(() => undefined);
     return () => { mounted = false; };
   }, []);
-  const price = referral ? 50 : 100;
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
   const [done,setDone] = useState(false);
@@ -73,15 +72,16 @@ export default function CheckoutPage() {
           <button disabled={busy} className="button button-primary" style={{width:"100%",marginTop:24,fontSize:14,opacity:busy?0.65:1}}>{busy?"A enviar pedido…":<>Enviar pedido de adesão <ArrowRight size={17}/></>}</button>
           <p style={{fontSize:10,color:"#879187",lineHeight:1.6,textAlign:"center",margin:"13px 0 0"}}>Não é efetuado qualquer pagamento nesta etapa.</p>
         </form>
-        <aside style={{background:"#142019",border:"1px solid #a8f36b40",borderRadius:14,padding:23,color:"#f2f6f3"}}>
-          <div style={{fontSize:10,color:"#a8f36b",fontWeight:800,letterSpacing:1.5}}>RESUMO DA OFERTA</div>
-          <div style={{font:"800 44px Manrope",letterSpacing:-2,marginTop:10}}>{price} €</div>
-          <div style={{fontSize:12,color:"#a9b6ad"}}>{referral ? "50 € de desconto · link validado · 12 meses" : "Preço direto previsto · 12 meses"}</div>
-          {referral && <div style={{fontSize:11,color:"#a8f36b",marginTop:8}}>Desconto de 50 € aplicado.</div>}
-          <div style={{height:1,background:"#ffffff20",margin:"22px 0"}}/>
-          {["Página pessoal personalizada","Escolha entre cinco temas visuais","Alojamento previsto durante 12 meses","Link próprio e QR Code para partilhar"].map(x=><div key={x} style={{display:"flex",gap:9,alignItems:"center",fontSize:11,margin:"13px 0"}}><Check size={15} color="#a8f36b"/>{x}</div>)}
-          <div style={{display:"flex",gap:9,marginTop:23,paddingTop:17,borderTop:"1px solid #ffffff20",fontSize:11,lineHeight:1.6}}><Check size={18} color="#a8f36b"/><span>Sem cobrança nesta fase. O preço e as condições finais serão confirmados antes de qualquer contratação.</span></div>
-          <p style={{fontSize:10,lineHeight:1.6,color:"#a9b6ad",margin:"18px 0 0"}}>O envio deste formulário não cria uma página nem inicia um pagamento.</p>
+        <aside className="checkout-expectations">
+          <div className="checkout-expectations-icon"><ShieldCheck size={20}/></div>
+          <div className="checkout-expectations-kicker">ANTES DE AVANÇARES</div>
+          <h2>Primeiro esclarecemos tudo.</h2>
+          <p>Este formulário serve apenas para registar o teu pedido. A equipa confirma contigo as condições, o que está incluído e os próximos passos antes de qualquer contratação.</p>
+          <ul>
+            <li><Check size={16}/> Sem pagamento nesta fase</li>
+            <li><Check size={16}/> Sem publicação automática</li>
+            <li><Check size={16}/> Sem compromisso de avançar</li>
+          </ul>
         </aside>
       </div>
     </div>
