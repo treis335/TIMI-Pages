@@ -40,7 +40,7 @@ export default function CheckoutPage() {
       <div style={{width:54,height:54,borderRadius:18,background:"#e8f2e3",color:"#5f9846",display:"grid",placeItems:"center",margin:"0 auto 18px"}}><Check size={28}/></div>
       <div style={{fontSize:10,letterSpacing:1.5,fontWeight:800,color:"#5f9846"}}>TIMI PAGES</div>
       <h1 style={{font:"800 30px Manrope",margin:"12px 0"}}>Pedido recebido.</h1>
-      <p style={{fontSize:13,lineHeight:1.8,color:"#718075"}}>Os teus dados ficaram registados. Nesta fase ainda não existe pagamento nem publicação automática. Não foi cobrado qualquer valor.</p>
+      <p style={{fontSize:13,lineHeight:1.8,color:"#718075"}}>O teu pedido ficou registado. Nesta fase não existe pagamento nem publicação automática. A equipa poderá analisar os dados e esclarecer os próximos passos.</p>
       <Link href="/" className="button button-primary" style={{marginTop:12}}>Voltar ao início <ArrowRight size={16}/></Link>
     </section>
   </main>;
@@ -53,9 +53,9 @@ export default function CheckoutPage() {
       </header>
       <div className="checkout-grid" style={{display:"grid",gridTemplateColumns:"minmax(0,1.3fr) minmax(230px,.7fr)",gap:22,alignItems:"start",marginTop:35}}>
         <form onSubmit={submit} style={{background:"#f5f8f4",borderRadius:16,padding:"clamp(22px,5vw,38px)",color:"#17221b"}}>
-          <div style={{color:"#5f9846",fontSize:10,fontWeight:800,letterSpacing:1.6}}>PASSO FINAL · PEDIDO DE ADESÃO</div>
-          <h1 style={{font:"800 32px Manrope",letterSpacing:-1.5,margin:"12px 0 8px"}}>Vamos preparar a tua página.</h1>
-          <p style={{fontSize:13,lineHeight:1.7,color:"#748176",marginBottom:26}}>Deixa os teus dados para receberes a confirmação da oferta e dos próximos passos. Este pedido ainda não é uma compra e não implica qualquer pagamento.</p>
+          <div style={{color:"#5f9846",fontSize:10,fontWeight:800,letterSpacing:1.6}}>PEDIDO DE INFORMAÇÃO · SEM COMPROMISSO</div>
+          <h1 style={{font:"800 32px Manrope",letterSpacing:-1.5,margin:"12px 0 8px"}}>Vamos falar sobre a tua página.</h1>
+          <p style={{fontSize:13,lineHeight:1.7,color:"#748176",marginBottom:26}}>Regista os teus dados para a equipa analisar o pedido e esclarecer as condições e os próximos passos. Não é uma compra e não implica qualquer pagamento.</p>
           <div style={{display:"grid",gap:17}}>
             <label style={label}>Nome a apresentar *<input required maxLength={70} style={field} value={form.name} onChange={e=>set("name",e.target.value)} placeholder="O teu nome"/></label>
             <label style={label}>Email *<input required type="email" maxLength={150} style={field} value={form.email} onChange={e=>set("email",e.target.value)} placeholder="nome@email.com"/></label>
@@ -69,7 +69,7 @@ export default function CheckoutPage() {
             </div>
           </div>
           {error&&<p role="alert" style={{color:"#b42318",fontSize:12,marginTop:16}}>{error}</p>}
-          <button disabled={busy} className="button button-primary" style={{width:"100%",marginTop:24,fontSize:14,opacity:busy?0.65:1}}>{busy?"A enviar pedido…":<>Enviar pedido de adesão <ArrowRight size={17}/></>}</button>
+          <button disabled={busy} className="button button-primary" style={{width:"100%",marginTop:24,fontSize:14,opacity:busy?0.65:1}}>{busy?"A enviar pedido…":<>Enviar pedido de informação <ArrowRight size={17}/></>}</button>
           <p style={{fontSize:10,color:"#879187",lineHeight:1.6,textAlign:"center",margin:"13px 0 0"}}>Não é efetuado qualquer pagamento nesta etapa.</p>
         </form>
         <aside className="checkout-expectations">
