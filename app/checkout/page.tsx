@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ShieldCheck } from "lucide-react";
 
 const field: React.CSSProperties = { width:"100%", border:"1px solid #dce5dc", background:"#fff", color:"#17221b", borderRadius:9, padding:"14px 15px", font:"inherit", fontSize:14 };
 const label: React.CSSProperties = { display:"grid", gap:8, color:"#26372b", fontSize:12, fontWeight:700 };
