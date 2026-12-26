@@ -8,7 +8,8 @@ create or replace view public.timi_public_profiles
 with (security_invoker = true, security_barrier = true)
 as
 select slug, name, bio, whatsapp, city, photo_url, expires_at, active,
-       website_theme, website_layout, headline, about_title, about_text, cta_label, contact_text
+       website_theme, headline, about_title, about_text, cta_label, contact_text,
+       website_layout
   from public.timi_profiles
  where active = true
    and expires_at > now();
