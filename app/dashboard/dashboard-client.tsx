@@ -206,16 +206,19 @@ export default function DashboardClient() {
       <div className="website-theme-picker">
         <span className="account-eyebrow">APARÊNCIA DO WEBSITE</span>
         <h3>Escolhe o estilo da tua página</h3>
-        <div className="website-theme-options">
+        <div className="website-theme-gallery">
           {([
             ["signature", "Signature", "Escuro, moderno e marcante"],
-            ["editorial", "Editorial", "Elegante, com foco na fotografia"],
-            ["minimal", "Minimal", "Claro, simples e direto"],
+            ["editorial", "Editorial", "Elegante e inspirado em revistas"],
+            ["minimal", "Minimal", "Claro, leve e direto"],
           ] as const).map(([value, title, description]) => (
-            <button type="button" key={value} className={profile.website_theme === value ? "website-theme-option selected" : "website-theme-option"} onClick={() => setProfile({ ...profile, website_theme: value })}>
-              <span className={"website-theme-preview preview-" + value}><i/><i/><i/></span>
-              <b>{title}</b><small>{description}</small>
-              {profile.website_theme === value && <span className="theme-selected"><Check size={13}/> Selecionado</span>}
+            <button type="button" key={value} aria-pressed={profile.website_theme === value} className={profile.website_theme === value ? "website-template-card selected" : "website-template-card"} onClick={() => setProfile({ ...profile, website_theme: value })}>
+              <span className={"website-template-shot shot-" + value}>
+                <span className="template-shot-nav"><i>t.</i><i/><i/></span>
+                <span className="template-shot-body"><span className="template-shot-kicker">APRESENTAÇÃO PESSOAL</span><b>{profile.name || "O teu nome"}</b><span className="template-shot-copy">{profile.bio || "A tua apresentação aparece aqui."}</span><span className="template-shot-button">{profile.cta_label || "Fala comigo"}</span></span>
+                <span className="template-shot-photo">{(profile.name || "T").trim().charAt(0).toUpperCase()}</span>
+              </span>
+              <span className="website-template-meta"><b>{title}</b><small>{description}</small>{profile.website_theme === value && <span className="theme-selected"><Check size={13}/> Modelo selecionado</span>}</span>
             </button>
           ))}
         </div>
