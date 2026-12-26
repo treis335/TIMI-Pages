@@ -9,7 +9,7 @@ export async function GET(request: Request) {
     const origin = new URL(request.url).origin;
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${origin}/auth/callback` },
+      options: { redirectTo: `${origin}/auth/callback`, queryParams: { prompt: "select_account" } },
     });
 
     if (error || !data.url) {
