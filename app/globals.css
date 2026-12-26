@@ -1025,3 +1025,41 @@ button,input,textarea,select{max-width:100%;font:inherit}
  .showroom-card{transition:none}
  .showroom-card:hover{transform:none}
 }
+
+
+/* Interaction polish: consistent motion, focus states and touch feedback */
+:root{scroll-behavior:smooth}
+a,button,input,textarea,select,.showroom-card,.guest-site-mock{ -webkit-tap-highlight-color:transparent }
+a,button,.nav-login,.nav-cta,.button,.showcase-primary,.showcase-secondary,.guest-preview-side-cta,.guest-preview-save,.guest-preview-theme-list button,.guest-preview-layout-list button,.guest-preview-device-switch button{
+ transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease,opacity .18s ease;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{
+ outline:2px solid var(--green);outline-offset:3px
+}
+.button:active,.showcase-primary:active,.guest-preview-side-cta:active,.guest-preview-save:active{transform:translateY(1px) scale(.99)}
+.nav-links a,.text-link,.showroom-gallery-footer a,.guest-preview-top-right>a{transition:color .18s ease,opacity .18s ease}
+.benefit-card,.price-card,.conditions-card,.guest-preview-control-card,.guest-preview-live-card,.guest-preview-stats article{
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease
+}
+.benefit-card:hover,.guest-preview-stats article:hover{transform:translateY(-3px);border-color:#a8f36b40}
+.guest-preview-theme-list button:hover,.guest-preview-layout-list button:hover{border-color:#a8f36b80;background:#a8f36b0d}
+.guest-preview-device-switch button:hover{color:#c5f6a8;border-color:#a8f36b80}
+.guest-site-mock{transform-origin:top center;transition:width .28s ease,min-height .28s ease,border-radius .28s ease,box-shadow .28s ease,background-color .28s ease}
+.guest-site-mock.guest-device-mobile{animation:device-in .28s ease both}
+.guest-site-mock:not(.guest-device-mobile){animation:device-out .28s ease both}
+.showroom-device-front,.showroom-device-back{will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.showroom-hero-art:hover .showroom-device-front{transform:translate3d(0,-7px,0) rotate(5deg);box-shadow:0 42px 100px #000b}
+.showroom-hero-art:hover .showroom-device-back{transform:translate3d(0,5px,0) rotate(-12deg)}
+.showroom-card:focus-within{border-color:#a8f36b88;box-shadow:0 14px 40px #0004}
+input,textarea,select{transition:border-color .18s ease,box-shadow .18s ease}
+.guest-preview-control-card input:focus,.guest-preview-control-card textarea:focus{border-color:#a8f36b;box-shadow:0 0 0 3px #a8f36b18}
+@keyframes device-in{from{opacity:.75;transform:translateY(5px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes device-out{from{opacity:.9;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:none){
+ .showroom-card:hover,.benefit-card:hover,.guest-preview-stats article:hover{transform:none}
+ .showroom-hero-art:hover .showroom-device-front{transform:rotate(7deg)}
+ .showroom-hero-art:hover .showroom-device-back{transform:rotate(-10deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
