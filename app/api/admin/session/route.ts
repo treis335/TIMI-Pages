@@ -11,8 +11,9 @@ export async function GET(request: Request) {
     const allowedEmail = process.env.TIMI_ADMIN_EMAIL?.trim().toLowerCase();
     const signedInEmail = data.user?.email?.trim().toLowerCase();
     const verified = Boolean(data.user?.email_confirmed_at);
+    const sessionSecretConfigured = Boolean(process.env.TIMI_ADMIN_SECRET);
 
-    if (error || !allowedEmail || !signedInEmail || signedInEmail !== allowedEmail || !verified) {
+    if (error || !allowedEmail || !sessionSecretConfigured || !signedInEmail || signedInEmail !== allowedEmail || !verified) {
       return NextResponse.json(
         { authenticated: false },
         { headers: { "Set-Cookie": adminCookie("clear"), "Cache-Control": "no-store" } },
