@@ -54,10 +54,10 @@ export default function PreviewClient() {
       <section className="guest-preview-main">
         <div className="guest-preview-heading"><div><span className="guest-preview-kicker">O TEU ESPAÇO</span><h1>Olá, Alex.</h1><p>Este é o teu painel. Aqui geres a tua página e acompanhas a atividade.</p></div><button type="button" className="guest-preview-notification" aria-label="Notificações"><Bell size={17}/><i/></button></div>
         <div className="guest-preview-stats">
-          <article><span>VISITAS À PÁGINA</span><b>248</b><small>Últimos 30 dias</small></article>
-          <article><span>CONTACTOS RECEBIDOS</span><b>12</b><small>3 por acompanhar</small></article>
-          <article><span>RECOMENDAÇÕES DIRETAS</span><b>4</b><small>Compras associadas</small></article>
-          <article><span>SALDO ACUMULADO</span><b>80 €</b><small>Exemplo ilustrativo</small></article>
+          <article><span>IDENTIDADE VISUAL</span><b>6 temas</b><small>Escolhe o teu estilo</small></article>
+          <article><span>COMPOSIÇÃO</span><b>3 opções</b><small>Organiza a apresentação</small></article>
+          <article><span>CONTEÚDO</span><b>À tua medida</b><small>Textos personalizáveis</small></article>
+          <article><span>PARTILHA</span><b>Um link</b><small>Pronto para divulgar</small></article>
         </div>
 
         <div className="guest-preview-section-title"><div><span className="guest-preview-kicker">A TUA PÁGINA</span><h2>Personaliza o teu website</h2><p>Experimenta as opções. Nada será guardado.</p></div><span className="guest-preview-live"><i/> Pré-visualização</span></div>
