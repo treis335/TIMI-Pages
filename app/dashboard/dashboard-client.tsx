@@ -2,7 +2,7 @@
 
 import { type FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, Users, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, Users, Mail, MessageCircle, MessageSquareText } from "lucide-react";
 
 type Profile = {
   id: string; order_id: string; slug: string; name: string; bio: string; whatsapp: string;
@@ -67,6 +67,20 @@ export default function DashboardClient() {
     finally { setSaving(false); }
   }
 
+  function followUpMessage(lead: Lead) {
+    return `Olá ${lead.name}, obrigado pelo teu pedido de informação através da minha página. Sou ${profile?.name} e estou disponível para esclarecer as tuas questões. Quando te dá mais jeito conversarmos?`;
+  }
+
+  async function copyFollowUp(lead: Lead) {
+    try {
+      await navigator.clipboard.writeText(followUpMessage(lead));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setError("Não foi possível copiar a mensagem neste dispositivo.");
+    }
+  }
+
   async function updateLead(id: string, status: Lead["status"]) {
     setUpdatingLead(id); setError("");
     try {
@@ -124,6 +138,11 @@ export default function DashboardClient() {
             {lead.whatsapp && <a href={"https://wa.me/" + lead.whatsapp.replace(/\D/g,"")} target="_blank" rel="noreferrer"><MessageCircle size={12} style={{verticalAlign:"-2px",marginRight:4}}/>{lead.whatsapp}</a>}
             {lead.message && <p>{lead.message}</p>}
             <div className="account-lead-meta">{new Date(lead.created_at).toLocaleString("pt-PT",{dateStyle:"medium",timeStyle:"short"})}</div>
+            <div className="account-lead-actions">
+              {lead.whatsapp && <a href={"https://wa.me/" + lead.whatsapp.replace(/\\D/g,"") + "?text=" + encodeURIComponent(followUpMessage(lead))} target="_blank" rel="noreferrer"><MessageCircle size={13}/> WhatsApp</a>}
+              <a href={"mailto:" + lead.email + "?subject=" + encodeURIComponent("O teu pedido de informação") + "&body=" + encodeURIComponent(followUpMessage(lead))}><Mail size={13}/> Email</a>
+              <button type="button" onClick={() => void copyFollowUp(lead)}><Copy size={13}/> {copied ? "Copiado" : "Copiar mensagem"}</button>
+            </div>
           </div>
           <select aria-label={"Estado do contacto de " + lead.name} value={lead.status} disabled={updatingLead === lead.id} onChange={(event) => void updateLead(lead.id, event.target.value as Lead["status"])}>
             {Object.entries(statusLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
