@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "../../../../lib/supabase/server";
-import { adminCookie, isAdminRequest, sameOrigin } from "../../../../lib/admin";
+import { adminCookie, sameOrigin } from "../../../../lib/admin";
 
 export const runtime = "nodejs";
 
