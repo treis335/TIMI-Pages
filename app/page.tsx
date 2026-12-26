@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Check, ChevronDown, Globe2, LayoutTemplate, Smartphone, Palette, ShieldCheck, Sparkles } from "lucide-react";
 
 const benefits = [
-  { icon: Palette, title: "Uma identidade visual tua", text: "Escolhe entre cinco temas visuais e diferentes composições para a página não parecer mais um perfil igual a todos os outros." },
+  { icon: Palette, title: "Uma identidade visual tua", text: "Escolhe entre seis identidades visuais e diferentes composições para a página não parecer mais um perfil igual a todos os outros." },
   { icon: LayoutTemplate, title: "Uma apresentação completa", text: "Nome, fotografia, texto de apresentação e formas de contacto reunidos num endereço próprio." },
   { icon: Smartphone, title: "Feita para qualquer ecrã", text: "Uma experiência cuidada em telemóveis, tablets e computadores, sem precisares de conhecimentos técnicos." },
   { icon: Globe2, title: "Um link pronto a partilhar", text: "Coloca a tua página na bio, envia por WhatsApp ou partilha o QR Code em conversas e eventos." },
@@ -26,9 +26,9 @@ export default function Home() {
       <div className="hero-copy">
         <div className="eyebrow"><span className="pulse"/> A TUA PRESENÇA DIGITAL</div>
         <h1>A tua apresentação.<br/><em>Num link que é só teu.</em></h1>
-        <p className="hero-text">Uma página pessoal profissional para te apresentares, partilhares informação e receberes contactos — sem dependeres de mensagens soltas ou de um perfil nas redes sociais.</p>
+        <p className="hero-text">O teu espaço profissional na internet. Apresenta quem és, partilha o que fazes e facilita o primeiro contacto — tudo num endereço simples de guardar e partilhar.</p>
         <div className="hero-actions"><a className="button button-primary" href="/demo">Ver a página por dentro <ArrowRight size={18}/></a><a className="text-link" href="#condicoes">Como funciona <ArrowRight size={15}/></a></div>
-        <div className="hero-proof"><span><Check size={15}/> Condições confirmadas antes de avançar</span><span><Check size={15}/> Alojamento conforme condições acordadas</span><span><Check size={15}/> Sem editor complicado</span></div>
+        <div className="hero-proof"><span><Check size={15}/> Condições confirmadas antes de avançar</span><span><Check size={15}/> Condições claras antes de avançar</span><span><Check size={15}/> Sem configurações técnicas</span></div>
         <p className="hero-account-link">Já tens uma página? <a href="/entrar">Entrar na tua conta <ArrowRight size={13}/></a></p>
       </div>
       <div className="visual-stage" id="modelo" aria-label="Exemplo visual de uma página pessoal">
