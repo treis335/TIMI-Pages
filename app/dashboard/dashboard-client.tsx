@@ -8,9 +8,9 @@ type Profile = {
   id: string; order_id: string; slug: string; name: string; bio: string; whatsapp: string;
   city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal" | "studio" | "horizon"; website_layout: "split" | "portrait-left" | "centered"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
 };
-type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
+type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number; level1PendingCents: number; level1AvailableCents: number; level2PendingCents: number; level2AvailableCents: number };
 type TeamMember = { id: string; name: string; slug: string | null; photo_url: string | null; status: string; created_at: string; active: boolean; paid: boolean };
-type TeamSummary = { totalOrders: number; confirmedSales: number; pendingOrders: number; activePages: number; truncated: boolean };
+type TeamSummary = { totalOrders: number; confirmedSales: number; pendingOrders: number; activePages: number; truncated: boolean; secondLevelTotal: number; secondLevelSales: number; secondLevelPending: number; secondLevelActivePages: number; secondLevelTruncated: boolean };
 type Lead = {
   id: string; name: string; email: string; whatsapp: string | null; message: string | null;
   status: "new" | "contacted" | "qualified" | "not_interested"; created_at: string;
@@ -25,6 +25,7 @@ export default function DashboardClient() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [team, setTeam] = useState<TeamMember[]>([]);
+  const [secondLevelTeam, setSecondLevelTeam] = useState<TeamMember[]>([]);
   const [teamSummary, setTeamSummary] = useState<TeamSummary | null>(null);
   const [teamLoading, setTeamLoading] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -57,7 +58,7 @@ export default function DashboardClient() {
         setTeam(Array.isArray(teamResult.members) ? teamResult.members : []);
         setTeamSummary(teamResult.summary || null);
         setTeamLoading(false);
-      } else setTeam([]);
+      } else { setTeam([]); setSecondLevelTeam([]); setTeamSummary(null); }
       if (result.profile) {
         const leadResponse = await fetch("/api/account/leads", { cache: "no-store" });
         const leadResult = await leadResponse.json();
@@ -202,6 +203,11 @@ export default function DashboardClient() {
     </div>
 
 
+    <div className="account-commission-levels">
+      <article><span>COMISSÃO · NÍVEL 1 · 40%</span><strong>{money((stats?.level1PendingCents ?? 0) + (stats?.level1AvailableCents ?? 0))}</strong><small>{money(stats?.level1PendingCents ?? 0)} pendentes · {money(stats?.level1AvailableCents ?? 0)} disponíveis</small></article>
+      <article><span>COMISSÃO · NÍVEL 2 · 10%</span><strong>{money((stats?.level2PendingCents ?? 0) + (stats?.level2AvailableCents ?? 0))}</strong><small>{money(stats?.level2PendingCents ?? 0)} pendentes · {money(stats?.level2AvailableCents ?? 0)} disponíveis</small></article>
+    </div>
+
     <section className="account-leads account-team">
       <div className="account-leads-heading"><div><span className="account-eyebrow">REDE DE RECOMENDAÇÃO</span><h2><Users size={19} style={{verticalAlign:"-3px",marginRight:8}}/>A minha equipa</h2><p>Representantes que chegaram através do teu link pessoal.</p></div><span className="account-status active">{teamSummary?.totalOrders ?? team.length} diretos</span></div>
       <div className="account-team-summary">
@@ -216,8 +222,22 @@ export default function DashboardClient() {
           <div className="account-team-avatar">{member.photo_url ? <img src={member.photo_url} alt="" referrerPolicy="no-referrer"/> : member.name.trim().charAt(0).toUpperCase()}</div>
           <div className="account-team-member-main"><b>{member.name}</b><small>Registado em {new Date(member.created_at).toLocaleDateString("pt-PT")}</small>{member.slug && <Link href={"/p/" + member.slug} target="_blank">Ver página <ExternalLink size={12}/></Link>}</div>
           <span className={member.paid ? "account-status active" : "account-status"}>{member.paid ? "Venda confirmada" : member.status === "request_received" ? "Pedido recebido · por pagar" : member.status === "cancelled" ? "Pedido cancelado" : member.status === "expired" ? "Expirado" : "Sem pagamento confirmado"}</span>
+        </article>)}</div>
+      <div className="account-second-level-heading"><div><span className="account-eyebrow">NÍVEL 2</span><h3>Equipa da tua equipa</h3><p>Representantes recomendados diretamente pelos teus convidados.</p></div><span className="account-status">{teamSummary?.secondLevelTotal ?? secondLevelTeam.length} indiretos</span></div>
+      <div className="account-team-summary">
+        <article><span>PEDIDOS NÍVEL 2</span><strong>{teamSummary?.secondLevelTotal ?? secondLevelTeam.length}</strong><small>Rede de segundo nível</small></article>
+        <article><span>VENDAS CONFIRMADAS</span><strong>{teamSummary?.secondLevelSales ?? secondLevelTeam.filter((member) => member.paid).length}</strong><small>Pagamentos confirmados</small></article>
+        <article><span>PEDIDOS POR TRATAR</span><strong>{teamSummary?.secondLevelPending ?? secondLevelTeam.filter((member) => member.status === "request_received").length}</strong><small>Ainda sem pagamento</small></article>
+        <article><span>PÁGINAS ATIVAS</span><strong>{teamSummary?.secondLevelActivePages ?? secondLevelTeam.filter((member) => member.active).length}</strong><small>Perfis ativos</small></article>
+      </div>
+      {teamSummary?.secondLevelTruncated && <p className="account-reward-note">Os indicadores do nível 2 consideram os 500 diretos mais recentes e até 500 membros indiretos.</p>}
+      {secondLevelTeam.length === 0 ? <div className="account-leads-empty">Ainda não existem representantes no segundo nível.</div> :
+        <div className="account-team-list">{secondLevelTeam.map((member) => <article className="account-team-member" key={member.id}>
+          <div className="account-team-avatar">{member.photo_url ? <img src={member.photo_url} alt="" referrerPolicy="no-referrer"/> : member.name.trim().charAt(0).toUpperCase()}</div>
+          <div className="account-team-member-main"><b>{member.name}</b><small>Registado em {new Date(member.created_at).toLocaleDateString("pt-PT")}</small>{member.slug && <Link href={"/p/" + member.slug} target="_blank">Ver página <ExternalLink size={12}/></Link>}</div>
+          <span className={member.paid ? "account-status active" : "account-status"}>{member.paid ? "Venda confirmada" : member.status === "request_received" ? "Pedido recebido · por pagar" : member.status === "cancelled" ? "Pedido cancelado" : member.status === "expired" ? "Expirado" : "Sem pagamento confirmado"}</span>
         </article>)}</div>}
-      <p className="account-reward-note">Esta área mostra apenas recomendações diretas. Não existe ainda cálculo nem atribuição de comissões de segundo nível.</p>
+      <p className="account-reward-note">As comissões são calculadas apenas sobre vendas pagas e confirmadas: 40% no nível 1 e 10% no nível 2. Cada venda pode gerar no máximo duas comissões.</p>
     </section>
 
     <section className="account-leads">
