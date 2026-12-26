@@ -17,7 +17,7 @@ export default function Home() {
     <a className="skip-link" href="#conteudo">Saltar para conteúdo</a>
     <nav className="nav wrap">
       <Brand />
-      <div className="nav-links"><a href="#modelo">Ver exemplo</a><a href="#vantagens">O que recebes</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a></div>
+      <div className="nav-links"><a href="#modelo">Ver exemplo</a><a href="#vantagens">O que recebes</a><a href="#condicoes">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
       <a className="nav-login" href="/entrar">Entrar <ArrowRight size={14}/></a>
       <a className="nav-cta" href="/checkout">Quero a minha página <ArrowRight size={16}/></a>
     </nav>
@@ -27,8 +27,8 @@ export default function Home() {
         <div className="eyebrow"><span className="pulse"/> A TUA PRESENÇA DIGITAL</div>
         <h1>A tua apresentação.<br/><em>Num link que é só teu.</em></h1>
         <p className="hero-text">Uma página pessoal profissional para te apresentares, partilhares informação e receberes contactos — sem dependeres de mensagens soltas ou de um perfil nas redes sociais.</p>
-        <div className="hero-actions"><a className="button button-primary" href="/demo">Ver a página por dentro <ArrowRight size={18}/></a><a className="text-link" href="#preco">Ver preços <ArrowRight size={15}/></a></div>
-        <div className="hero-proof"><span><Check size={15}/> Pagamento único previsto</span><span><Check size={15}/> 12 meses de alojamento</span><span><Check size={15}/> Sem editor complicado</span></div>
+        <div className="hero-actions"><a className="button button-primary" href="/demo">Ver a página por dentro <ArrowRight size={18}/></a><a className="text-link" href="#condicoes">Como funciona <ArrowRight size={15}/></a></div>
+        <div className="hero-proof"><span><Check size={15}/> Condições confirmadas antes de avançar</span><span><Check size={15}/> Alojamento conforme condições acordadas</span><span><Check size={15}/> Sem editor complicado</span></div>
         <p className="hero-account-link">Já tens uma página? <a href="/entrar">Entrar na tua conta <ArrowRight size={13}/></a></p>
       </div>
       <div className="visual-stage" id="modelo" aria-label="Exemplo visual de uma página pessoal">
@@ -67,14 +67,29 @@ export default function Home() {
       </div>
     </div></section>
 
-    <section className="price-section wrap" id="preco">
-      <div className="price-copy"><div className="eyebrow"><Sparkles size={14}/> UMA OFERTA FÁCIL DE PERCEBER</div><h2>Um preço claro.<br/><em>Sem mensalidades.</em></h2><p>Uma única página pessoal, preparada para apresentar-te online durante 12 meses. Sem subscrições mensais nem ferramentas complicadas.</p><div className="price-includes"><span><Check/> Página pessoal personalizada</span><span><Check/> Cinco temas visuais à escolha</span><span><Check/> Composição adaptada a telemóvel e computador</span><span><Check/> Alojamento previsto durante 12 meses</span><span><Check/> Link pessoal e QR Code para partilhar</span></div></div>
-      <div className="price-card"><div className="price-label">PAGAMENTO ÚNICO · 12 MESES</div><div className="price"><span>€</span>100</div><p>Preço direto previsto para a página pessoal.</p><div className="price-rule"/><div className="renewal"><ShieldCheck size={18}/><span><b>50 € com link de recomendação válido</b><small>O desconto é aplicado automaticamente depois de validarmos o link.</small></span></div><a className="button button-primary button-wide" href="/checkout">Quero preparar a minha página <ArrowRight size={18}/></a><small className="secure-note">Pré-lançamento: o formulário regista apenas um pedido. Não existe cobrança nem publicação automática nesta fase. As condições finais serão confirmadas antes de qualquer contratação.</small></div>
+    <section className="conditions-section wrap" id="condicoes">
+      <div className="conditions-copy">
+        <div className="eyebrow"><ShieldCheck size={14}/> SEM SURPRESAS</div>
+        <h2>Primeiro conheces.<br/><em>Depois decides.</em></h2>
+        <p>Explora os exemplos, escolhe a apresentação que combina contigo e envia um pedido quando estiveres pronto. Antes de qualquer contratação, confirmamos contigo todas as condições.</p>
+      </div>
+      <div className="conditions-card">
+        <div className="conditions-card-mark"><Check size={18}/></div>
+        <h3>O que fica definido antes de avançares</h3>
+        <ul>
+          <li><Check size={16}/> O valor e o que está incluído</li>
+          <li><Check size={16}/> O período de alojamento</li>
+          <li><Check size={16}/> A apresentação e os conteúdos</li>
+          <li><Check size={16}/> Os próximos passos e prazos</li>
+        </ul>
+        <p>Enviar um pedido nesta fase não implica pagamento nem compromisso.</p>
+        <a className="button button-primary button-wide" href="/checkout">Conhecer os próximos passos <ArrowRight size={18}/></a>
+      </div>
     </section>
 
     <section className="faq-section" id="duvidas"><div className="wrap faq-layout"><div><div className="eyebrow">ANTES DE AVANÇARES</div><h2>Tudo claro.<br/><em>Sem surpresas.</em></h2></div><div className="faq-list">
-      <details><summary>O que recebo pelos 100 €? <ChevronDown size={18}/></summary><p>Uma página pessoal personalizada, com um dos cinco temas visuais, composição responsiva, link próprio e alojamento previsto durante 12 meses. O conteúdo final e as condições serão confirmados antes da contratação.</p></details>
-      <details><summary>Como funciona o preço de 50 €? <ChevronDown size={18}/></summary><p>Se entrares através de um link de recomendação válido de um representante, o preço previsto passa de 100 € para 50 €. O desconto é validado no formulário.</p></details>
+      <details><summary>O que recebo com a minha página? <ChevronDown size={18}/></summary><p>Uma página pessoal personalizada, com identidade visual, composição responsiva, link próprio e os elementos de apresentação e contacto definidos contigo antes da contratação.</p></details>
+      <details><summary>Como sei quais são as condições? <ChevronDown size={18}/></summary><p>Antes de qualquer contratação, confirmamos o valor, o que está incluído, o prazo e os próximos passos. Nesta fase, não existe pagamento.</p></details>
       <details><summary>Estou a comprar a página ao preencher o formulário? <ChevronDown size={18}/></summary><p>Não. Nesta fase, o formulário regista um pedido sem pagamento nem compromisso. A compra só poderá avançar quando o serviço estiver disponível e depois de aceitares as condições finais.</p></details>
       <details><summary>Tenho de saber criar websites? <ChevronDown size={18}/></summary><p>Não. A equipa prepara a página com os dados e conteúdos que enviares. Não precisas de instalar software nem configurar alojamento.</p></details>
       <details><summary>É um serviço oficial da TIMI? <ChevronDown size={18}/></summary><p>Não. TIMI Pages é um serviço independente de criação de páginas pessoais. A utilização de marcas e materiais TIMI depende das respetivas autorizações e regras oficiais.</p></details>
