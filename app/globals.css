@@ -722,9 +722,9 @@ button,input,textarea,select{max-width:100%;font:inherit}
 }
 
 
-.account-announcements{margin:0 0 24px;padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.account-announcements{margin:0 0 24px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .account-announcement-list{display:grid;gap:12px}
-.account-announcement{padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface-raised,var(--background))}
+.account-announcement{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
 .account-announcement-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .account-announcement-meta time{font-size:10px;color:var(--muted)}
 .account-announcement-tag{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--green)}
