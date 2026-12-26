@@ -6,6 +6,7 @@ import ProfileShare from "./profile-share";
 import LeadCaptureForm from "./lead-capture-form";
 
 export const dynamic = "force-dynamic";
+type WebsiteTheme = "signature" | "editorial" | "minimal" | "studio" | "horizon";
 type Profile = { name:string; slug:string; bio:string; whatsapp:string; city:string|null; photo_url:string|null; website_theme:string; website_layout:string; headline:string|null; about_title:string|null; about_text:string|null; cta_label:string|null; contact_text:string|null; expires_at:string; active:boolean };
 
 function safePhoto(value:string|null):string|null {
