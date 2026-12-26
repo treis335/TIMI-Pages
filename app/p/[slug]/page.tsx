@@ -136,6 +136,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
     </section>
 
     {demoMode&&<p className="rep-demo-note">Perfil de demonstração com dados fictícios. TIMI Pages é um serviço independente e não representa o site oficial da TIMI.</p>}
+    {whatsappUrl&&<a className="rep-mobile-contact" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label={`Falar com ${p.name} no WhatsApp`}><MessageCircle size={18}/>{p.cta_label || "Fala comigo"}<ArrowRight size={17}/></a>}
     <footer className="rep-footer"><span>Uma página pessoal criada com</span><Link href="/">TIMI Pages</Link></footer>
   </main>;
 }
