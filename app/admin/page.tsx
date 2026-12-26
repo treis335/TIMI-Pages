@@ -14,6 +14,7 @@ export default function AdminPage() {
   const [password, setPassword] = useState("");
   const [authenticated, setAuthenticated] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [overview, setOverview] = useState<{orders:number;pendingOrders:number;activeProfiles:number;pendingRewards:number;availableRewards:number} | null>(null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -23,6 +24,10 @@ export default function AdminPage() {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Não foi possível carregar os pedidos.");
     setOrders(data.orders || []);
+    const summaryResponse = await fetch("/api/admin/overview", { cache: "no-store" });
+    const summary = await summaryResponse.json();
+    if (!summaryResponse.ok) throw new Error(summary.error || "Não foi possível carregar as estatísticas.");
+    setOverview(summary);
   }, []);
 
   useEffect(() => {
@@ -90,9 +95,19 @@ export default function AdminPage() {
         </form>
       </section> : <>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",margin:"34px 0 24px"}}>
-          <div><div style={{fontSize:10,letterSpacing:1.5,color:"#a8f36b",fontWeight:800}}>PAINEL PRIVADO</div><h1 style={{font:"800 32px Manrope",margin:"8px 0"}}>Pedidos recebidos</h1><p style={{fontSize:12,color:"#9aa9a1"}}>{orders.length} pedidos por tratar</p></div>
+          <div><div style={{fontSize:10,letterSpacing:1.5,color:"#a8f36b",fontWeight:800}}>PAINEL PRIVADO</div><h1 style={{font:"800 32px Manrope",margin:"8px 0"}}>Pedidos recebidos</h1><p style={{fontSize:12,color:"#9aa9a1"}}>{overview?.pendingOrders ?? orders.length} pedidos por tratar</p></div>
           <div style={{display:"flex",gap:8}}><button onClick={()=>load().catch(e=>setError(e.message))} className="button" style={{background:"#17231c",color:"#eaf2eb"}}><RefreshCw size={15}/> Atualizar</button><button onClick={logout} className="button" style={{background:"#17231c",color:"#eaf2eb"}}><LogOut size={15}/> Sair</button></div>
         </div>
+
+        <section style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:10,marginBottom:22}}>
+          {[
+            ["PEDIDOS TOTAIS", overview?.orders ?? "—"],
+            ["PEDIDOS POR TRATAR", overview?.pendingOrders ?? "—"],
+            ["PÁGINAS ATIVAS", overview?.activeProfiles ?? "—"],
+            ["RECOMPENSAS PENDENTES", overview?.pendingRewards ?? "—"],
+            ["RECOMPENSAS DISPONÍVEIS", overview?.availableRewards ?? "—"],
+          ].map(([label,value])=><article key={label} style={{padding:17,border:"1px solid #26352c",borderRadius:12,background:"#101814"}}><span style={{display:"block",fontSize:9,color:"#9aa9a1",letterSpacing:1}}>{label}</span><strong style={{display:"block",font:"800 27px Manrope",marginTop:9}}>{value}</strong></article>)}
+        </section>
         <div style={{display:"flex",gap:10,alignItems:"flex-start",padding:15,border:"1px solid #a8f36b40",borderRadius:12,background:"#122018",marginBottom:22}}>
           <ShieldCheck size={19} color="#a8f36b"/>
           <p style={{fontSize:12,lineHeight:1.7,color:"#c4d1c7",margin:0}}><b style={{color:"#a8f36b"}}>Modo de teste:</b> a ativação publica a página durante 12 meses como oferta gratuita. Não confirma pagamento, não cria comissão e não permite levantamentos.</p>

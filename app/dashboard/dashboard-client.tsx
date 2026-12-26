@@ -9,6 +9,7 @@ type Profile = {
   city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal" | "studio" | "horizon"; website_layout: "split" | "portrait-left" | "centered"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
 };
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
+type TeamMember = { id: string; name: string; slug: string | null; status: string; created_at: string; active: boolean };
 type Lead = {
   id: string; name: string; email: string; whatsapp: string | null; message: string | null;
   status: "new" | "contacted" | "qualified" | "not_interested"; created_at: string;
@@ -22,6 +23,8 @@ export default function DashboardClient() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
   const [leads, setLeads] = useState<Lead[]>([]);
+  const [team, setTeam] = useState<TeamMember[]>([]);
+  const [teamLoading, setTeamLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
@@ -44,6 +47,14 @@ export default function DashboardClient() {
       if (!response.ok) throw new Error(result.error || "Não foi possível carregar a conta.");
       setProfile(result.profile);
       setStats(result.stats);
+      if (result.profile) {
+        setTeamLoading(true);
+        const teamResponse = await fetch("/api/account/team", { cache: "no-store" });
+        const teamResult = await teamResponse.json();
+        if (!teamResponse.ok) throw new Error(teamResult.error || "Não foi possível carregar a equipa.");
+        setTeam(Array.isArray(teamResult.members) ? teamResult.members : []);
+        setTeamLoading(false);
+      } else setTeam([]);
       if (result.profile) {
         const leadResponse = await fetch("/api/account/leads", { cache: "no-store" });
         const leadResult = await leadResponse.json();
@@ -186,6 +197,23 @@ export default function DashboardClient() {
       <article><span>SALDO PENDENTE</span><strong>{money(stats?.pendingCents ?? 0)}</strong><small>Período de validação de 14 dias</small></article>
       <article><span>SALDO DISPONÍVEL</span><strong>{money(stats?.availableCents ?? 0)}</strong><small>Levantamentos ainda não disponíveis</small></article>
     </div>
+
+
+    <section className="account-leads account-team">
+      <div className="account-leads-heading"><div><span className="account-eyebrow">REDE DE RECOMENDAÇÃO</span><h2><Users size={19} style={{verticalAlign:"-3px",marginRight:8}}/>A minha equipa</h2><p>Representantes que chegaram através do teu link pessoal.</p></div><span className="account-status active">{team.length} diretos</span></div>
+      <div className="account-team-summary">
+        <article><span>RECOMENDAÇÕES DIRETAS</span><strong>{stats?.directReferrals ?? team.length}</strong><small>Registos associados ao teu link</small></article>
+        <article><span>MEMBROS COM PÁGINA ATIVA</span><strong>{team.filter((member) => member.active).length}</strong><small>Perfis atualmente ativos</small></article>
+        <article><span>SEGUNDO NÍVEL</span><strong>—</strong><small>Estrutura por definir</small></article>
+      </div>
+      {teamLoading ? <div className="account-leads-empty">A carregar a equipa…</div> : team.length === 0 ? <div className="account-leads-empty">Ainda não tens recomendações associadas. Quando alguém enviar um pedido através do teu link, aparecerá aqui.</div> :
+        <div className="account-team-list">{team.map((member) => <article className="account-team-member" key={member.id}>
+          <div className="account-team-avatar">{member.name.trim().charAt(0).toUpperCase()}</div>
+          <div className="account-team-member-main"><b>{member.name}</b><small>Registado em {new Date(member.created_at).toLocaleDateString("pt-PT")}</small>{member.slug && <Link href={"/p/" + member.slug} target="_blank">Ver página <ExternalLink size={12}/></Link>}</div>
+          <span className={member.active ? "account-status active" : "account-status"}>{member.active ? "Página ativa" : member.status === "request_received" ? "Pedido recebido" : "Sem página ativa"}</span>
+        </article>)}</div>}
+      <p className="account-reward-note">Esta área mostra apenas recomendações diretas. Não existe ainda cálculo nem atribuição de comissões de segundo nível.</p>
+    </section>
 
     <section className="account-leads">
       <div className="account-leads-heading"><div><span className="account-eyebrow">A TUA CAIXA DE ENTRADA</span><h2><Users size={19} style={{verticalAlign:"-3px",marginRight:8}}/>Interessados</h2><p>Pedidos de informação enviados através da tua página pessoal.</p></div><span className="account-status active">{newLeads} novos</span></div>
