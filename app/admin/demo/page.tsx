@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { ArrowDownRight, ArrowUpRight, Bell, ChartNoAxesCombined, CircleHelp, Copy, ExternalLink, Gift, LayoutDashboard, LogOut, Megaphone, Network, Search, Settings, ShieldCheck, Users, Wallet } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Bell, ChartNoAxesCombined, CircleHelp, Gift, LayoutDashboard, LogOut, Megaphone, Network, Search, ShieldCheck, Users, Wallet } from "lucide-react";
 
 const demoOrders = [
   { name: "Mariana Costa", email: "mariana.exemplo@email.test", date: "Hoje, 09:42", status: "Por tratar", amount: "50,00 €" },
@@ -15,7 +17,7 @@ const demoPeople = [
   { name: "Miguel Santos", slug: "miguel-santos", direct: 2, team: 3, status: "Página ativa" },
   { name: "Carla Lopes", slug: "carla-lopes", direct: 0, team: 0, status: "A aguardar ativação" },
 ];
-const nav = [
+const nav: Array<[string, LucideIcon]> = [
   ["Visão geral", LayoutDashboard], ["Pedidos", Bell], ["Representantes", Users],
   ["Equipa e referências", Network], ["Comissões", Wallet], ["Novidades", Megaphone],
 ];
@@ -39,7 +41,7 @@ export default function AdminDemoPage() {
   if (!ready) return <main style={{ minHeight: "100vh", background: "#080d0c" }} />;
 
   const filteredPeople = demoPeople.filter((person) => person.name.toLowerCase().includes(query.toLowerCase()) || person.slug.includes(query.toLowerCase()));
-  const card = (label: string, value: string, detail: string, icon: React.ReactNode, positive = true) => (
+  const card = (label: string, value: string, detail: string, icon: ReactNode, positive = true) => (
     <article key={label} style={{ background: "#111a15", border: "1px solid #26352c", borderRadius: 15, padding: 18 }}>
       <div style={{ display: "flex", justifyContent: "space-between", color: "#a5b3a8", fontSize: 11 }}>{label}<span style={{ color: "#a8f36b" }}>{icon}</span></div>
       <strong style={{ display: "block", font: "800 29px Manrope", margin: "13px 0 6px" }}>{value}</strong>
