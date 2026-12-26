@@ -301,3 +301,8 @@ button,input,textarea,select{max-width:100%;font:inherit}
 .account-lead select{max-width:145px;border:1px solid var(--line);border-radius:7px;background:#17221d;color:#eaf1eb;padding:9px;font:10px 'DM Sans'}
 .account-leads-empty{padding:25px;text-align:center;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:11px;line-height:1.7}
 @media(max-width:600px){.account-leads{padding:18px}.account-lead{grid-template-columns:1fr}.account-lead select{max-width:none;width:100%}.account-leads-heading{align-items:flex-start;flex-direction:column}}
+
+
+.account-lead-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.account-lead-actions a,.account-lead-actions button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:#17221d;color:#dce9df;font:600 10px 'DM Sans';text-decoration:none;cursor:pointer}
+.account-lead-actions a:hover,.account-lead-actions button:hover{border-color:var(--green);color:var(--green)}
