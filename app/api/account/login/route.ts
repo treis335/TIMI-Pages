@@ -4,9 +4,9 @@ import { createSupabaseServerClient } from "../../../../lib/supabase/server";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
+  const origin = (process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin).replace(/\/$/, "");
   try {
     const supabase = await createSupabaseServerClient();
-    const origin = (process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin).replace(/\\/$/, "");
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${origin}/auth/callback`, queryParams: { prompt: "select_account" } },
@@ -18,6 +18,6 @@ export async function GET(request: Request) {
 
     return NextResponse.redirect(data.url);
   } catch {
-    return NextResponse.redirect(new URL("/entrar?status=auth-error", new URL(request.url).origin));
+    return NextResponse.redirect(new URL("/entrar?status=auth-error", origin));
   }
 }
