@@ -240,7 +240,7 @@ export default function DashboardClient() {
           <div className="account-team-avatar">{member.photo_url ? <img src={member.photo_url} alt="" referrerPolicy="no-referrer"/> : member.name.trim().charAt(0).toUpperCase()}</div>
           <div className="account-team-member-main"><b>{member.name}</b><small>Registado em {new Date(member.created_at).toLocaleDateString("pt-PT")}</small>{member.slug && <Link href={"/p/" + member.slug} target="_blank">Ver página <ExternalLink size={12}/></Link>}</div>
           <span className={member.paid ? "account-status active" : "account-status"}>{member.paid ? "Venda confirmada" : member.status === "request_received" ? "Pedido recebido · por pagar" : member.status === "cancelled" ? "Pedido cancelado" : member.status === "expired" ? "Expirado" : "Sem pagamento confirmado"}</span>
-        </article>)}</div>
+        </article>)}</div>}
       <div className="account-second-level-heading"><div><span className="account-eyebrow">NÍVEL 2</span><h3>Equipa da tua equipa</h3><p>Representantes recomendados diretamente pelos teus convidados.</p></div><span className="account-status">{teamSummary?.secondLevelTotal ?? secondLevelTeam.length} indiretos</span></div>
       <div className="account-team-summary">
         <article><span>PEDIDOS NÍVEL 2</span><strong>{teamSummary?.secondLevelTotal ?? secondLevelTeam.length}</strong><small>Rede de segundo nível</small></article>
