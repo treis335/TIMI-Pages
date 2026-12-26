@@ -82,7 +82,7 @@ export default function AdminPage() {
     <div style={{width:"min(920px,100%)",margin:"0 auto"}}>
       <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0 24px",borderBottom:"1px solid #ffffff20"}}>
         <Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link>
-        <Link href="/" className="back-link"><ArrowLeft size={15}/> Voltar ao site</Link>
+        <div style={{display:"flex",gap:14,alignItems:"center"}}><Link href="/admin/representantes" className="back-link">Representantes</Link><Link href="/" className="back-link"><ArrowLeft size={15}/> Voltar ao site</Link></div>
       </header>
       {!authenticated ? <section style={{width:"min(420px,100%)",margin:"12vh auto",padding:30,borderRadius:18,background:"#f5f8f4",color:"#17221b"}}>
         <div style={{width:48,height:48,borderRadius:14,background:"#e8f2e3",display:"grid",placeItems:"center",color:"#477c35"}}><LockKeyhole/></div>
@@ -96,7 +96,7 @@ export default function AdminPage() {
       </section> : <>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",margin:"34px 0 24px"}}>
           <div><div style={{fontSize:10,letterSpacing:1.5,color:"#a8f36b",fontWeight:800}}>PAINEL PRIVADO</div><h1 style={{font:"800 32px Manrope",margin:"8px 0"}}>Pedidos recebidos</h1><p style={{fontSize:12,color:"#9aa9a1"}}>{overview?.pendingOrders ?? orders.length} pedidos por tratar</p></div>
-          <div style={{display:"flex",gap:8}}><button onClick={()=>load().catch(e=>setError(e.message))} className="button" style={{background:"#17231c",color:"#eaf2eb"}}><RefreshCw size={15}/> Atualizar</button><button onClick={logout} className="button" style={{background:"#17231c",color:"#eaf2eb"}}><LogOut size={15}/> Sair</button></div>
+          <div style={{display:"flex",gap:8}}><Link href="/admin/representantes" className="button" style={{background:"#17231c",color:"#eaf2eb"}}>Representantes</Link><button onClick={()=>load().catch(e=>setError(e.message))} className="button" style={{background:"#17231c",color:"#eaf2eb"}}><RefreshCw size={15}/> Atualizar</button><button onClick={logout} className="button" style={{background:"#17231c",color:"#eaf2eb"}}><LogOut size={15}/> Sair</button></div>
         </div>
 
         <section style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:10,marginBottom:22}}>
