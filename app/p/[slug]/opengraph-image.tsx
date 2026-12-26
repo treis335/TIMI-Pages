@@ -80,7 +80,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ slu
     ? profile.website_theme
     : "signature";
   const palette = palettes[theme];
-  const initials = name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+  const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
 
   return new ImageResponse(
     (
