@@ -9,6 +9,7 @@ const themes = [
   { id: "editorial", name: "Editorial", description: "Elegante e intemporal" },
   { id: "minimal", name: "Minimal", description: "Claro e essencial" },
   { id: "studio", name: "Studio", description: "Arrojado e gráfico" },
+  { id: "horizon", name: "Horizon", description: "Luminoso e contemporâneo" },
 ] as const;
 
 const layouts = [
