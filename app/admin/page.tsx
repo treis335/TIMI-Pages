@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, ExternalLink, LockKeyhole, LogOut, RefreshCw, ShieldCheck, Newspaper, Send, Trash2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ExternalLink, LogOut, RefreshCw, ShieldCheck, Newspaper, Send, Trash2 } from "lucide-react";
 
 type Announcement = { id: string; title: string; body: string; category: "product" | "update" | "campaign" | "news"; published_at: string };
 
@@ -13,7 +13,6 @@ type Order = {
 };
 
 export default function AdminPage() {
-  const [password, setPassword] = useState("");
   const [authenticated, setAuthenticated] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
@@ -53,20 +52,6 @@ export default function AdminPage() {
   useEffect(() => {
     if (authenticated) load().catch((e) => setError(e instanceof Error ? e.message : "Erro inesperado."));
   }, [authenticated, load]);
-
-  async function login(event: React.FormEvent) {
-    event.preventDefault(); setBusy("login"); setError("");
-    try {
-      const response = await fetch("/api/admin/session", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Não foi possível iniciar sessão.");
-      setPassword(""); setAuthenticated(true);
-    } catch (e) { setError(e instanceof Error ? e.message : "Erro inesperado."); }
-    finally { setBusy(""); }
-  }
 
   async function activate(orderId: string) {
     if (!window.confirm("Ativar esta página por 12 meses como oferta de teste, sem cobrar qualquer valor?")) return;
@@ -126,14 +111,11 @@ export default function AdminPage() {
         <div style={{display:"flex",gap:14,alignItems:"center"}}><Link href="/admin/representantes" className="back-link">Representantes</Link><Link href="/" className="back-link"><ArrowLeft size={15}/> Voltar ao site</Link></div>
       </header>
       {!authenticated ? <section style={{width:"min(420px,100%)",margin:"12vh auto",padding:30,borderRadius:18,background:"#f5f8f4",color:"#17221b"}}>
-        <div style={{width:48,height:48,borderRadius:14,background:"#e8f2e3",display:"grid",placeItems:"center",color:"#477c35"}}><LockKeyhole/></div>
+        <div style={{width:48,height:48,borderRadius:14,background:"#e8f2e3",display:"grid",placeItems:"center",color:"#477c35"}}><ShieldCheck/></div>
         <h1 style={{font:"800 28px Manrope",margin:"18px 0 8px"}}>Administração</h1>
-        <p style={{fontSize:13,lineHeight:1.7,color:"#718075"}}>Área privada para gerir pedidos e ativar páginas de demonstração.</p>
-        <form onSubmit={login} style={{display:"grid",gap:14,marginTop:22}}>
-          <label style={{display:"grid",gap:7,fontSize:12,fontWeight:700}}>Palavra-passe<input type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} style={{padding:13,border:"1px solid #dce5dc",borderRadius:9,font:"inherit"}}/></label>
-          {error&&<p role="alert" style={{color:"#b42318",fontSize:12}}>{error}</p>}
-          <button className="button button-primary" disabled={busy==="login"}>{busy==="login"?"A validar…":"Entrar"}</button>
-        </form>
+        <p style={{fontSize:13,lineHeight:1.7,color:"#718075"}}>Entra com a conta Google autorizada para aceder à administração.</p>
+        <Link href="/entrar" className="button button-primary" style={{display:"flex",marginTop:22}}>Continuar com Google</Link>
+        {error&&<p role="alert" style={{color:"#b42318",fontSize:12}}>{error}</p>}
       </section> : <>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",margin:"34px 0 24px"}}>
           <div><div style={{fontSize:10,letterSpacing:1.5,color:"#a8f36b",fontWeight:800}}>PAINEL PRIVADO</div><h1 style={{font:"800 32px Manrope",margin:"8px 0"}}>Pedidos recebidos</h1><p style={{fontSize:12,color:"#9aa9a1"}}>{overview?.pendingOrders ?? orders.length} pedidos por tratar</p></div>

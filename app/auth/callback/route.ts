@@ -28,7 +28,10 @@ export async function GET(request: Request) {
     if (error || !data.user?.email_confirmed_at) {
       return NextResponse.redirect(new URL("/entrar?status=verify-email", url.origin));
     }
-    return NextResponse.redirect(new URL("/dashboard", url.origin));
+    const adminEmail = process.env.TIMI_ADMIN_EMAIL?.trim().toLowerCase();
+    const signedInEmail = data.user.email?.trim().toLowerCase();
+    const destination = adminEmail && signedInEmail === adminEmail ? "/admin" : "/dashboard";
+    return NextResponse.redirect(new URL(destination, url.origin));
   } catch {
     return NextResponse.redirect(new URL("/entrar?status=auth-error", url.origin));
   }
