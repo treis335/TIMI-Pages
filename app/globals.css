@@ -732,3 +732,14 @@ button,input,textarea,select{max-width:100%;font:inherit}
 .account-announcement h3{font:800 17px Manrope;margin:12px 0 7px;color:var(--text)}
 .account-announcement p{font-size:12px;line-height:1.75;color:var(--muted);white-space:pre-wrap;margin:0}
 @media(max-width:640px){.account-announcements{padding:17px}.account-announcement{padding:14px}}
+
+
+.account-commission-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.account-commission-levels article{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.account-commission-levels article>span{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.8px}
+.account-commission-levels strong{display:block;margin:10px 0 5px;color:var(--green);font:800 24px Manrope}
+.account-commission-levels small{font-size:11px;color:var(--muted)}
+.account-second-level-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:26px 0 12px}
+.account-second-level-heading h3{margin:5px 0;font:800 17px Manrope}
+.account-second-level-heading p{margin:0;color:var(--muted);font-size:12px}
+@media(max-width:640px){.account-commission-levels{grid-template-columns:1fr}.account-second-level-heading{align-items:flex-start;flex-direction:column}}
