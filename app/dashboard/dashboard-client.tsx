@@ -6,7 +6,7 @@ import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, User
 
 type Profile = {
   id: string; order_id: string; slug: string; name: string; bio: string; whatsapp: string;
-  city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal"; website_layout: "split" | "portrait-left" | "centered"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
+  city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal" | "studio"; website_layout: "split" | "portrait-left" | "centered"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
 };
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
 type Lead = {
@@ -206,11 +206,13 @@ export default function DashboardClient() {
       <div className="website-theme-picker">
         <span className="account-eyebrow">APARÊNCIA DO WEBSITE</span>
         <h3>Escolhe o estilo da tua página</h3>
+        <p className="website-theme-intro">Quatro identidades visuais diferentes. O conteúdo é teu; o design adapta-se à tua escolha.</p>
         <div className="website-theme-gallery">
           {([
             ["signature", "Signature", "Escuro, moderno e marcante"],
             ["editorial", "Editorial", "Elegante e inspirado em revistas"],
             ["minimal", "Minimal", "Claro, leve e direto"],
+            ["studio", "Studio", "Arrojado, gráfico e contemporâneo"],
           ] as const).map(([value, title, description]) => (
             <button type="button" key={value} aria-pressed={profile.website_theme === value} className={profile.website_theme === value ? "website-template-card selected" : "website-template-card"} onClick={() => setProfile({ ...profile, website_theme: value })}>
               <span className={"website-template-shot shot-" + value}>
