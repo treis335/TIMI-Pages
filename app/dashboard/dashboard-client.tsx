@@ -203,12 +203,12 @@ export default function DashboardClient() {
 
 
     <section className="account-leads account-team">
-      <div className="account-leads-heading"><div><span className="account-eyebrow">REDE DE RECOMENDAÇÃO</span><h2><Users size={19} style={{verticalAlign:"-3px",marginRight:8}}/>A minha equipa</h2><p>Representantes que chegaram através do teu link pessoal.</p></div><span className="account-status active">{team.length} diretos</span></div>
+      <div className="account-leads-heading"><div><span className="account-eyebrow">REDE DE RECOMENDAÇÃO</span><h2><Users size={19} style={{verticalAlign:"-3px",marginRight:8}}/>A minha equipa</h2><p>Representantes que chegaram através do teu link pessoal.</p></div><span className="account-status active">{teamSummary?.totalOrders ?? team.length} diretos</span></div>
       <div className="account-team-summary">
         <article><span>PEDIDOS RECEBIDOS</span><strong>{teamSummary?.totalOrders ?? team.length}</strong><small>Pedidos associados ao teu link</small></article>
         <article><span>VENDAS CONFIRMADAS</span><strong>{teamSummary?.confirmedSales ?? team.filter((member) => member.paid).length}</strong><small>Com confirmação de pagamento registada</small></article>
         <article><span>PEDIDOS POR TRATAR</span><strong>{teamSummary?.pendingOrders ?? team.filter((member) => member.status === "request_received").length}</strong><small>Ainda sem pagamento confirmado</small></article>
-        <article><span>PÁGINAS ATIVAS</span><strong>{teamSummary?.activePages ?? team.filter((member) => member.active).length}</strong><small>Perfis atualmente ativos</small></article>
+        <article><span>{teamSummary?.truncated ? "PÁGINAS ATIVAS NA LISTA" : "PÁGINAS ATIVAS"}</span><strong>{teamSummary?.activePages ?? team.filter((member) => member.active).length}</strong><small>{teamSummary?.truncated ? "Entre os 500 pedidos mais recentes" : "Perfis atualmente ativos"}</small></article>
       </div>
       {teamSummary?.truncated && <p className="account-reward-note">A lista apresenta os 500 pedidos mais recentes; os totais incluem todos os pedidos associados.</p>}
       {teamLoading ? <div className="account-leads-empty">A carregar a equipa…</div> : team.length === 0 ? <div className="account-leads-empty">Ainda não tens recomendações associadas. Quando alguém enviar um pedido através do teu link, aparecerá aqui.</div> :
