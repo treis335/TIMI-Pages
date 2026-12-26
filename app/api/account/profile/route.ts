@@ -63,9 +63,11 @@ export async function PATCH(request: Request) {
     const headline = typeof body.headline === "string" ? body.headline.trim() : "";
     const aboutTitle = typeof body.about_title === "string" ? body.about_title.trim() : "";
     const aboutText = typeof body.about_text === "string" ? body.about_text.trim() : "";
+    const ctaLabel = typeof body.cta_label === "string" ? body.cta_label.trim() : "";
+    const contactText = typeof body.contact_text === "string" ? body.contact_text.trim() : "";
     const websiteTheme = typeof body.website_theme === "string" ? body.website_theme : "signature";
     if (!["signature", "editorial", "minimal"].includes(websiteTheme)) return NextResponse.json({ error: "Escolhe um modelo válido." }, { status: 400 });
-    if (!name || name.length > 80 || !bio || bio.length > 500 || !whatsapp || whatsapp.length > 30 || city.length > 80 || headline.length > 90 || !aboutTitle || aboutTitle.length > 120 || !aboutText || aboutText.length > 1000) {
+    if (!name || name.length > 80 || !bio || bio.length > 500 || !whatsapp || whatsapp.length > 30 || city.length > 80 || headline.length > 90 || !aboutTitle || aboutTitle.length > 120 || !aboutText || aboutText.length > 1000 || !ctaLabel || ctaLabel.length > 40 || !contactText || contactText.length > 300) {
       return NextResponse.json({ error: "Verifica os campos. Existem limites de caracteres." }, { status: 400 });
     }
     if (photo) {
@@ -83,7 +85,7 @@ export async function PATCH(request: Request) {
     const base = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
     const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
     if (!base || !key) throw new Error("Missing server configuration");
-    const query = new URLSearchParams({ id: `eq.${String(profile.id)}`, owner_user_id: `eq.${user.id}`, select: "id,order_id,slug,name,bio,whatsapp,city,photo_url,website_theme,headline,about_title,about_text,active,expires_at" });
+    const query = new URLSearchParams({ id: `eq.${String(profile.id)}`, owner_user_id: `eq.${user.id}`, select: "id,order_id,slug,name,bio,whatsapp,city,photo_url,website_theme,headline,about_title,about_text,cta_label,contact_text,active,expires_at" });
     const response = await fetch(`${base}/rest/v1/timi_profiles?${query}`, {
       method: "PATCH",
       headers: {
@@ -92,7 +94,7 @@ export async function PATCH(request: Request) {
         "Content-Type": "application/json",
         Prefer: "return=representation",
       },
-      body: JSON.stringify({ name, bio, whatsapp, city: city || null, photo_url: photo || null, website_theme: websiteTheme, headline: headline || null, about_title: aboutTitle, about_text: aboutText }),
+      body: JSON.stringify({ name, bio, whatsapp, city: city || null, photo_url: photo || null, website_theme: websiteTheme, headline: headline || null, about_title: aboutTitle, about_text: aboutText, cta_label: ctaLabel, contact_text: contactText }),
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
