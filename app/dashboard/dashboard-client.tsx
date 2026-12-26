@@ -24,8 +24,10 @@ export default function DashboardClient() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+  const [photoMessage, setPhotoMessage] = useState("");
   const [copied, setCopied] = useState(false);
   const [copiedLeadId, setCopiedLeadId] = useState("");
   const [updatingLead, setUpdatingLead] = useState("");
@@ -55,6 +57,34 @@ export default function DashboardClient() {
 
   useEffect(() => { void load(); }, []);
 
+  async function uploadPhoto(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file || !profile) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Escolhe uma imagem JPG, PNG ou WebP.");
+      return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+      setError("A imagem não pode ultrapassar 4 MB.");
+      return;
+    }
+    setUploadingPhoto(true);
+    setError("");
+    setPhotoMessage("");
+    try {
+      const form = new FormData();
+      form.set("photo", file);
+      const response = await fetch("/api/account/profile/photo", { method: "POST", body: form });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Não foi possível carregar a fotografia.");
+      setProfile((current) => current ? { ...current, photo_url: result.photo_url } : current);
+      setPhotoMessage("Fotografia atualizada. Guarda as restantes alterações se necessário.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Ocorreu um erro ao carregar a fotografia.");
+    } finally { setUploadingPhoto(false); }
+  }
+
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!profile) return;
@@ -80,34 +110,25 @@ export default function DashboardClient() {
       await navigator.clipboard.writeText(followUpMessage(lead));
       setCopiedLeadId(lead.id);
       window.setTimeout(() => setCopiedLeadId(""), 2000);
-    } catch {
-      setError("Não foi possível copiar a mensagem neste dispositivo.");
-    }
+    } catch { setError("Não foi possível copiar a mensagem neste dispositivo."); }
   }
 
   async function deleteLead(lead: Lead) {
     if (!window.confirm("Apagar definitivamente o contacto de " + lead.name + "?")) return;
     setDeletingLead(lead.id); setError("");
     try {
-      const response = await fetch("/api/account/leads", {
-        method: "DELETE", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: lead.id }),
-      });
+      const response = await fetch("/api/account/leads", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: lead.id }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Não foi possível apagar o contacto.");
       setLeads((current) => current.filter((item) => item.id !== lead.id));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Ocorreu um erro.");
-    } finally { setDeletingLead(""); }
+    } catch (err) { setError(err instanceof Error ? err.message : "Ocorreu um erro."); }
+    finally { setDeletingLead(""); }
   }
 
   async function updateLead(id: string, status: Lead["status"]) {
     setUpdatingLead(id); setError("");
     try {
-      const response = await fetch("/api/account/leads", {
-        method: "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, status }),
-      });
+      const response = await fetch("/api/account/leads", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, status }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Não foi possível atualizar o contacto.");
       setLeads((current) => current.map((lead) => lead.id === id ? { ...lead, status: result.lead.status } : lead));
@@ -152,9 +173,7 @@ export default function DashboardClient() {
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "timi-contactos-" + new Date().toISOString().slice(0, 10) + ".csv";
-    anchor.click();
+    anchor.href = url; anchor.download = "timi-contactos-" + new Date().toISOString().slice(0, 10) + ".csv"; anchor.click();
     URL.revokeObjectURL(url);
   }
 
@@ -173,10 +192,7 @@ export default function DashboardClient() {
       {leads.length === 0 ? <div className="account-leads-empty">Ainda não recebeste contactos.<br/>Partilha o teu link pessoal para começares a receber pedidos de informação.</div> : <>
         <div className="account-lead-toolbar">
           <input type="search" value={leadSearch} onChange={(event) => setLeadSearch(event.target.value)} placeholder="Pesquisar nome, email, telefone…" aria-label="Pesquisar contactos"/>
-          <select value={leadStatusFilter} onChange={(event) => setLeadStatusFilter(event.target.value)} aria-label="Filtrar por estado">
-            <option value="all">Todos os estados</option>
-            {Object.entries(statusLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
+          <select value={leadStatusFilter} onChange={(event) => setLeadStatusFilter(event.target.value)} aria-label="Filtrar por estado"><option value="all">Todos os estados</option>{Object.entries(statusLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select>
           <button type="button" onClick={exportLeads} disabled={filteredLeads.length === 0}>Exportar CSV ({filteredLeads.length})</button>
         </div>
         {filteredLeads.length === 0 ? <div className="account-leads-empty">Não existem contactos que correspondam à pesquisa.</div> :
@@ -193,9 +209,7 @@ export default function DashboardClient() {
               <button type="button" className="account-lead-delete" disabled={deletingLead === lead.id} onClick={() => void deleteLead(lead)}><Trash2 size={13}/> {deletingLead === lead.id ? "A apagar…" : "Apagar contacto"}</button>
             </div>
           </div>
-          <select aria-label={"Estado do contacto de " + lead.name} value={lead.status} disabled={updatingLead === lead.id} onChange={(event) => void updateLead(lead.id, event.target.value as Lead["status"])}>
-            {Object.entries(statusLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
+          <select aria-label={"Estado do contacto de " + lead.name} value={lead.status} disabled={updatingLead === lead.id} onChange={(event) => void updateLead(lead.id, event.target.value as Lead["status"])}>{Object.entries(statusLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select>
         </article>)}</div>}
       </>}
     </section>
@@ -204,39 +218,26 @@ export default function DashboardClient() {
       <div className="account-editor-heading"><div><span className="account-eyebrow">A TUA PÁGINA</span><h2>Os teus dados</h2></div><span className={profile.active && expiry.getTime() > Date.now() ? "account-status active" : "account-status"}>{profile.active && expiry.getTime() > Date.now() ? "Ativa" : "Expirada"}</span></div>
       <p className="account-expiry">Válida até {date}</p>
       <div className="website-theme-picker">
-        <span className="account-eyebrow">APARÊNCIA DO WEBSITE</span>
-        <h3>Escolhe o estilo da tua página</h3>
-        <p className="website-theme-intro">Quatro identidades visuais diferentes. O conteúdo é teu; o design adapta-se à tua escolha.</p>
+        <span className="account-eyebrow">APARÊNCIA DO WEBSITE</span><h3>Escolhe o estilo da tua página</h3><p className="website-theme-intro">Quatro identidades visuais diferentes. O conteúdo é teu; o design adapta-se à tua escolha.</p>
         <div className="website-theme-gallery">
           {([
-            ["signature", "Signature", "Escuro, moderno e marcante"],
-            ["editorial", "Editorial", "Elegante e inspirado em revistas"],
-            ["minimal", "Minimal", "Claro, leve e direto"],
-            ["studio", "Studio", "Arrojado, gráfico e contemporâneo"],
+            ["signature", "Signature", "Escuro, moderno e marcante"],["editorial", "Editorial", "Elegante e inspirado em revistas"],["minimal", "Minimal", "Claro, leve e direto"],["studio", "Studio", "Arrojado, gráfico e contemporâneo"],
           ] as const).map(([value, title, description]) => (
             <button type="button" key={value} aria-pressed={profile.website_theme === value} className={profile.website_theme === value ? "website-template-card selected" : "website-template-card"} onClick={() => setProfile({ ...profile, website_theme: value })}>
-              <span className={"website-template-shot shot-" + value}>
-                <span className="template-shot-nav"><i>t.</i><i/><i/></span>
-                <span className="template-shot-body"><span className="template-shot-kicker">APRESENTAÇÃO PESSOAL</span><b>{profile.name || "O teu nome"}</b><span className="template-shot-copy">{profile.bio || "A tua apresentação aparece aqui."}</span><span className="template-shot-button">{profile.cta_label || "Fala comigo"}</span></span>
-                <span className="template-shot-photo">{(profile.name || "T").trim().charAt(0).toUpperCase()}</span>
-              </span>
+              <span className={"website-template-shot shot-" + value}><span className="template-shot-nav"><i>t.</i><i/><i/></span><span className="template-shot-body"><span className="template-shot-kicker">APRESENTAÇÃO PESSOAL</span><b>{profile.name || "O teu nome"}</b><span className="template-shot-copy">{profile.bio || "A tua apresentação aparece aqui."}</span><span className="template-shot-button">{profile.cta_label || "Fala comigo"}</span></span><span className="template-shot-photo">{(profile.name || "T").trim().charAt(0).toUpperCase()}</span></span>
               <span className="website-template-meta"><b>{title}</b><small>{description}</small>{profile.website_theme === value && <span className="theme-selected"><Check size={13}/> Modelo selecionado</span>}</span>
             </button>
           ))}
         </div>
       </div>
       <div className="website-layout-picker">
-        <span className="account-eyebrow">COMPOSIÇÃO DA PÁGINA</span>
-        <h3>Escolhe a disposição do teu website</h3>
+        <span className="account-eyebrow">COMPOSIÇÃO DA PÁGINA</span><h3>Escolhe a disposição do teu website</h3>
         <div className="website-layout-options">
           {([
-            ["split", "Equilibrada", "Texto e fotografia lado a lado"],
-            ["portrait-left", "Fotografia primeiro", "Imagem à esquerda, apresentação à direita"],
-            ["centered", "Centrada", "Imagem em cima e texto ao centro"],
+            ["split", "Equilibrada", "Texto e fotografia lado a lado"],["portrait-left", "Fotografia primeiro", "Imagem à esquerda, apresentação à direita"],["centered", "Centrada", "Imagem em cima e texto ao centro"],
           ] as const).map(([value, title, description]) => (
             <button type="button" key={value} aria-pressed={profile.website_layout === value} className={profile.website_layout === value ? "website-layout-option selected" : "website-layout-option"} onClick={() => setProfile({ ...profile, website_layout: value })}>
-              <span className={"layout-preview layout-" + value}><i/><b/><em/></span>
-              <span><b>{title}</b><small>{description}</small>{profile.website_layout === value && <span className="theme-selected"><Check size={13}/> Selecionado</span>}</span>
+              <span className={"layout-preview layout-" + value}><i/><b/><em/></span><span><b>{title}</b><small>{description}</small>{profile.website_layout === value && <span className="theme-selected"><Check size={13}/> Selecionado</span>}</span>
             </button>
           ))}
         </div>
@@ -252,7 +253,19 @@ export default function DashboardClient() {
         <label htmlFor="profile-contact-text">Texto da secção de contacto</label><textarea id="profile-contact-text" required maxLength={300} rows={3} value={profile.contact_text || ""} onChange={(e) => setProfile({ ...profile, contact_text: e.target.value })}/>
         <label htmlFor="profile-whatsapp">WhatsApp</label><input id="profile-whatsapp" required maxLength={30} value={profile.whatsapp} onChange={(e) => setProfile({ ...profile, whatsapp: e.target.value })}/>
         <label htmlFor="profile-city">Localidade</label><input id="profile-city" maxLength={80} value={profile.city || ""} onChange={(e) => setProfile({ ...profile, city: e.target.value })}/>
-        <label htmlFor="profile-photo">Fotografia (link HTTPS opcional)</label><input id="profile-photo" type="url" maxLength={500} value={profile.photo_url || ""} onChange={(e) => setProfile({ ...profile, photo_url: e.target.value })} placeholder="https://…"/>
+        <div className="profile-photo-upload">
+          <label htmlFor="profile-photo-file">Fotografia de perfil</label>
+          <div className="profile-photo-row">
+            <div className="profile-photo-preview">{profile.photo_url ? <img src={profile.photo_url} alt="Pré-visualização da fotografia atual" referrerPolicy="no-referrer"/> : <span>{profile.name.trim().charAt(0).toUpperCase()}</span>}</div>
+            <div className="profile-photo-actions">
+              <input id="profile-photo-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => void uploadPhoto(event)} disabled={uploadingPhoto}/>
+              <small>JPG, PNG ou WebP · Máximo 4 MB. A imagem fica guardada na tua conta.</small>
+              {uploadingPhoto && <span className="profile-photo-status"><LoaderCircle className="spin" size={14}/> A carregar fotografia…</span>}
+              {photoMessage && <span className="profile-photo-success"><Check size={14}/> {photoMessage}</span>}
+            </div>
+          </div>
+          <label htmlFor="profile-photo">Ou utiliza um link HTTPS</label><input id="profile-photo" type="url" maxLength={500} value={profile.photo_url || ""} onChange={(e) => setProfile({ ...profile, photo_url: e.target.value })} placeholder="https://…"/>
+        </div>
         {error && <div className="account-alert">{error}</div>}
         {saved && <div className="account-success"><Check size={16}/> Alterações guardadas.</div>}
         <button className="button button-primary" type="submit" disabled={saving}>{saving ? <LoaderCircle className="spin" size={17}/> : <Save size={17}/>} Guardar alterações</button>
