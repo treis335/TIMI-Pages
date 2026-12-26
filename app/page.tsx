@@ -17,8 +17,8 @@ export default function Home() {
     <a className="skip-link" href="#conteudo">Saltar para conteúdo</a>
     <nav className="nav wrap">
       <Brand />
-      <div className="nav-links"><a href="#modelo">Ver exemplo</a><a href="#vantagens">O que recebes</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a></div>
-      <a className="nav-cta" href="/entrar">Entrar na tua conta <ArrowRight size={16}/></a>
+      <div className="nav-links"><a href="#modelo">Ver exemplo</a><a href="#vantagens">O que recebes</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a><a href="/entrar">Entrar na tua conta</a></div>
+      <a className="nav-cta" href="/checkout">Quero a minha página <ArrowRight size={16}/></a>
     </nav>
 
     <section className="hero wrap" id="conteudo">
