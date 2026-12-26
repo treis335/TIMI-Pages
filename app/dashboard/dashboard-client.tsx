@@ -56,6 +56,7 @@ export default function DashboardClient() {
         const teamResult = await teamResponse.json();
         if (!teamResponse.ok) throw new Error(teamResult.error || "Não foi possível carregar a equipa.");
         setTeam(Array.isArray(teamResult.members) ? teamResult.members : []);
+        setSecondLevelTeam(Array.isArray(teamResult.secondLevelMembers) ? teamResult.secondLevelMembers : []);
         setTeamSummary(teamResult.summary || null);
         setTeamLoading(false);
       } else { setTeam([]); setSecondLevelTeam([]); setTeamSummary(null); }
