@@ -17,7 +17,7 @@ export default function Home() {
     <a className="skip-link" href="#conteudo">Saltar para conteúdo</a>
     <nav className="nav wrap">
       <Brand />
-      <div className="nav-links"><a href="#modelo">Ver exemplo</a><a href="#vantagens">O que recebes</a><a href="#condicoes">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
+      <div className="nav-links"><a href="#modelo">Ver exemplo</a><a href="#vantagens">O que recebes</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
       <a className="nav-login" href="/entrar">Entrar <ArrowRight size={14}/></a>
       <a className="nav-cta" href="/checkout">Quero a minha página <ArrowRight size={16}/></a>
     </nav>
@@ -27,8 +27,8 @@ export default function Home() {
         <div className="eyebrow"><span className="pulse"/> A TUA PRESENÇA DIGITAL</div>
         <h1>A tua apresentação.<br/><em>Num link que é só teu.</em></h1>
         <p className="hero-text">O teu espaço profissional na internet. Apresenta quem és, partilha o que fazes e facilita o primeiro contacto — tudo num endereço simples de guardar e partilhar.</p>
-        <div className="hero-actions"><a className="button button-primary" href="/demo">Ver a página por dentro <ArrowRight size={18}/></a><a className="text-link" href="#condicoes">Como funciona <ArrowRight size={15}/></a></div>
-        <div className="hero-proof"><span><Check size={15}/> Condições confirmadas antes de avançar</span><span><Check size={15}/> Condições claras antes de avançar</span><span><Check size={15}/> Sem configurações técnicas</span></div>
+        <div className="hero-actions"><a className="button button-primary" href="/demo">Ver a página por dentro <ArrowRight size={18}/></a><a className="text-link" href="#como-funciona">Como funciona <ArrowRight size={15}/></a></div>
+        <div className="hero-proof"><span><Check size={15}/> Design à tua medida</span><span><Check size={15}/> Condições claras antes de avançar</span><span><Check size={15}/> Sem configurações técnicas</span></div>
         <p className="hero-account-link">Já tens uma página? <a href="/entrar">Entrar na tua conta <ArrowRight size={13}/></a></p>
       </div>
       <div className="visual-stage" id="modelo" aria-label="Exemplo visual de uma página pessoal">
