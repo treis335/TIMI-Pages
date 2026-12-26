@@ -64,7 +64,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
   if(!p)notFound();
 
   const demoMode=slug==="alex-exemplo";
-  const websiteTheme = ["signature","editorial","minimal","studio","horizon"].includes(p.website_theme) ? p.website_theme : "signature";
+  const websiteTheme: WebsiteTheme = ["signature","editorial","minimal","studio","horizon"].includes(p.website_theme) ? p.website_theme as WebsiteTheme : "signature";
   const photoUrl=safePhoto(p.photo_url);
   const initials=p.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
   const phone=p.whatsapp.replace(/[^\d+]/g,"").replace(/^\+/,"");
