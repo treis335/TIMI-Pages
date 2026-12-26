@@ -310,3 +310,5 @@ button,input,textarea,select{max-width:100%;font:inherit}
 .account-lead-actions .account-lead-delete{color:#d99b94;border-color:#553632}
 .account-lead-actions .account-lead-delete:hover{color:#ffb5a9;border-color:#a65b50}
 .account-lead-actions button:disabled{opacity:.55;cursor:wait}
+
+.account-lead-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) minmax(150px,.55fr) auto;gap:9px;margin:0 0 15px}.account-lead-toolbar input,.account-lead-toolbar select{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:#111b16;color:var(--text);padding:11px 12px;font:11px 'DM Sans';outline:none}.account-lead-toolbar input:focus,.account-lead-toolbar select:focus{border-color:var(--green)}.account-lead-toolbar button{border:1px solid #a8f36b55;border-radius:8px;background:#a8f36b16;color:var(--green);padding:10px 13px;font:700 10px 'DM Sans';cursor:pointer;white-space:nowrap}.account-lead-toolbar button:disabled{opacity:.4;cursor:not-allowed}@media(max-width:650px){.account-lead-toolbar{grid-template-columns:1fr 1fr}.account-lead-toolbar input{grid-column:1/-1}.account-lead-toolbar button{grid-column:1/-1}}
