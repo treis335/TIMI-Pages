@@ -31,6 +31,10 @@ export default function AdminPage() {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Não foi possível carregar os pedidos.");
     setOrders(data.orders || []);
+    const announcementsResponse = await fetch("/api/admin/announcements", { cache: "no-store" });
+    const announcementsData = await announcementsResponse.json();
+    if (!announcementsResponse.ok) throw new Error(announcementsData.error || "Não foi possível carregar as novidades.");
+    setAnnouncements(announcementsData.announcements || []);
     const summaryResponse = await fetch("/api/admin/overview", { cache: "no-store" });
     const summary = await summaryResponse.json();
     if (!summaryResponse.ok) throw new Error(summary.error || "Não foi possível carregar as estatísticas.");
