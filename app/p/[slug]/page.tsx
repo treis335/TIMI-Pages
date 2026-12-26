@@ -6,7 +6,7 @@ import ProfileShare from "./profile-share";
 import LeadCaptureForm from "./lead-capture-form";
 
 export const dynamic = "force-dynamic";
-type Profile = { name:string; slug:string; bio:string; whatsapp:string; city:string|null; photo_url:string|null; website_theme:string; headline:string|null; about_title:string|null; about_text:string|null; expires_at:string; active:boolean };
+type Profile = { name:string; slug:string; bio:string; whatsapp:string; city:string|null; photo_url:string|null; website_theme:string; headline:string|null; about_title:string|null; about_text:string|null; cta_label:string|null; contact_text:string|null; expires_at:string; active:boolean };
 
 function safePhoto(value:string|null):string|null {
   if(!value)return null;
@@ -25,7 +25,7 @@ async function getProfile(slug:string):Promise<Profile|null>{
   const key=process.env.TIMI_SUPABASE_ANON_KEY;
   if(url&&key){
     const query=new URLSearchParams({
-      select:"name,slug,bio,whatsapp,city,photo_url,website_theme,headline,about_title,about_text,expires_at,active",
+      select:"name,slug,bio,whatsapp,city,photo_url,website_theme,headline,about_title,about_text,cta_label,contact_text,expires_at,active",
       slug:`eq.${slug}`,active:"eq.true",expires_at:`gt.${new Date().toISOString()}`,limit:"1"
     });
     const response=await fetch(`${url}/rest/v1/timi_public_profiles?${query}`,{
@@ -75,7 +75,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
         {p.city&&<div className="rep-location"><Globe2 size={15}/>{p.city}</div>}
         <div className="rep-hero-actions">
           {whatsappUrl
-            ? <a className="rep-primary-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Fala comigo <ArrowRight size={16}/></a>
+            ? <a className="rep-primary-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={17}/>{p.cta_label || "Fala comigo"} <ArrowRight size={16}/></a>
             : <a className="rep-primary-cta" href="#partilhar">Conhece a minha página <ArrowRight size={16}/></a>}
           <a className="rep-secondary-cta" href="#sobre">Saber mais <ArrowDown size={15}/></a>
         </div>
@@ -112,8 +112,8 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
       <div className="rep-contact-card">
         <div className="rep-section-kicker">ESTOU DISPONÍVEL</div>
         <h2>Ficou alguma dúvida?<br/><em>Falamos.</em></h2>
-        <p>Envia-me uma mensagem. Terei todo o gosto em conversar contigo e esclarecer as tuas questões.</p>
-        {whatsappUrl&&<a className="rep-primary-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Conversar no WhatsApp <ArrowRight size={16}/></a>}
+        <p>{p.contact_text || "Envia-me uma mensagem. Terei todo o gosto em conversar contigo e esclarecer as tuas questões."}</p>
+        {whatsappUrl&&<a className="rep-primary-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={17}/>{p.cta_label || "Conversar no WhatsApp"} <ArrowRight size={16}/></a>}
         {leadsEnabled&&<LeadCaptureForm slug={p.slug} representative={p.name}/>}
       </div>
     </section>
