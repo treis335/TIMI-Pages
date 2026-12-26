@@ -9,7 +9,7 @@ type Profile = {
   city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal" | "studio" | "horizon"; website_layout: "split" | "portrait-left" | "centered"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
 };
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
-type TeamMember = { id: string; name: string; slug: string | null; status: string; created_at: string; active: boolean; paid: boolean };
+type TeamMember = { id: string; name: string; slug: string | null; photo_url: string | null; status: string; created_at: string; active: boolean; paid: boolean };
 type TeamSummary = { totalOrders: number; confirmedSales: number; pendingOrders: number; activePages: number; truncated: boolean };
 type Lead = {
   id: string; name: string; email: string; whatsapp: string | null; message: string | null;
@@ -213,7 +213,7 @@ export default function DashboardClient() {
       {teamSummary?.truncated && <p className="account-reward-note">A lista apresenta os 500 pedidos mais recentes; os totais incluem todos os pedidos associados.</p>}
       {teamLoading ? <div className="account-leads-empty">A carregar a equipa…</div> : team.length === 0 ? <div className="account-leads-empty">Ainda não tens recomendações associadas. Quando alguém enviar um pedido através do teu link, aparecerá aqui.</div> :
         <div className="account-team-list">{team.map((member) => <article className="account-team-member" key={member.id}>
-          <div className="account-team-avatar">{member.name.trim().charAt(0).toUpperCase()}</div>
+          <div className="account-team-avatar">{member.photo_url ? <img src={member.photo_url} alt="" referrerPolicy="no-referrer"/> : member.name.trim().charAt(0).toUpperCase()}</div>
           <div className="account-team-member-main"><b>{member.name}</b><small>Registado em {new Date(member.created_at).toLocaleDateString("pt-PT")}</small>{member.slug && <Link href={"/p/" + member.slug} target="_blank">Ver página <ExternalLink size={12}/></Link>}</div>
           <span className={member.paid ? "account-status active" : "account-status"}>{member.paid ? "Venda confirmada" : member.status === "request_received" ? "Pedido recebido · por pagar" : member.status === "cancelled" ? "Pedido cancelado" : member.status === "expired" ? "Expirado" : "Sem pagamento confirmado"}</span>
         </article>)}</div>}

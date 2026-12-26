@@ -54,7 +54,7 @@ export async function GET() {
     let members: { id: string; name: string; slug: string | null; status: string; created_at: string; active: boolean; paid: boolean }[] = [];
     if (orders.length > 0) {
       const profilesQuery = new URLSearchParams({
-        select: "order_id,name,slug,active,expires_at",
+        select: "order_id,name,slug,photo_url,active,expires_at",
         order_id: `in.(${orders.map((order) => order.id).join(",")})`,
         limit: "500",
       });
@@ -62,7 +62,7 @@ export async function GET() {
         headers, cache: "no-store", signal: AbortSignal.timeout(8000),
       });
       if (!profilesResponse.ok) throw new Error("Team profiles lookup failed");
-      const profiles = await profilesResponse.json() as { order_id: string; name: string; slug: string; active: boolean; expires_at: string }[];
+      const profiles = await profilesResponse.json() as { order_id: string; name: string; slug: string; photo_url: string | null; active: boolean; expires_at: string }[];
       const byOrder = new Map(profiles.map((item) => [item.order_id, item]));
       members = orders.map((order) => {
         const member = byOrder.get(order.id);
@@ -70,6 +70,7 @@ export async function GET() {
           id: order.id,
           name: member?.name || "Novo representante",
           slug: member?.slug || null,
+          photo_url: member?.photo_url || null,
           status: order.status,
           created_at: order.created_at,
           active: Boolean(member?.active && new Date(member.expires_at).getTime() > Date.now()),
