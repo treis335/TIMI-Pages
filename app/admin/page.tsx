@@ -104,8 +104,8 @@ export default function AdminPage() {
             ["PEDIDOS TOTAIS", overview?.orders ?? "—"],
             ["PEDIDOS POR TRATAR", overview?.pendingOrders ?? "—"],
             ["PÁGINAS ATIVAS", overview?.activeProfiles ?? "—"],
-            ["COMISSÕES PENDENTES", overview?.pendingRewards ?? "—"],
-            ["COMISSÕES DISPONÍVEIS", overview?.availableRewards ?? "—"],
+            ["RECOMPENSAS PENDENTES", overview?.pendingRewards ?? "—"],
+            ["RECOMPENSAS DISPONÍVEIS", overview?.availableRewards ?? "—"],
           ].map(([label,value])=><article key={label} style={{padding:17,border:"1px solid #26352c",borderRadius:12,background:"#101814"}}><span style={{display:"block",fontSize:9,color:"#9aa9a1",letterSpacing:1}}>{label}</span><strong style={{display:"block",font:"800 27px Manrope",marginTop:9}}>{value}</strong></article>)}
         </section>
         <div style={{display:"flex",gap:10,alignItems:"flex-start",padding:15,border:"1px solid #a8f36b40",borderRadius:12,background:"#122018",marginBottom:22}}>
