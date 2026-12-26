@@ -15,7 +15,8 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 - A área privada em `/admin` permite consultar pedidos e ativar manualmente páginas durante 12 meses em modo gratuito de teste.
 - A caixa de entrada em `/dashboard` recebe pedidos de informação enviados através das páginas replicadas; os dados ficam privados, o representante pode atualizar o estado, preparar respostas manuais por WhatsApp/email e apagar contactos.
 - A captura de contactos permanece desligada por defeito. Só ativar `TIMI_LEADS_ENABLED=true` depois de completar a política de privacidade, identificar o responsável pelo tratamento e validar os textos de consentimento.
-- A área do representante em `/dashboard` usa acesso sem palavra-passe por link enviado ao email; a propriedade da página só é associada depois de o email ser confirmado e corresponder exatamente ao email do pedido.
+- A área do representante em `/dashboard` usa autenticação Google OAuth; a propriedade da página só é associada depois de o Google confirmar o email e este corresponder exatamente ao email do pedido.
+- O acesso é feito por um único botão «Continuar com Google» em `/entrar`; a mesma sessão serve o painel do representante e, para o email administrativo autorizado, o painel `/admin`. Não são enviados emails pela aplicação.
 - O representante pode editar os dados da sua página, copiar o link pessoal e consultar recomendações diretas e saldo. O saldo permanece apenas informativo/teste enquanto não existirem pagamentos reais.
 - A ativação de teste define `activation_mode=complimentary`; não preenche dados de pagamento, não cria recompensas e não representa uma venda.
 - Stripe, pagamentos em criptomoeda, checkout real e levantamentos estão deliberadamente fora do produto nesta fase.
@@ -25,12 +26,9 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 Configurar apenas as variáveis em `TIMI-ENV.example`. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
 Aplicar por ordem as migrations `202612250001` a `202612260003` em `supabase/migrations/` num projeto Supabase exclusivo do TIMI Pages.
 A chave `TIMI_SUPABASE_SERVICE_ROLE_KEY` é exclusivamente server-side e nunca deve ser exposta no browser.
-Definir `TIMI_ADMIN_SECRET` com uma palavra-passe longa e aleatória; a sessão administrativa é guardada num cookie HttpOnly, Secure em produção e SameSite=Strict.
-Configurar em Supabase Auth > URL Configuration o Site URL e os Redirect URLs para cada ambiente. O acesso do representante usa Magic Link por email e PKCE. Atualizar os modelos **Magic link or OTP** e **Confirm sign up** para usarem token hash:
+Definir `TIMI_ADMIN_EMAIL` com o endereço Google autorizado para administração (nesta fase: `cryptodinamic@gmail.com`). Definir `TIMI_ADMIN_SECRET` com um segredo aleatório de pelo menos 32 caracteres; este segredo assina o cookie administrativo HttpOnly e não é uma palavra-passe de utilizador.
 
-`<a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email">Entrar na TIMI Pages</a>`
-
-No modelo **Confirm sign up**, usar `type=signup` no mesmo URL. Antes do lançamento, configurar SMTP próprio e testar entrega, expiração e utilização única dos links.
+Em Supabase Auth > Providers, ativar Google e configurar o OAuth Client ID e Client Secret criados na Google Cloud Console. Em Supabase Auth > URL Configuration, definir o Site URL e adicionar os Redirect URLs de cada ambiente, incluindo `https://<projeto>.supabase.co/auth/v1/callback` no Google Cloud e `https://<dominio-da-app>/auth/callback` na allowlist do Supabase. O fluxo usa OAuth com PKCE. Não é necessário configurar SMTP, Magic Links ou templates de email para iniciar sessão.
 
 ## Rotas
 - `/` — apresentação comercial.
@@ -38,7 +36,7 @@ No modelo **Confirm sign up**, usar `type=signup` no mesmo URL. Antes do lançam
 - `/demo` — demonstração de perfil.
 - `/p/[slug]` — website público de um perfil ativo, com quatro temas visuais (Signature, Editorial, Minimal e Studio), três composições de layout e conteúdo pessoal editável (headline, apresentação, secção sobre e chamada para contacto).
 - `/admin` — painel privado para gerir pedidos e ativar páginas de teste.
-- `/entrar` — pedido de link de acesso por email.
+- `/entrar` — entrada direta com Google OAuth.
 - `/dashboard` — área privada do representante.
 - `/api/referrals/validate` — valida links de recomendação ativos.
 - `/api/leads` — recebe pedidos de informação das páginas pessoais, com rate limit e consentimento explícito.
@@ -49,7 +47,7 @@ No modelo **Confirm sign up**, usar `type=signup` no mesmo URL. Antes do lançam
 - As recompensas de 20 € só são criadas quando uma confirmação real de pagamento preenche `payment_confirmed_at` e `purchase_amount_cents`. As ativações gratuitas não satisfazem essas condições.
 
 ## Bloqueios antes de lançamento comercial
-- Configurar as variáveis Supabase exclusivas do TIMI Pages e `TIMI_ADMIN_SECRET` no ambiente de alojamento.
+- Configurar as variáveis Supabase exclusivas do TIMI Pages, `TIMI_ADMIN_EMAIL` e `TIMI_ADMIN_SECRET` no ambiente de alojamento e ativar o provider Google no Supabase.
 - Completar e validar juridicamente as páginas de privacidade e condições com a identificação real do prestador.
 - Definir e testar pagamentos, reembolsos, renovações e tarefa agendada para libertar recompensas após 14 dias.
 - Testar pedidos, perfis, links de recomendação e fluxos mobile.
