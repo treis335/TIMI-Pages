@@ -1,52 +1,57 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, Compass, MessageCircle, ShieldCheck, Sparkles, Users, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Eye, LayoutTemplate, Smartphone, Sparkles } from "lucide-react";
 
-const highlights = [
-  { icon: Compass, title: "Uma apresentação clara", text: "Explica quem és, o que partilhas e porque vale a pena conversar contigo." },
-  { icon: Users, title: "Uma relação pessoal", text: "A tua página dá contexto antes da primeira conversa, sem mensagens confusas." },
-  { icon: MessageCircle, title: "Contacto sem barreiras", text: "Quem visita sabe como falar contigo, diretamente a partir do telemóvel." },
-];
+const designs = [
+  { id: "signature", name: "Signature", style: "Moderno e sofisticado", description: "Uma presença marcante, com tons escuros, contraste e detalhes luminosos.", kicker: "A TUA PRÓXIMA ETAPA", headline: "Dá forma às tuas ideias.", copy: "Um espaço pensado para apresentar o teu percurso e iniciar novas conversas.", label: "Vamos conversar" },
+  { id: "editorial", name: "Editorial", style: "Elegante e intemporal", description: "Tipografia expressiva, tons naturais e uma apresentação com personalidade.", kicker: "PESSOAS. IDEIAS. POSSIBILIDADES.", headline: "As boas histórias começam aqui.", copy: "Partilha o que te inspira e dá a conhecer o teu trabalho com clareza.", label: "Conhece a minha história" },
+  { id: "minimal", name: "Minimal", style: "Claro e essencial", description: "Uma composição leve, organizada e sem elementos desnecessários.", kicker: "OLÁ, SOU ALEX", headline: "Simplesmente, eu.", copy: "O essencial sobre mim, aquilo que faço e a melhor forma de entrar em contacto.", label: "Fala comigo" },
+  { id: "studio", name: "Studio", style: "Criativo e arrojado", description: "Contraste forte, energia visual e títulos que não passam despercebidos.", kicker: "IDEIAS EM MOVIMENTO", headline: "PENSA. PARTILHA. CONECTA.", copy: "Uma identidade visual com atitude para uma apresentação que se destaca.", label: "Bora conversar" },
+  { id: "horizon", name: "Horizon", style: "Luminoso e contemporâneo", description: "Azuis suaves, linhas limpas e uma experiência fresca em qualquer ecrã.", kicker: "UM NOVO HORIZONTE", headline: "O próximo passo começa contigo.", copy: "Apresenta a tua visão e deixa a porta aberta a novas oportunidades.", label: "Descobre mais" },
+  { id: "atelier", name: "Atelier", style: "Orgânico e acolhedor", description: "Tons quentes, composição editorial e uma sensação mais pessoal.", kicker: "COM TEMPO E INTENÇÃO", headline: "Cada percurso tem uma história.", copy: "Um lugar cuidado para partilhares o teu caminho e criares ligações genuínas.", label: "Vamos falar" },
+] as const;
 
 export default function DemoPage() {
-  return <main className="showcase-page">
-    <header className="showcase-nav">
+  return <main className="showroom-page">
+    <header className="showroom-nav">
       <Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link>
-      <div className="showcase-nav-actions"><span className="showcase-demo-label">EXEMPLO INTERATIVO</span><Link href="/" className="showcase-back"><ArrowLeft size={15}/> Início</Link></div>
+      <div className="showroom-nav-actions"><span><Eye size={14}/> GALERIA DE EXEMPLOS</span><Link href="/" className="showcase-back"><ArrowLeft size={15}/> Início</Link></div>
     </header>
 
-    <div className="showcase-notice"><span/> ESTÁS A VER UM EXEMPLO DE WEBSITE <i>·</i> CONTEÚDO FICTÍCIO</div>
-
-    <section className="showcase-hero">
-      <div className="showcase-hero-copy">
-        <span className="showcase-kicker">A MINHA PÁGINA PESSOAL</span>
-        <h1>Olá, sou o <em>Alex.</em><br/>Vamos conversar?</h1>
-        <p>Gosto de conhecer pessoas, trocar ideias e partilhar projetos que podem fazer sentido para diferentes estilos de vida. Criei este espaço para te apresentar melhor aquilo que faço.</p>
-        <div className="showcase-hero-actions"><a href="#contacto" className="showcase-primary">Fala comigo <ArrowRight size={17}/></a><a href="#sobre" className="showcase-secondary">Conhece-me melhor</a></div>
-        <div className="showcase-trust"><span><Check size={14}/> Informação organizada</span><span><Check size={14}/> Contacto direto</span></div>
+    <section className="showroom-hero">
+      <div className="showroom-hero-copy">
+        <span className="showcase-kicker"><Sparkles size={13}/> DESCOBRE O TEU PRÓXIMO ESPAÇO ONLINE</span>
+        <h1>Não tens de imaginar.<br/><em>Vê como pode ficar.</em></h1>
+        <p>Explora seis identidades visuais, cada uma com uma personalidade própria. O conteúdo, as cores e a apresentação podem ser adaptados a ti.</p>
+        <div className="showroom-hero-actions"><Link href="/preview" className="showcase-primary">Personalizar um exemplo <ArrowRight size={17}/></Link><a href="#modelos" className="showcase-secondary">Ver os seis modelos <ChevronDown size={16}/></a></div>
+        <div className="showroom-proof"><span><Check size={14}/> Adaptado a telemóvel</span><span><Check size={14}/> Conteúdo personalizável</span><span><Check size={14}/> Um link para partilhar</span></div>
       </div>
-      <div className="showcase-portrait-wrap">
-        <div className="showcase-portrait"><div className="showcase-portrait-shape"/><div className="showcase-portrait-initial">A</div><span className="showcase-photo-caption">ESPAÇO PARA A TUA FOTOGRAFIA</span></div>
-        <div className="showcase-floating-card"><span><Sparkles size={16}/></span><div><b>Um espaço só teu</b><small>A tua identidade, num só link.</small></div></div>
+      <div className="showroom-hero-art">
+        <div className="showroom-device showroom-device-back"><div className="showroom-device-top"/><div className="showroom-device-lines"/><div className="showroom-device-photo"/></div>
+        <div className="showroom-device showroom-device-front"><div className="showroom-device-top"/><div className="showroom-device-photo"/><b>Olá, sou Alex.</b><span>Um espaço só teu.</span><i>Fala comigo <ArrowRight size={10}/></i></div>
+        <div className="showroom-floating-label"><Smartphone size={16}/><span><b>Mobile first</b><small>Feito para todos os ecrãs</small></span></div>
       </div>
-      <a href="#sobre" className="showcase-scroll">DESCOBRE A MINHA HISTÓRIA <ChevronDown size={15}/></a>
     </section>
 
-    <section className="showcase-highlights" id="sobre"><div className="showcase-section-head"><span className="showcase-kicker">MAIS DO QUE UM LINK</span><h2>Uma apresentação com<br/><em>espaço para ser tua.</em></h2><p>Uma página pessoal deve facilitar a primeira conversa e ajudar quem chega até ti a perceber o que queres partilhar.</p></div>
-      <div className="showcase-highlight-grid">{highlights.map(({icon:Icon,title,text})=><article key={title}><span className="showcase-highlight-icon"><Icon size={20}/></span><h3>{title}</h3><p>{text}</p></article>)}</div>
+    <section className="showroom-gallery-section" id="modelos">
+      <div className="showroom-section-heading"><div><span className="showcase-kicker">SEIS FORMAS DE TE APRESENTARES</span><h2>Escolhe a identidade<br/><em>que fala por ti.</em></h2></div><p>Não são apenas cores diferentes. Cada tema tem uma linguagem visual própria, para que a tua página tenha personalidade.</p></div>
+      <div className="showroom-grid">
+        {designs.map((design,index)=><article className="showroom-card" key={design.id}>
+          <div className={"showroom-screen shot-"+design.id}>
+            <div className="showroom-screen-nav"><b>t.</b><span>Sobre mim</span><span>Contacto</span><i/></div>
+            <div className="showroom-screen-content"><small>{design.kicker}</small><strong>{design.headline}</strong><p>{design.copy}</p><span className="showroom-screen-button">{design.label} <ArrowRight size={11}/></span></div>
+            <div className="showroom-screen-portrait"><span>A</span><small>ALEX MORGAN</small></div>
+            <div className="showroom-screen-bottom"><i/><i/><i/></div>
+            <span className="showroom-screen-number">0{index+1}</span>
+          </div>
+          <div className="showroom-card-copy"><div><span className="showroom-card-index">0{index+1} / 06</span><h3>{design.name}</h3><span>{design.style}</span></div><p>{design.description}</p></div>
+        </article>)}
+      </div>
+      <div className="showroom-gallery-footer"><span>Todos os exemplos usam conteúdo fictício.</span><Link href="/preview">Experimentar e personalizar <ArrowRight size={16}/></Link></div>
     </section>
 
-    <section className="showcase-story"><div className="showcase-story-inner"><div><span className="showcase-kicker">UM POUCO SOBRE MIM</span><h2>Gosto de criar<br/><em>ligações genuínas.</em></h2></div><div><p>Para mim, tudo começa com uma boa conversa. Nesta página encontras uma breve apresentação, algum contexto sobre os projetos que acompanho e uma forma simples de entrar em contacto.</p><p>O conteúdo, as fotografias e a identidade visual são escolhidos por cada pessoa. Este exemplo mostra apenas uma das muitas formas de organizar a informação.</p><a href="#contacto" className="showcase-inline-link">Vamos falar <ArrowRight size={16}/></a></div></div></section>
+    <section className="showroom-process"><div className="showroom-process-inner"><div><span className="showcase-kicker">DA IDEIA À TUA PÁGINA</span><h2>O teu espaço.<br/><em>Sem complicações.</em></h2><p>Escolhe o estilo que gostas, indica como queres apresentar-te e confirma todos os detalhes antes de avançar.</p><Link href="/checkout" className="showcase-primary">Começar o meu pedido <ArrowRight size={17}/></Link></div><div className="showroom-process-steps"><article><b>01</b><div><h3>Escolhe o visual</h3><p>Explora os temas e a composição que melhor representam a tua identidade.</p></div></article><article><b>02</b><div><h3>Personaliza a mensagem</h3><p>Nome, fotografia, apresentação e formas de contacto.</p></div></article><article><b>03</b><div><h3>Revê antes de publicar</h3><p>As condições e os detalhes são confirmados contigo antes de qualquer compromisso.</p></div></article></div></div></section>
 
-    <section className="showcase-steps"><div className="showcase-section-head"><span className="showcase-kicker">TUDO NO MESMO LUGAR</span><h2>O essencial para<br/><em>começar uma conversa.</em></h2></div><div className="showcase-step-grid"><article><span>01</span><Zap size={19}/><h3>Conhece a pessoa</h3><p>Uma apresentação simples, com fotografia, nome e contexto.</p></article><article><span>02</span><Compass size={19}/><h3>Percebe a proposta</h3><p>Informação organizada para saberes o que podes perguntar.</p></article><article><span>03</span><MessageCircle size={19}/><h3>Entra em contacto</h3><p>Um caminho direto para continuar a conversa.</p></article></div></section>
-
-    <section className="showcase-contact" id="contacto"><div><span className="showcase-kicker">A PRÓXIMA CONVERSA COMEÇA AQUI</span><h2>Faz sentido falarmos?</h2><p>Se quiseres saber mais, envia-me uma mensagem. Terei todo o gosto em conversar contigo e esclarecer as tuas questões.</p></div><a href="/checkout" className="showcase-contact-button">Quero uma página como esta <ArrowRight size={17}/></a></section>
-
-    <section className="showcase-faq"><div><span className="showcase-kicker">PERGUNTAS FREQUENTES</span><h2>Informação simples.<br/><em>Sem complicações.</em></h2></div><div className="showcase-faq-list"><details><summary>Esta é uma página real? <ChevronDown size={17}/></summary><p>Não. É um exemplo visual com nome e conteúdo fictícios, criado para demonstrar a estrutura de uma página pessoal.</p></details><details><summary>Posso escolher o aspeto da minha página? <ChevronDown size={17}/></summary><p>Sim. A identidade visual, a composição e os conteúdos serão definidos contigo antes da preparação da página.</p></details><details><summary>Como posso saber as condições? <ChevronDown size={17}/></summary><p>Envia um pedido de informação. Todas as condições serão confirmadas antes de qualquer contratação ou pagamento.</p></details></div></section>
-
-    <section className="showcase-final"><span className="showcase-kicker">A TUA HISTÓRIA, A TUA PÁGINA</span><h2>Agora imagina este espaço<br/><em>com a tua identidade.</em></h2><p>Explora as possibilidades e descobre como podes apresentar-te online de forma simples.</p><Link href="/checkout" className="showcase-primary">Quero saber mais <ArrowRight size={17}/></Link></section>
-
-    <footer className="showcase-footer"><Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link><span>Exemplo de demonstração · Serviço independente.</span><Link href="/">Voltar ao início</Link></footer>
-    <div className="showcase-mobile-cta"><a href="#contacto">Fala comigo <ArrowRight size={17}/></a></div>
-    <div className="showcase-disclaimer"><ShieldCheck size={14}/> Demonstração fictícia. O botão de contacto não representa um contacto real.</div>
+    <section className="showroom-final"><span className="showcase-kicker">PRONTO PARA EXPERIMENTAR?</span><h2>Vê a tua página<br/><em>ganhar forma.</em></h2><p>Experimenta diferentes temas, altera os textos e vê uma pré-visualização em tempo real.</p><Link href="/preview" className="showcase-primary">Abrir demonstração interativa <ArrowRight size={17}/></Link></section>
+    <footer className="showcase-footer"><Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link><span>Exemplos visuais · Conteúdo fictício · Serviço independente.</span><Link href="/">Voltar ao início</Link></footer>
   </main>;
 }
