@@ -68,7 +68,7 @@ export async function PATCH(request: Request) {
     const websiteTheme = typeof body.website_theme === "string" ? body.website_theme : "signature";
     const websiteLayout = typeof body.website_layout === "string" ? body.website_layout : "split";
     if (!["split", "portrait-left", "centered"].includes(websiteLayout)) return NextResponse.json({ error: "Escolhe uma composição válida." }, { status: 400 });
-    if (!["signature", "editorial", "minimal"].includes(websiteTheme)) return NextResponse.json({ error: "Escolhe um modelo válido." }, { status: 400 });
+    if (!["signature", "editorial", "minimal", "studio"].includes(websiteTheme)) return NextResponse.json({ error: "Escolhe um modelo válido." }, { status: 400 });
     if (!name || name.length > 80 || !bio || bio.length > 500 || !whatsapp || whatsapp.length > 30 || city.length > 80 || headline.length > 90 || !aboutTitle || aboutTitle.length > 120 || !aboutText || aboutText.length > 1000 || !ctaLabel || ctaLabel.length > 40 || !contactText || contactText.length > 300) {
       return NextResponse.json({ error: "Verifica os campos. Existem limites de caracteres." }, { status: 400 });
     }
