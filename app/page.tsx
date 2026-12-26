@@ -59,11 +59,11 @@ export default function Home() {
     </section>
 
     <section className="how-section" id="como-funciona"><div className="wrap how-layout">
-      <div><div className="eyebrow">SIMPLES DO INÍCIO AO FIM</div><h2>Da demonstração<br/><em>à tua página.</em></h2><p className="muted">Vê primeiro como funciona. Depois, personaliza um exemplo com o teu estilo e envia um pedido com as tuas escolhas. A equipa confirma contigo as condições antes de qualquer contratação. Não tens de instalar nada nem aprender a usar um editor.</p><a className="text-link" href="/demo">Ver demonstração completa <ArrowRight size={16}/></a></div>
+      <div><div className="eyebrow">SIMPLES DO INÍCIO AO FIM</div><h2>Da primeira ideia<br/><em>ao teu pedido.</em></h2><p className="muted">Vê primeiro como funciona. Depois, personaliza um exemplo com o teu estilo e envia um pedido com as tuas escolhas. A equipa confirma contigo as condições antes de qualquer contratação. Não tens de instalar nada nem aprender a usar um editor.</p><a className="text-link" href="/demo">Ver demonstração completa <ArrowRight size={16}/></a></div>
       <div className="steps">
-        <div className="step"><span className="step-number">01</span><div><h3>Explora o exemplo</h3><p>Vê a estrutura, os conteúdos e a experiência em telemóvel.</p></div><Check className="step-check" size={18}/></div>
-        <div className="step"><span className="step-number">02</span><div><h3>Escolhe a tua página</h3><p>Indica os teus dados e a forma como queres apresentar-te.</p></div><Check className="step-check" size={18}/></div>
-        <div className="step"><span className="step-number">03</span><div><h3>Confirma as condições</h3><p>Antes de qualquer pagamento ou publicação, receberás a confirmação do preço, prazo e disponibilidade.</p></div><Check className="step-check" size={18}/></div>
+        <div className="step"><span className="step-number">01</span><div><h3>Explora os modelos</h3><p>Compara seis identidades visuais e vê como a tua página pode ficar.</p></div><Check className="step-check" size={18}/></div>
+        <div className="step"><span className="step-number">02</span><div><h3>Personaliza o exemplo</h3><p>Escolhe o estilo, a composição e experimenta a tua apresentação.</p></div><Check className="step-check" size={18}/></div>
+        <div className="step"><span className="step-number">03</span><div><h3>Envia um pedido</h3><p>A tua escolha fica registada. A equipa contacta-te para explicar as condições, sem pagamento ou compromisso.</p></div><Check className="step-check" size={18}/></div>
       </div>
     </div></section>
 
