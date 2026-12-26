@@ -24,7 +24,7 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 
 ## Configuração independente
 Configurar apenas as variáveis em `TIMI-ENV.example`. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
-Aplicar por ordem as migrations `202612250001` a `202612260003` em `supabase/migrations/` num projeto Supabase exclusivo do TIMI Pages.
+As migrations `202612250001` a `202612260010` estão aplicadas no projeto Supabase exclusivo do TIMI Pages. Para um ambiente novo, aplicar todas as migrations pela ordem do diretório `supabase/migrations/`.
 A chave `TIMI_SUPABASE_SERVICE_ROLE_KEY` é exclusivamente server-side e nunca deve ser exposta no browser.
 Definir `TIMI_ADMIN_EMAIL` com o endereço Google autorizado para administração (nesta fase: `cryptodinamic@gmail.com`). Definir `TIMI_ADMIN_SECRET` com um segredo aleatório de pelo menos 32 caracteres; este segredo assina o cookie administrativo HttpOnly e não é uma palavra-passe de utilizador.
 
@@ -34,7 +34,7 @@ Em Supabase Auth > Providers, ativar Google e configurar o OAuth Client ID e Cli
 - `/` — apresentação comercial.
 - `/checkout` — formulário para pedir uma página, sem pagamento.
 - `/demo` — demonstração de perfil.
-- `/p/[slug]` — website público de um perfil ativo, com quatro temas visuais (Signature, Editorial, Minimal e Studio), três composições de layout e conteúdo pessoal editável (headline, apresentação, secção sobre e chamada para contacto).
+- `/p/[slug]` — website público de um perfil ativo, com seis temas visuais (Signature, Editorial, Minimal, Studio, Horizon e Atelier), três composições de layout e conteúdo pessoal editável (headline, apresentação, secção sobre e chamada para contacto).
 - `/admin` — painel privado para gerir pedidos e ativar páginas de teste.
 - `/entrar` — entrada direta com Google OAuth.
 - `/dashboard` — área privada do representante.
@@ -44,12 +44,12 @@ Em Supabase Auth > Providers, ativar Google e configurar o OAuth Client ID e Cli
 - As respostas por WhatsApp e email são preparadas localmente; não há envio automático nem campanhas.
 - Os pedidos iniciados a partir de uma página pública guardam o slug e o ID do pedido do promotor que fez a recomendação.
 - O preço apresentado fica em `quoted_amount_cents`; nunca é tratado como pagamento recebido.
-- As recompensas de 20 € só são criadas quando uma confirmação real de pagamento preenche `payment_confirmed_at` e `purchase_amount_cents`. As ativações gratuitas não satisfazem essas condições.
+- As comissões são calculadas apenas após confirmação real de pagamento: nível 1 = 40% e nível 2 = 10% do valor efetivamente pago, com retenção de 14 dias. Não existe comissão por registo, adesão ou recrutamento. As ativações gratuitas não geram comissões. Pagamentos e levantamentos ainda não estão ativos.
 
 ## Bloqueios antes de lançamento comercial
 - Configurar as variáveis Supabase exclusivas do TIMI Pages, `TIMI_ADMIN_EMAIL` e `TIMI_ADMIN_SECRET` no ambiente de alojamento e ativar o provider Google no Supabase.
 - Completar e validar juridicamente as páginas de privacidade e condições com a identificação real do prestador.
-- Definir e testar pagamentos, reembolsos, renovações e tarefa agendada para libertar recompensas após 14 dias.
+- Antes de ativar pagamentos, definir e testar pagamentos, reembolsos, renovações e tarefa agendada para libertar comissões após 14 dias.
 - Testar pedidos, perfis, links de recomendação e fluxos mobile.
 - Não ativar domínio comercial, checkout ou pagamentos antes da validação legal e técnica.
 
