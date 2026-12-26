@@ -36,7 +36,7 @@ No modelo **Confirm sign up**, usar `type=signup` no mesmo URL. Antes do lançam
 - `/` — apresentação comercial.
 - `/checkout` — formulário para pedir uma página, sem pagamento.
 - `/demo` — demonstração de perfil.
-- `/p/[slug]` — website público de um perfil ativo, com três temas visuais e conteúdo pessoal editável (headline, apresentação, secção sobre e chamada para contacto).
+- `/p/[slug]` — website público de um perfil ativo, com três temas visuais, três composições de layout e conteúdo pessoal editável (headline, apresentação, secção sobre e chamada para contacto).
 - `/admin` — painel privado para gerir pedidos e ativar páginas de teste.
 - `/entrar` — pedido de link de acesso por email.
 - `/dashboard` — área privada do representante.

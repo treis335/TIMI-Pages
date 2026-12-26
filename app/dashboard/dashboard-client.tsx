@@ -6,7 +6,7 @@ import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, User
 
 type Profile = {
   id: string; order_id: string; slug: string; name: string; bio: string; whatsapp: string;
-  city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
+  city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal"; website_layout: "split" | "portrait-left" | "centered"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
 };
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
 type Lead = {
@@ -62,7 +62,7 @@ export default function DashboardClient() {
     try {
       const response = await fetch("/api/account/profile", {
         method: "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: profile.name, bio: profile.bio, whatsapp: profile.whatsapp, city: profile.city || "", photo_url: profile.photo_url || "", website_theme: profile.website_theme || "signature", headline: profile.headline || "", about_title: profile.about_title || "Vamos falar sobre o que pode fazer sentido para ti.", about_text: profile.about_text || "Esta é a minha página pessoal. Aqui podes conhecer-me e falar comigo diretamente.", cta_label: profile.cta_label || "Fala comigo", contact_text: profile.contact_text || "Envia-me uma mensagem. Terei todo o gosto em conversar contigo e esclarecer as tuas questões." }),
+        body: JSON.stringify({ name: profile.name, bio: profile.bio, whatsapp: profile.whatsapp, city: profile.city || "", photo_url: profile.photo_url || "", website_theme: profile.website_theme || "signature", website_layout: profile.website_layout || "split", headline: profile.headline || "", about_title: profile.about_title || "Vamos falar sobre o que pode fazer sentido para ti.", about_text: profile.about_text || "Esta é a minha página pessoal. Aqui podes conhecer-me e falar comigo diretamente.", cta_label: profile.cta_label || "Fala comigo", contact_text: profile.contact_text || "Envia-me uma mensagem. Terei todo o gosto em conversar contigo e esclarecer as tuas questões." }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Não foi possível guardar.");
@@ -219,6 +219,22 @@ export default function DashboardClient() {
                 <span className="template-shot-photo">{(profile.name || "T").trim().charAt(0).toUpperCase()}</span>
               </span>
               <span className="website-template-meta"><b>{title}</b><small>{description}</small>{profile.website_theme === value && <span className="theme-selected"><Check size={13}/> Modelo selecionado</span>}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="website-layout-picker">
+        <span className="account-eyebrow">COMPOSIÇÃO DA PÁGINA</span>
+        <h3>Escolhe a disposição do teu website</h3>
+        <div className="website-layout-options">
+          {([
+            ["split", "Equilibrada", "Texto e fotografia lado a lado"],
+            ["portrait-left", "Fotografia primeiro", "Imagem à esquerda, apresentação à direita"],
+            ["centered", "Centrada", "Imagem em cima e texto ao centro"],
+          ] as const).map(([value, title, description]) => (
+            <button type="button" key={value} aria-pressed={profile.website_layout === value} className={profile.website_layout === value ? "website-layout-option selected" : "website-layout-option"} onClick={() => setProfile({ ...profile, website_layout: value })}>
+              <span className={"layout-preview layout-" + value}><i/><b/><em/></span>
+              <span><b>{title}</b><small>{description}</small>{profile.website_layout === value && <span className="theme-selected"><Check size={13}/> Selecionado</span>}</span>
             </button>
           ))}
         </div>

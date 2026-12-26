@@ -1,6 +1,6 @@
 type AuthUser = { id: string; email?: string; email_confirmed_at?: string | null };
 
-const PROFILE_SELECT = "id,order_id,slug,name,bio,whatsapp,city,photo_url,website_theme,headline,about_title,about_text,cta_label,contact_text,active,expires_at,owner_user_id";
+const PROFILE_SELECT = "id,order_id,slug,name,bio,whatsapp,city,photo_url,website_theme,website_layout,headline,about_title,about_text,cta_label,contact_text,active,expires_at,owner_user_id";
 
 function serviceConfig() {
   const url = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
