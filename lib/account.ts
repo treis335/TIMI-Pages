@@ -81,11 +81,11 @@ export async function getOrClaimProfile(user: AuthUser) {
 
 export async function getReferralStats(orderId: string) {
   const rewardQuery = new URLSearchParams({
-    select: "amount_cents,status",
+    select: "amount_cents,status,level",
     referrer_order_id: `eq.${orderId}`,
     limit: "500",
   });
-  const rewards = await rest(`timi_referral_rewards?${rewardQuery}`) as { amount_cents: number; status: string }[];
+  const rewards = await rest(`timi_referral_rewards?${rewardQuery}`) as { amount_cents: number; status: string; level: number }[];
 
   const referralQuery = new URLSearchParams({
     select: "id,status",
@@ -94,8 +94,8 @@ export async function getReferralStats(orderId: string) {
   });
   const referrals = await rest(`timi_orders?${referralQuery}`) as { id: string; status: string }[];
 
-  const sum = (status: string) => rewards
-    .filter((reward) => reward.status === status)
+  const sum = (status: string, level?: number) => rewards
+    .filter((reward) => reward.status === status && (level === undefined || reward.level === level))
     .reduce((total, reward) => total + Number(reward.amount_cents || 0), 0);
 
   return {
@@ -103,5 +103,9 @@ export async function getReferralStats(orderId: string) {
     pendingCents: sum("pending"),
     availableCents: sum("available"),
     paidCents: sum("paid"),
+    level1PendingCents: sum("pending", 1),
+    level1AvailableCents: sum("available", 1),
+    level2PendingCents: sum("pending", 2),
+    level2AvailableCents: sum("available", 2),
   };
 }
