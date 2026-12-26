@@ -25,6 +25,9 @@ export default function PreviewClient() {
   const [headline, setHeadline] = useState("PROMOTOR INDEPENDENTE");
   const [bio, setBio] = useState("Gosto de conhecer pessoas e partilhar soluções e projetos que possam ser interessantes para o dia a dia.");
   const [cta, setCta] = useState("Fala comigo");
+  const [aboutTitle, setAboutTitle] = useState("Vamos falar sobre o que pode fazer sentido para ti.");
+  const [aboutText, setAboutText] = useState("Esta é a minha página pessoal. Aqui podes conhecer-me e falar comigo diretamente.");
+  const [contactText, setContactText] = useState("Envia-me uma mensagem. Terei todo o gosto em conversar contigo e esclarecer as tuas questões.");
   const [saved, setSaved] = useState(false);
 
   return <main className="guest-preview">
@@ -73,6 +76,9 @@ export default function PreviewClient() {
               <label>Frase de destaque<input value={headline} maxLength={80} onChange={(event) => { setHeadline(event.target.value); setSaved(false); }}/></label>
               <label>Apresentação<textarea value={bio} rows={3} maxLength={300} onChange={(event) => { setBio(event.target.value); setSaved(false); }}/></label>
               <label>Texto do botão<input value={cta} maxLength={35} onChange={(event) => { setCta(event.target.value); setSaved(false); }}/></label>
+              <label>Título da secção sobre ti<input value={aboutTitle} maxLength={100} onChange={(event) => { setAboutTitle(event.target.value); setSaved(false); }}/></label>
+              <label>Texto de apresentação<textarea value={aboutText} rows={4} maxLength={1200} onChange={(event) => { setAboutText(event.target.value); setSaved(false); }}/></label>
+              <label>Mensagem de contacto<textarea value={contactText} rows={3} maxLength={500} onChange={(event) => { setContactText(event.target.value); setSaved(false); }}/></label>
               <button type="button" className="guest-preview-save" onClick={() => setSaved(true)}>{saved ? <><Check size={15}/> Alterações experimentadas</> : <>Experimentar alterações <ArrowRight size={15}/></>}</button>
               <small className="guest-preview-local-note">A demonstração não guarda dados nem altera qualquer conta.</small>
             </section>
@@ -87,8 +93,8 @@ export default function PreviewClient() {
                   <div className="guest-site-copy"><small>{headline || "A TUA APRESENTAÇÃO"}</small><h3>Olá, sou<br/><em>{name || "O teu nome"}</em></h3><p>{bio}</p><button type="button">{cta || "Fala comigo"} <ArrowRight size={14}/></button></div>
                   <div className="guest-site-photo"><span>{(name.trim()[0] || "A").toUpperCase()}</span><small>FOTOGRAFIA</small></div>
                 </div>
-                <div className="guest-site-about"><small>UM POUCO SOBRE MIM</small><b>Vamos falar sobre o que pode fazer sentido para ti.</b><p>Esta é a minha página pessoal. Aqui podes conhecer-me e falar comigo diretamente.</p></div>
-                <div className="guest-site-contact"><MessageCircle size={16}/><span>Vamos conversar?</span><b>{cta || "Fala comigo"} <ChevronRight size={14}/></b></div>
+                <div className="guest-site-about"><small>UM POUCO SOBRE MIM</small><b>{aboutTitle || "Sobre mim"}</b><p>{aboutText}</p></div>
+                <div className="guest-site-contact"><MessageCircle size={16}/><span>{contactText || "Vamos conversar?"}</span><b>{cta || "Fala comigo"} <ChevronRight size={14}/></b></div>
               </div>
               <div className="guest-preview-fake-note">PÁGINA DE EXEMPLO · NÃO PUBLICADA</div>
             </div>
