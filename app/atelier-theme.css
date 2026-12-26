@@ -1,0 +1,35 @@
+/* Atelier — warm, tactile editorial identity with terracotta and natural paper tones. */
+.rep-theme-atelier{--bg:#f7f0e7;--panel:#eee3d6;--panel2:#e5d4c3;--text:#30251f;--muted:#705b4e;--green:#a64f35;--green2:#843b29;--line:rgba(78,48,34,.16);background:#f7f0e7;color:#30251f}
+.rep-theme-atelier .rep-nav{border-color:var(--line)}
+.rep-theme-atelier .rep-brand,.rep-theme-atelier .rep-nav-link,.rep-theme-atelier .rep-secondary-cta{color:#594638}
+.rep-theme-atelier .rep-brand-mark{background:#a64f35;color:#fff}
+.rep-theme-atelier .rep-eyebrow,.rep-theme-atelier .rep-section-kicker,.rep-theme-atelier .rep-overline{color:#a64f35}
+.rep-theme-atelier .rep-eyebrow>span{background:#a64f35;box-shadow:0 0 14px #a64f3566}
+.rep-theme-atelier .rep-hero h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-3.5px}
+.rep-theme-atelier .rep-hero h1 span{color:#a64f35}
+.rep-theme-atelier .rep-bio,.rep-theme-atelier .rep-intro-grid>div p,.rep-theme-atelier .rep-steps article p,.rep-theme-atelier .rep-contact-card>p{color:#705b4e}
+.rep-theme-atelier .rep-portrait{background:linear-gradient(145deg,#d9ad8b,#9b6049);border:8px solid #fffaf3;box-shadow:0 28px 75px #8f503329;border-radius:48% 48% 12px 12px}
+.rep-theme-atelier .rep-portrait-caption{background:#30251ff0;color:#fff;border:1px solid #ffffff22}
+.rep-theme-atelier .rep-portrait-caption small{color:#e8d4c4}
+.rep-theme-atelier .rep-intro-section,.rep-theme-atelier .rep-contact-section{background:#eee3d6;border-color:var(--line)}
+.rep-theme-atelier .rep-intro-grid h2,.rep-theme-atelier .rep-steps-heading h2,.rep-theme-atelier .rep-contact-card h2{font-family:Georgia,serif;font-weight:500}
+.rep-theme-atelier .rep-intro-grid h2 em,.rep-theme-atelier .rep-steps-heading h2 em,.rep-theme-atelier .rep-contact-card h2 em{color:#a64f35}
+.rep-theme-atelier .rep-primary-cta{background:#a64f35;color:#fff;box-shadow:0 10px 28px #a64f3528}
+.rep-theme-atelier .rep-primary-cta:hover{background:#843b29}
+.rep-theme-atelier .rep-trust-line,.rep-theme-atelier .rep-demo-note,.rep-theme-atelier .rep-footer{color:#806c5d}
+.rep-theme-atelier .rep-orbit{border-color:#a64f3525}
+.rep-theme-atelier .rep-steps article{border-color:var(--line)}
+.shot-atelier{background:#f7f0e7;color:#30251f}
+.shot-atelier .template-shot-body>b{font:500 23px/1 Georgia,serif;letter-spacing:-1px}
+.shot-atelier .template-shot-kicker{color:#a64f35}
+.shot-atelier .template-shot-button{background:#a64f35;color:#fff}
+.shot-atelier .template-shot-photo{background:linear-gradient(145deg,#d9ad8b,#9b6049);color:#fff;border-radius:48% 48% 8px 8px}
+.guest-swatch-atelier{background:linear-gradient(135deg,#f7f0e7 0%,#a64f35 100%)}
+.guest-site-atelier{background:#f7f0e7;color:#30251f}
+.guest-site-atelier .guest-site-nav{border-color:#30251f22}
+.guest-site-atelier .guest-site-nav b span,.guest-site-atelier .guest-site-copy h3 em,.guest-site-atelier .guest-site-about>small,.guest-site-atelier .guest-site-contact>b{color:#a64f35}
+.guest-site-atelier .guest-site-copy h3{font:500 clamp(25px,3vw,38px)/1 Georgia,serif}
+.guest-site-atelier .guest-site-copy button{background:#a64f35;color:#fff}
+.guest-site-atelier .guest-site-photo{background:linear-gradient(145deg,#d9ad8b,#9b6049);color:#fff;border-radius:48% 48% 8px 8px}
+.rep-share-card[data-theme="atelier"] .rep-share-primary{background:#a64f35;border-color:#a64f35!important;color:#fff}
+@media(max-width:760px){.rep-theme-atelier .rep-mobile-contact{background:#a64f35;color:#fff}}

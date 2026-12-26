@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { Check, Copy, Download, Share2 } from "lucide-react";
 
-type Theme = "signature" | "editorial" | "minimal" | "studio" | "horizon";
+type Theme = "signature" | "editorial" | "minimal" | "studio" | "horizon" | "atelier";
 type Props = { path: string; name: string; theme: Theme };
 
 const qrColors: Record<Theme, string> = {
@@ -13,6 +13,7 @@ const qrColors: Record<Theme, string> = {
   minimal: "#17231b",
   studio: "#211714",
   horizon: "#14243b",
+  atelier: "#30251f",
 };
 
 export default function ProfileShare({ path, name, theme }: Props) {

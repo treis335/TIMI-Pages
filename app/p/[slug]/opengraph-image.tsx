@@ -4,7 +4,7 @@ export const alt = "Página pessoal TIMI Pages";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-type Theme = "signature" | "editorial" | "minimal" | "studio" | "horizon";
+type Theme = "signature" | "editorial" | "minimal" | "studio" | "horizon" | "atelier";
 type Profile = { name: string; bio: string; headline: string | null; website_theme: Theme | null };
 
 const palettes: Record<Theme, {
@@ -39,6 +39,11 @@ const palettes: Record<Theme, {
     background: "linear-gradient(125deg, #edf3fb 0%, #dce8f8 58%, #a9c2eb 100%)",
     accent: "#315fcb", text: "#14243b", muted: "#52647d",
     portrait: "linear-gradient(145deg, #b7d0f7, #597fca)", label: "#526b91",
+  },
+  atelier: {
+    background: "linear-gradient(125deg, #f7f0e7 0%, #ead8c5 58%, #c88768 100%)",
+    accent: "#a64f35", text: "#30251f", muted: "#705b4e",
+    portrait: "linear-gradient(145deg, #d9ad8b, #9b6049)", label: "#795b4b",
   },
 };
 
