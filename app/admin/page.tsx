@@ -104,9 +104,9 @@ export default function AdminPage() {
     setAuthenticated(false); setOrders([]);
   }
 
-  return <main style={{minHeight:"100vh",background:"#080d0c",color:"#f2f6f3",padding:"24px 16px 60px"}}>
-    <div style={{width:"min(920px,100%)",margin:"0 auto"}}>
-      <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0 24px",borderBottom:"1px solid #ffffff20"}}>
+  return <main className="timi-admin-page" style={{minHeight:"100vh",background:"#080d0c",color:"#f2f6f3",padding:"24px 16px 60px"}}>
+    <div className="timi-admin-container" style={{width:"min(920px,100%)",margin:"0 auto"}}>
+      <header className="timi-admin-header" style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0 24px",borderBottom:"1px solid #ffffff20"}}>
         <Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link>
         <div style={{display:"flex",gap:14,alignItems:"center"}}><Link href="/admin/representantes" className="back-link">Representantes</Link><Link href="/" className="back-link"><ArrowLeft size={15}/> Voltar ao site</Link></div>
       </header>
