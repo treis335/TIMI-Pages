@@ -9,7 +9,7 @@ type Profile = {
   city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal" | "studio" | "horizon"; website_layout: "split" | "portrait-left" | "centered"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
 };
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
-type TeamMember = { id: string; name: string; slug: string | null; status: string; created_at: string; active: boolean };
+type TeamMember = { id: string; name: string; slug: string | null; status: string; created_at: string; active: boolean; paid: boolean };
 type TeamSummary = { totalOrders: number; confirmedSales: number; pendingOrders: number; activePages: number; truncated: boolean };
 type Lead = {
   id: string; name: string; email: string; whatsapp: string | null; message: string | null;
