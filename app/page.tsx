@@ -3,7 +3,7 @@ import { ArrowDown, ArrowRight, Check, ChevronDown, Globe2, LayoutTemplate, Smar
 
 const benefits = [
   { icon: Palette, title: "Uma identidade visual tua", text: "Escolhe entre seis identidades visuais e diferentes composições para a página não parecer mais um perfil igual a todos os outros." },
-  { icon: LayoutTemplate, title: "Uma apresentação completa", text: "Nome, fotografia, texto de apresentação e formas de contacto reunidos num endereço próprio." },
+  { icon: LayoutTemplate, title: "Uma apresentação completa", text: "Nome, fotografia, apresentação da oportunidade e contacto direto reunidos num endereço próprio." },
   { icon: Smartphone, title: "Feita para qualquer ecrã", text: "Uma experiência cuidada em telemóveis, tablets e computadores, sem precisares de conhecimentos técnicos." },
   { icon: Globe2, title: "Um link pronto a partilhar", text: "Coloca a tua página na bio, envia por WhatsApp ou partilha o QR Code em conversas e eventos." },
 ];
@@ -26,7 +26,7 @@ export default function Home() {
       <div className="hero-copy">
         <div className="eyebrow"><span className="pulse"/> A TUA PRESENÇA DIGITAL</div>
         <h1>A tua apresentação.<br/><em>Num link que é só teu.</em></h1>
-        <p className="hero-text">O teu espaço profissional na internet. Apresenta quem és, partilha o que fazes e facilita o primeiro contacto — tudo num endereço simples de guardar e partilhar.</p>
+        <p className="hero-text">Uma página pessoal para apresentares a oportunidade que partilhas, explicares a tua mensagem e receberes pedidos de informação — com o teu nome, o teu estilo e o teu contacto.</p>
         <div className="hero-actions"><a className="button button-primary" href="/demo">Explorar os modelos <ArrowRight size={18}/></a><a className="text-link" href="#como-funciona">Como funciona <ArrowRight size={15}/></a></div>
         <div className="hero-proof"><span><Check size={15}/> Design à tua medida</span><span><Check size={15}/> Condições claras antes de avançar</span><span><Check size={15}/> Sem configurações técnicas</span></div>
         <p className="hero-account-link">Já tens uma página? <a href="/entrar">Entrar na tua conta <ArrowRight size={13}/></a></p>
@@ -54,7 +54,7 @@ export default function Home() {
     <section className="funnel-strip"><div className="wrap funnel-strip-inner"><span>1. EXPLORA A DEMONSTRAÇÃO</span><ArrowRight/><span>2. PERSONALIZA O TEU EXEMPLO</span><ArrowRight/><span>3. PEDE INFORMAÇÕES</span></div></section>
 
     <section className="section wrap" id="vantagens">
-      <div className="section-heading"><div className="eyebrow">O TEU ESPAÇO, A TUA IDENTIDADE</div><h2>Mais do que um perfil.<br/><em>Uma página feita para te apresentar.</em></h2><p>Uma presença digital simples, organizada e pronta para partilhares com quem quer conhecer-te melhor.</p></div>
+      <div className="section-heading"><div className="eyebrow">O TEU ESPAÇO, A TUA IDENTIDADE</div><h2>Mais do que um perfil.<br/><em>Uma página feita para te apresentar.</em></h2><p>Uma apresentação clara para quem quer conhecer-te, perceber o que partilhas e dar o primeiro passo para falar contigo.</p></div>
       <div className="benefit-grid">{benefits.map(({icon:Icon,title,text})=><article className="benefit-card" key={title}><div className="icon-box"><Icon size={21}/></div><h3>{title}</h3><p>{text}</p></article>)}</div>
     </section>
 
@@ -88,7 +88,7 @@ export default function Home() {
     </section>
 
     <section className="faq-section" id="duvidas"><div className="wrap faq-layout"><div><div className="eyebrow">ANTES DE AVANÇARES</div><h2>Tudo claro.<br/><em>Sem surpresas.</em></h2></div><div className="faq-list">
-      <details><summary>O que recebo com a minha página? <ChevronDown size={18}/></summary><p>Uma página pessoal personalizada, com identidade visual, composição responsiva, link próprio e os elementos de apresentação e contacto definidos contigo antes da contratação.</p></details>
+      <details><summary>O que recebo com a minha página? <ChevronDown size={18}/></summary><p>Uma página pessoal com identidade visual, apresentação da oportunidade, link próprio e formas de contacto definidas contigo antes da contratação.</p></details>
       <details><summary>Como sei quais são as condições? <ChevronDown size={18}/></summary><p>Antes de qualquer contratação, confirmamos o valor, o que está incluído, o prazo e os próximos passos. Nesta fase, não existe pagamento.</p></details>
       <details><summary>Estou a comprar a página ao preencher o formulário? <ChevronDown size={18}/></summary><p>Não. Nesta fase, o formulário regista um pedido sem pagamento nem compromisso. A compra só poderá avançar quando o serviço estiver disponível e depois de aceitares as condições finais.</p></details>
       <details><summary>Tenho de saber criar websites? <ChevronDown size={18}/></summary><p>Não. A equipa prepara a página com os dados e conteúdos que enviares. Não precisas de instalar software nem configurar alojamento.</p></details>
