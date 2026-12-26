@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Bell, Check, ChevronRight, Eye, Globe2, LayoutTemplate, MessageCircle, Palette, Settings2, Share2, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bell, Check, ChevronRight, Eye, Globe2, LayoutTemplate, MessageCircle, Monitor, Palette, Settings2, Share2, Smartphone, Users } from "lucide-react";
 
 const themes = [
   { id: "signature", name: "Signature", description: "Escuro e moderno" },
@@ -30,6 +30,7 @@ export default function PreviewClient() {
   const [aboutText, setAboutText] = useState("Esta é a minha página pessoal. Aqui podes conhecer-me e falar comigo diretamente.");
   const [contactText, setContactText] = useState("Envia-me uma mensagem. Terei todo o gosto em conversar contigo e esclarecer as tuas questões.");
   const [saved, setSaved] = useState(false);
+  const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
 
   return <main className="guest-preview">
     <header className="guest-preview-top">
@@ -87,8 +88,8 @@ export default function PreviewClient() {
 
           <div className="guest-preview-live-column">
             <div className="guest-preview-live-card">
-              <div className="guest-preview-live-head"><span><i/> VISTA DO TEU WEBSITE</span><span>timipages.pt/p/alex</span></div>
-              <div className={"guest-site-mock guest-site-" + theme + " guest-site-layout-" + layout}>
+              <div className="guest-preview-live-head"><span><i/> VISTA DO TEU WEBSITE</span><div className="guest-preview-device-switch" aria-label="Tamanho da pré-visualização"><button type="button" aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")} aria-label="Ver em computador"><Monitor size={14}/></button><button type="button" aria-pressed={device === "mobile"} onClick={() => setDevice("mobile")} aria-label="Ver em telemóvel"><Smartphone size={14}/></button></div></div>
+              <div className={"guest-site-mock guest-site-" + theme + " guest-site-layout-" + layout + (device === "mobile" ? " guest-device-mobile" : "")}>
                 <div className="guest-site-nav"><b>t<span>.</span></b><span>Sobre mim</span><span>Contacto</span></div>
                 <div className="guest-site-hero">
                   <div className="guest-site-copy"><small>{headline || "A TUA APRESENTAÇÃO"}</small><h3>Olá, sou<br/><em>{name || "O teu nome"}</em></h3><p>{bio}</p><button type="button">{cta || "Fala comigo"} <ArrowRight size={14}/></button></div>
