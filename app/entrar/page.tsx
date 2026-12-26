@@ -17,11 +17,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <section className="account-auth-card">
       <span className="account-eyebrow">A TUA ÁREA TIMI PAGES</span>
       <h1>Entra na tua conta.</h1>
-      <p>Entra no painel temporário ou utiliza a tua conta Google quando a autenticação definitiva estiver configurada.</p>
+      <p>Escolhe a área a que pretendes aceder. A demonstração administrativa usa dados fictícios; o acesso à conta real é feito com Google.</p>
       {status && messages[status] && <div className="account-alert">{messages[status]}</div>}
       <LoginForm />
-      <small>Usa a mesma conta Google associada à tua página.</small>
-      <Link href="/demo" className="account-demo-link">Ainda não tens página? Explora a demonstração.</Link>
+      <small>Para a tua conta real, utiliza o Google associado à página. Não enviamos códigos por email.</small>
+      <Link href="/demo" className="account-demo-link">Ainda não tens página? <span>Explora os modelos e personaliza um exemplo.</span></Link>
     </section>
   </main>;
 }
