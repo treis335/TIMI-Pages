@@ -37,7 +37,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ slu
   const name = profile?.name ?? "Página pessoal";
   const bio = profile?.bio ?? "Conhece a minha página pessoal.";
   const headline = profile?.headline || "APRESENTAÇÃO PESSOAL";
-  const initials = name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+  const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
 
   return new ImageResponse(
     (
