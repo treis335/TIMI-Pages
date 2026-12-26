@@ -42,7 +42,18 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
   return p?{
     title:`${p.name} | Página pessoal`,
     description:p.bio,
-    openGraph:{title:`${p.name} | Página pessoal`,description:p.bio,type:"website"}
+    openGraph:{
+      title:`${p.name} | Página pessoal`,
+      description:p.bio,
+      type:"website",
+      images:[{url:`/p/${encodeURIComponent(slug)}/opengraph-image`,width:1200,height:630,alt:`Página pessoal de ${p.name}`}],
+    },
+    twitter:{
+      card:"summary_large_image",
+      title:`${p.name} | Página pessoal`,
+      description:p.bio,
+      images:[`/p/${encodeURIComponent(slug)}/opengraph-image`],
+    },
   }:{title:"Página não encontrada | TIMI Pages"};
 }
 
