@@ -19,7 +19,7 @@ export default function Home() {
       <Brand />
       <div className="nav-links"><a href="#modelo">Ver exemplo</a><a href="#vantagens">O que recebes</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
       <a className="nav-login" href="/entrar">Entrar <ArrowRight size={14}/></a>
-      <a className="nav-cta" href="/checkout">Quero a minha página <ArrowRight size={16}/></a>
+      <a className="nav-cta" href="/demo">Explorar modelos <ArrowRight size={16}/></a>
     </nav>
 
     <section className="hero wrap" id="conteudo">
@@ -27,7 +27,7 @@ export default function Home() {
         <div className="eyebrow"><span className="pulse"/> A TUA PRESENÇA DIGITAL</div>
         <h1>A tua apresentação.<br/><em>Num link que é só teu.</em></h1>
         <p className="hero-text">O teu espaço profissional na internet. Apresenta quem és, partilha o que fazes e facilita o primeiro contacto — tudo num endereço simples de guardar e partilhar.</p>
-        <div className="hero-actions"><a className="button button-primary" href="/demo">Ver a página por dentro <ArrowRight size={18}/></a><a className="text-link" href="#como-funciona">Como funciona <ArrowRight size={15}/></a></div>
+        <div className="hero-actions"><a className="button button-primary" href="/demo">Explorar os modelos <ArrowRight size={18}/></a><a className="text-link" href="#como-funciona">Como funciona <ArrowRight size={15}/></a></div>
         <div className="hero-proof"><span><Check size={15}/> Design à tua medida</span><span><Check size={15}/> Condições claras antes de avançar</span><span><Check size={15}/> Sem configurações técnicas</span></div>
         <p className="hero-account-link">Já tens uma página? <a href="/entrar">Entrar na tua conta <ArrowRight size={13}/></a></p>
       </div>
@@ -51,7 +51,7 @@ export default function Home() {
       <a className="scroll-cue" href="#vantagens"><ArrowDown size={15}/> DESCOBRE O QUE ESTÁ INCLUÍDO</a>
     </section>
 
-    <section className="funnel-strip"><div className="wrap funnel-strip-inner"><span>1. EXPLORA A DEMONSTRAÇÃO</span><ArrowRight/><span>2. ESCOLHE A TUA PÁGINA</span><ArrowRight/><span>3. ENVIA O PEDIDO</span></div></section>
+    <section className="funnel-strip"><div className="wrap funnel-strip-inner"><span>1. EXPLORA A DEMONSTRAÇÃO</span><ArrowRight/><span>2. PERSONALIZA O TEU EXEMPLO</span><ArrowRight/><span>3. PEDE INFORMAÇÕES</span></div></section>
 
     <section className="section wrap" id="vantagens">
       <div className="section-heading"><div className="eyebrow">O TEU ESPAÇO, A TUA IDENTIDADE</div><h2>Mais do que um perfil.<br/><em>Uma página feita para te apresentar.</em></h2><p>Uma presença digital simples, organizada e pronta para partilhares com quem quer conhecer-te melhor.</p></div>
@@ -59,7 +59,7 @@ export default function Home() {
     </section>
 
     <section className="how-section" id="como-funciona"><div className="wrap how-layout">
-      <div><div className="eyebrow">SIMPLES DO INÍCIO AO FIM</div><h2>Da demonstração<br/><em>à tua página.</em></h2><p className="muted">Vê primeiro como funciona. Depois, envia os teus dados e a equipa prepara a tua página com a identidade visual e os conteúdos que escolheres. Não tens de instalar nada nem aprender a usar um editor.</p><a className="text-link" href="/demo">Ver demonstração completa <ArrowRight size={16}/></a></div>
+      <div><div className="eyebrow">SIMPLES DO INÍCIO AO FIM</div><h2>Da demonstração<br/><em>à tua página.</em></h2><p className="muted">Vê primeiro como funciona. Depois, personaliza um exemplo com o teu estilo e envia um pedido com as tuas escolhas. A equipa confirma contigo as condições antes de qualquer contratação. Não tens de instalar nada nem aprender a usar um editor.</p><a className="text-link" href="/demo">Ver demonstração completa <ArrowRight size={16}/></a></div>
       <div className="steps">
         <div className="step"><span className="step-number">01</span><div><h3>Explora o exemplo</h3><p>Vê a estrutura, os conteúdos e a experiência em telemóvel.</p></div><Check className="step-check" size={18}/></div>
         <div className="step"><span className="step-number">02</span><div><h3>Escolhe a tua página</h3><p>Indica os teus dados e a forma como queres apresentar-te.</p></div><Check className="step-check" size={18}/></div>
@@ -83,7 +83,7 @@ export default function Home() {
           <li><Check size={16}/> Os próximos passos e prazos</li>
         </ul>
         <p>Enviar um pedido nesta fase não implica pagamento nem compromisso.</p>
-        <a className="button button-primary button-wide" href="/checkout">Conhecer os próximos passos <ArrowRight size={18}/></a>
+        <a className="button button-primary button-wide" href="/demo">Explorar os modelos <ArrowRight size={18}/></a>
       </div>
     </section>
 
@@ -95,7 +95,7 @@ export default function Home() {
       <details><summary>É um serviço oficial da TIMI? <ChevronDown size={18}/></summary><p>Não. TIMI Pages é um serviço independente de criação de páginas pessoais. A utilização de marcas e materiais TIMI depende das respetivas autorizações e regras oficiais.</p></details>
     </div></div></section>
 
-    <section className="last-cta"><div className="wrap last-cta-inner"><div><div className="eyebrow">COMEÇA POR VER O RESULTADO</div><h2>Imagina esta página<br/><em>com a tua identidade.</em></h2><p>Explora a demonstração e vê como poderá ficar a tua apresentação online.</p></div><div className="last-cta-actions"><a className="button button-primary" href="/demo">Ver demonstração <ArrowRight size={18}/></a><a className="text-link" href="/checkout">Enviar pedido</a></div></div></section>
+    <section className="last-cta"><div className="wrap last-cta-inner"><div><div className="eyebrow">COMEÇA POR VER O RESULTADO</div><h2>Imagina esta página<br/><em>com a tua identidade.</em></h2><p>Explora a demonstração e vê como poderá ficar a tua apresentação online.</p></div><div className="last-cta-actions"><a className="button button-primary" href="/demo">Ver demonstração <ArrowRight size={18}/></a><a className="text-link" href="/demo">Explorar modelos</a></div></div></section>
     <footer className="footer"><div className="wrap footer-inner"><Brand/><span>Uma presença digital mais simples.</span><div className="footer-legal"><Link href="/privacidade">Privacidade</Link><Link href="/termos">Condições</Link></div><small>© {new Date().getFullYear()} TIMI Pages · Serviço independente.</small></div></footer>
     <div className="mobile-sticky-cta"><a href="/demo">Ver demonstração <ArrowRight size={17}/></a></div>
   </main>;
