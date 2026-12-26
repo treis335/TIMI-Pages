@@ -2,36 +2,51 @@
 
 import { type FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save } from "lucide-react";
+import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, Users, Mail, MessageCircle } from "lucide-react";
 
 type Profile = {
   id: string; order_id: string; slug: string; name: string; bio: string; whatsapp: string;
   city: string | null; photo_url: string | null; active: boolean; expires_at: string;
 };
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
+type Lead = {
+  id: string; name: string; email: string; whatsapp: string | null; message: string | null;
+  status: "new" | "contacted" | "qualified" | "not_interested"; created_at: string;
+};
+
+const statusLabels: Record<Lead["status"], string> = {
+  new: "Novo contacto", contacted: "Contactado", qualified: "Interessado", not_interested: "Sem interesse",
+};
 
 export default function DashboardClient() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
+  const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [updatingLead, setUpdatingLead] = useState("");
 
   async function load() {
     setLoading(true);
+    setError("");
     try {
       const response = await fetch("/api/account/profile", { cache: "no-store" });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Não foi possível carregar a conta.");
       setProfile(result.profile);
       setStats(result.stats);
+      if (result.profile) {
+        const leadResponse = await fetch("/api/account/leads", { cache: "no-store" });
+        const leadResult = await leadResponse.json();
+        if (!leadResponse.ok) throw new Error(leadResult.error || "Não foi possível carregar os contactos.");
+        setLeads(Array.isArray(leadResult.leads) ? leadResult.leads : []);
+      } else setLeads([]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Ocorreu um erro.");
-    } finally {
-      setLoading(false);
-    }
+    } finally { setLoading(false); }
   }
 
   useEffect(() => { void load(); }, []);
@@ -39,39 +54,38 @@ export default function DashboardClient() {
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!profile) return;
-    setSaving(true);
-    setSaved(false);
-    setError("");
+    setSaving(true); setSaved(false); setError("");
     try {
       const response = await fetch("/api/account/profile", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: profile.name, bio: profile.bio, whatsapp: profile.whatsapp,
-          city: profile.city || "", photo_url: profile.photo_url || "",
-        }),
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: profile.name, bio: profile.bio, whatsapp: profile.whatsapp, city: profile.city || "", photo_url: profile.photo_url || "" }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Não foi possível guardar.");
-      setProfile(result.profile);
-      setSaved(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Ocorreu um erro.");
-    } finally {
-      setSaving(false);
-    }
+      setProfile(result.profile); setSaved(true);
+    } catch (err) { setError(err instanceof Error ? err.message : "Ocorreu um erro."); }
+    finally { setSaving(false); }
+  }
+
+  async function updateLead(id: string, status: Lead["status"]) {
+    setUpdatingLead(id); setError("");
+    try {
+      const response = await fetch("/api/account/leads", {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Não foi possível atualizar o contacto.");
+      setLeads((current) => current.map((lead) => lead.id === id ? { ...lead, status: result.lead.status } : lead));
+    } catch (err) { setError(err instanceof Error ? err.message : "Ocorreu um erro."); }
+    finally { setUpdatingLead(""); }
   }
 
   async function copyLink() {
     if (!profile) return;
-    const url = new URL(`/p/${profile.slug}`, window.location.origin).toString();
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setError("Não foi possível copiar o link neste dispositivo.");
-    }
+    const url = new URL("/p/" + profile.slug, window.location.origin).toString();
+    try { await navigator.clipboard.writeText(url); setCopied(true); window.setTimeout(() => setCopied(false), 2000); }
+    catch { setError("Não foi possível copiar o link neste dispositivo."); }
   }
 
   async function logout() {
@@ -80,7 +94,6 @@ export default function DashboardClient() {
   }
 
   if (loading) return <div className="account-loading"><LoaderCircle className="spin" size={24}/> A carregar o teu espaço…</div>;
-
   if (!profile) return <section className="account-dashboard">
     <div className="account-dashboard-heading"><span className="account-eyebrow">A TUA CONTA</span><h1>A tua página ainda não está ativa.</h1><p>Entra com o email que usaste no pedido. Quando a equipa ativar a tua página, ela aparecerá automaticamente aqui.</p></div>
     {error && <div className="account-alert">{error}</div>}
@@ -90,15 +103,35 @@ export default function DashboardClient() {
   const expiry = new Date(profile.expires_at);
   const date = expiry.toLocaleDateString("pt-PT", { day: "2-digit", month: "long", year: "numeric" });
   const money = (cents: number) => new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" }).format(cents / 100);
+  const newLeads = leads.filter((lead) => lead.status === "new").length;
 
   return <section className="account-dashboard">
-    <div className="account-dashboard-top"><div><span className="account-eyebrow">O TEU ESPAÇO</span><h1>Olá, {profile.name.split(" ")[0]}.</h1><p>Gere a tua página e acompanha as tuas recomendações.</p></div><button className="account-logout" onClick={logout}><LogOut size={15}/> Sair</button></div>
-    <div className="account-profile-link"><div><span>O TEU LINK PESSOAL</span><b>/{profile.slug}</b></div><div className="account-link-actions"><button onClick={copyLink}><Copy size={15}/>{copied ? "Copiado" : "Copiar"}</button><Link href={`/p/${profile.slug}`} target="_blank"><ExternalLink size={15}/>Ver página</Link></div></div>
+    <div className="account-dashboard-top"><div><span className="account-eyebrow">O TEU ESPAÇO</span><h1>Olá, {profile.name.split(" ")[0]}.</h1><p>Gere a tua página e acompanha os contactos que chegam até ti.</p></div><button className="account-logout" onClick={logout}><LogOut size={15}/> Sair</button></div>
+    <div className="account-profile-link"><div><span>O TEU LINK PESSOAL</span><b>/{profile.slug}</b></div><div className="account-link-actions"><button onClick={copyLink}><Copy size={15}/>{copied ? "Copiado" : "Copiar"}</button><Link href={"/p/" + profile.slug} target="_blank"><ExternalLink size={15}/>Ver página</Link></div></div>
     <div className="account-stats">
+      <article><span>CONTACTOS RECEBIDOS</span><strong>{leads.length}</strong><small>{newLeads} por acompanhar</small></article>
       <article><span>RECOMENDAÇÕES DIRETAS</span><strong>{stats?.directReferrals ?? 0}</strong><small>Pedidos associados ao teu link</small></article>
       <article><span>SALDO PENDENTE</span><strong>{money(stats?.pendingCents ?? 0)}</strong><small>Período de validação de 14 dias</small></article>
       <article><span>SALDO DISPONÍVEL</span><strong>{money(stats?.availableCents ?? 0)}</strong><small>Levantamentos ainda não disponíveis</small></article>
     </div>
+
+    <section className="account-leads">
+      <div className="account-leads-heading"><div><span className="account-eyebrow">A TUA CAIXA DE ENTRADA</span><h2><Users size={19} style={{verticalAlign:"-3px",marginRight:8}}/>Interessados</h2><p>Pedidos de informação enviados através da tua página pessoal.</p></div><span className="account-status active">{newLeads} novos</span></div>
+      {leads.length === 0 ? <div className="account-leads-empty">Ainda não recebeste contactos.<br/>Partilha o teu link pessoal para começares a receber pedidos de informação.</div> :
+        <div className="account-lead-list">{leads.map((lead) => <article className="account-lead" key={lead.id}>
+          <div className="account-lead-main"><b>{lead.name}</b>
+            <a href={"mailto:" + encodeURIComponent(lead.email)}><Mail size={12} style={{verticalAlign:"-2px",marginRight:4}}/>{lead.email}</a>
+            {lead.whatsapp && <a href={"https://wa.me/" + lead.whatsapp.replace(/\D/g,"")} target="_blank" rel="noreferrer"><MessageCircle size={12} style={{verticalAlign:"-2px",marginRight:4}}/>{lead.whatsapp}</a>}
+            {lead.message && <p>{lead.message}</p>}
+            <div className="account-lead-meta">{new Date(lead.created_at).toLocaleString("pt-PT",{dateStyle:"medium",timeStyle:"short"})}</div>
+          </div>
+          <select aria-label={"Estado do contacto de " + lead.name} value={lead.status} disabled={updatingLead === lead.id} onChange={(event) => void updateLead(lead.id, event.target.value as Lead["status"])}>
+            {Object.entries(statusLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </article>)}</div>
+      }
+    </section>
+
     <div className="account-editor">
       <div className="account-editor-heading"><div><span className="account-eyebrow">A TUA PÁGINA</span><h2>Os teus dados</h2></div><span className={profile.active && expiry.getTime() > Date.now() ? "account-status active" : "account-status"}>{profile.active && expiry.getTime() > Date.now() ? "Ativa" : "Expirada"}</span></div>
       <p className="account-expiry">Válida até {date}</p>
