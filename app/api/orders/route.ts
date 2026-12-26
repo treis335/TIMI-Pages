@@ -183,6 +183,8 @@ export async function POST(request: Request) {
         bio,
         city: city || null,
         photo_url: photo || null,
+        website_theme: websiteTheme,
+        website_layout: websiteLayout,
         status: "request_received",
         referred_by_slug: verifiedReferral,
         referred_by_order_id: verifiedReferralOrderId,
