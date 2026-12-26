@@ -4,9 +4,18 @@ import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { Check, Copy, Download, Share2 } from "lucide-react";
 
-type Props = { path: string; name: string };
+type Theme = "signature" | "editorial" | "minimal" | "studio" | "horizon";
+type Props = { path: string; name: string; theme: Theme };
 
-export default function ProfileShare({ path, name }: Props) {
+const qrColors: Record<Theme, string> = {
+  signature: "#101a14",
+  editorial: "#29251f",
+  minimal: "#17231b",
+  studio: "#211714",
+  horizon: "#14243b",
+};
+
+export default function ProfileShare({ path, name, theme }: Props) {
   const [url, setUrl] = useState("");
   const [qr, setQr] = useState("");
   const [copied, setCopied] = useState(false);
@@ -18,9 +27,9 @@ export default function ProfileShare({ path, name }: Props) {
       width: 280,
       margin: 2,
       errorCorrectionLevel: "H",
-      color: { dark: "#101a14", light: "#ffffff" },
+      color: { dark: qrColors[theme], light: "#ffffff" },
     }).then(setQr).catch(() => setQr(""));
-  }, [path]);
+  }, [path, theme]);
 
   async function copyLink() {
     if (!url) return;
@@ -48,7 +57,7 @@ export default function ProfileShare({ path, name }: Props) {
       try {
         await navigator.share({
           title: `Página de ${name} | TIMI Pages`,
-          text: `Conhece a minha página pessoal.`,
+          text: "Conhece a minha página pessoal.",
           url,
         });
         return;
@@ -60,36 +69,24 @@ export default function ProfileShare({ path, name }: Props) {
   }
 
   return (
-    <section
-      aria-label="Partilhar página"
-      style={{
-        marginTop: 24,
-        padding: "22px 18px",
-        border: "1px solid #a8f36b35",
-        borderRadius: 14,
-        background: "linear-gradient(145deg,#111d16,#10151b)",
-        textAlign: "center",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, color: "#f2f6f3", fontWeight: 700, fontSize: 15 }}>
-        <Share2 size={17} /> Partilha a tua página
-      </div>
-      <p style={{ color: "#9aa9a1", fontSize: 12, lineHeight: 1.6, margin: "8px auto 16px", maxWidth: 310 }}>
+    <section className="rep-share-card" data-theme={theme} aria-label="Partilhar página">
+      <div className="rep-share-title"><Share2 size={17} /> Partilha a tua página</div>
+      <p className="rep-share-description">
         Envia o teu link ou mostra este QR Code para abrir a página diretamente.
       </p>
       {qr ? (
-        <div style={{ display: "inline-flex", padding: 10, background: "#fff", borderRadius: 12 }}>
+        <div className="rep-share-qr">
           {/* QR is generated locally in the browser; the URL is not sent to a QR service. */}
           <img src={qr} alt="QR Code da página pessoal" width={196} height={196} />
         </div>
       ) : (
-        <div aria-label="A gerar QR Code" style={{ width: 216, height: 216, margin: "0 auto", borderRadius: 12, background: "#fff" }} />
+        <div className="rep-share-qr-placeholder" aria-label="A gerar QR Code" />
       )}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 9, marginTop: 16 }}>
-        <button type="button" className="button button-primary" onClick={shareLink} style={{ justifyContent: "center", minHeight: 44 }}>
+      <div className="rep-share-actions">
+        <button type="button" className="rep-share-primary" onClick={shareLink}>
           <Share2 size={15} /> Partilhar
         </button>
-        <button type="button" className="button" onClick={copyLink} style={{ justifyContent: "center", minHeight: 44 }}>
+        <button type="button" className="rep-share-secondary" onClick={copyLink}>
           {copied ? <Check size={15} /> : <Copy size={15} />}
           {copied ? "Copiado!" : "Copiar link"}
         </button>
@@ -98,8 +95,7 @@ export default function ProfileShare({ path, name }: Props) {
         <a
           href={qr}
           download={`timi-pages-${path.split("/").pop() || "qr"}.png`}
-          className="button"
-          style={{ display: "inline-flex", justifyContent: "center", marginTop: 10, width: "100%", minHeight: 42 }}
+          className="rep-share-download"
         >
           <Download size={15} /> Descarregar QR Code
         </a>
