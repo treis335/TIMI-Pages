@@ -18,7 +18,7 @@ export default function Home() {
     <nav className="nav wrap">
       <Brand />
       <div className="nav-links"><a href="#modelo">Ver exemplo</a><a href="#vantagens">O que recebes</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a></div>
-      <a className="nav-cta" href="/checkout">Quero a minha página <ArrowRight size={16}/></a>
+      <a className="nav-cta" href="/entrar">Entrar na tua conta <ArrowRight size={16}/></a>
     </nav>
 
     <section className="hero wrap" id="conteudo">
@@ -28,7 +28,7 @@ export default function Home() {
         <p className="hero-text">Uma página pessoal profissional para te apresentares, partilhares informação e receberes contactos — sem dependeres de mensagens soltas ou de um perfil nas redes sociais.</p>
         <div className="hero-actions"><a className="button button-primary" href="/demo">Ver a página por dentro <ArrowRight size={18}/></a><a className="text-link" href="#preco">Ver preços <ArrowRight size={15}/></a></div>
         <div className="hero-proof"><span><Check size={15}/> Pagamento único previsto</span><span><Check size={15}/> 12 meses de alojamento</span><span><Check size={15}/> Sem editor complicado</span></div>
-        <p className="hero-account-link">Já tens uma página? <a href="/entrar">Entra na tua área de representante <ArrowRight size={13}/></a></p>
+        <p className="hero-account-link">Já tens uma página? <a href="/entrar">Entrar na tua conta <ArrowRight size={13}/></a></p>
       </div>
       <div className="visual-stage" id="modelo" aria-label="Exemplo visual de uma página pessoal">
         <div className="orb orb-one"/><div className="orb orb-two"/>
