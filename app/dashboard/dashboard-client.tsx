@@ -9,7 +9,8 @@ type Profile = {
   city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal" | "studio" | "horizon"; website_layout: "split" | "portrait-left" | "centered"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
 };
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
-type TeamMember = { id: string; name: string; slug: string | null; status: string; created_at: string; active: boolean };
+type TeamMember = { id: string; name: string; slug: string | null; status: string; created_at: string; active: boolean; paid: boolean };
+type TeamSummary = { totalOrders: number; confirmedSales: number; pendingOrders: number; activePages: number; truncated: boolean };
 type Lead = {
   id: string; name: string; email: string; whatsapp: string | null; message: string | null;
   status: "new" | "contacted" | "qualified" | "not_interested"; created_at: string;
@@ -24,6 +25,7 @@ export default function DashboardClient() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [team, setTeam] = useState<TeamMember[]>([]);
+  const [teamSummary, setTeamSummary] = useState<TeamSummary | null>(null);
   const [teamLoading, setTeamLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -53,6 +55,7 @@ export default function DashboardClient() {
         const teamResult = await teamResponse.json();
         if (!teamResponse.ok) throw new Error(teamResult.error || "Não foi possível carregar a equipa.");
         setTeam(Array.isArray(teamResult.members) ? teamResult.members : []);
+        setTeamSummary(teamResult.summary || null);
         setTeamLoading(false);
       } else setTeam([]);
       if (result.profile) {
@@ -202,15 +205,17 @@ export default function DashboardClient() {
     <section className="account-leads account-team">
       <div className="account-leads-heading"><div><span className="account-eyebrow">REDE DE RECOMENDAÇÃO</span><h2><Users size={19} style={{verticalAlign:"-3px",marginRight:8}}/>A minha equipa</h2><p>Representantes que chegaram através do teu link pessoal.</p></div><span className="account-status active">{team.length} diretos</span></div>
       <div className="account-team-summary">
-        <article><span>RECOMENDAÇÕES DIRETAS</span><strong>{stats?.directReferrals ?? team.length}</strong><small>Registos associados ao teu link</small></article>
-        <article><span>MEMBROS COM PÁGINA ATIVA</span><strong>{team.filter((member) => member.active).length}</strong><small>Perfis atualmente ativos</small></article>
-        <article><span>SEGUNDO NÍVEL</span><strong>—</strong><small>Estrutura por definir</small></article>
+        <article><span>PEDIDOS RECEBIDOS</span><strong>{teamSummary?.totalOrders ?? team.length}</strong><small>Pedidos associados ao teu link</small></article>
+        <article><span>VENDAS CONFIRMADAS</span><strong>{teamSummary?.confirmedSales ?? team.filter((member) => member.paid).length}</strong><small>Com confirmação de pagamento registada</small></article>
+        <article><span>PEDIDOS POR TRATAR</span><strong>{teamSummary?.pendingOrders ?? team.filter((member) => member.status === "request_received").length}</strong><small>Ainda sem pagamento confirmado</small></article>
+        <article><span>PÁGINAS ATIVAS</span><strong>{teamSummary?.activePages ?? team.filter((member) => member.active).length}</strong><small>Perfis atualmente ativos</small></article>
       </div>
+      {teamSummary?.truncated && <p className="account-reward-note">A lista apresenta os 500 pedidos mais recentes; os totais incluem todos os pedidos associados.</p>}
       {teamLoading ? <div className="account-leads-empty">A carregar a equipa…</div> : team.length === 0 ? <div className="account-leads-empty">Ainda não tens recomendações associadas. Quando alguém enviar um pedido através do teu link, aparecerá aqui.</div> :
         <div className="account-team-list">{team.map((member) => <article className="account-team-member" key={member.id}>
           <div className="account-team-avatar">{member.name.trim().charAt(0).toUpperCase()}</div>
           <div className="account-team-member-main"><b>{member.name}</b><small>Registado em {new Date(member.created_at).toLocaleDateString("pt-PT")}</small>{member.slug && <Link href={"/p/" + member.slug} target="_blank">Ver página <ExternalLink size={12}/></Link>}</div>
-          <span className={member.active ? "account-status active" : "account-status"}>{member.active ? "Página ativa" : member.status === "request_received" ? "Pedido recebido" : "Sem página ativa"}</span>
+          <span className={member.paid ? "account-status active" : "account-status"}>{member.paid ? "Venda confirmada" : member.status === "request_received" ? "Pedido recebido · por pagar" : member.status === "cancelled" ? "Pedido cancelado" : member.status === "expired" ? "Expirado" : "Sem pagamento confirmado"}</span>
         </article>)}</div>}
       <p className="account-reward-note">Esta área mostra apenas recomendações diretas. Não existe ainda cálculo nem atribuição de comissões de segundo nível.</p>
     </section>
