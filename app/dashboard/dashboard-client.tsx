@@ -6,7 +6,7 @@ import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, User
 
 type Profile = {
   id: string; order_id: string; slug: string; name: string; bio: string; whatsapp: string;
-  city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal"; active: boolean; expires_at: string;
+  city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal"; headline: string | null; about_title: string; about_text: string; cta_label: string; contact_text: string; active: boolean; expires_at: string;
 };
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
 type Lead = {
@@ -62,7 +62,7 @@ export default function DashboardClient() {
     try {
       const response = await fetch("/api/account/profile", {
         method: "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: profile.name, bio: profile.bio, whatsapp: profile.whatsapp, city: profile.city || "", photo_url: profile.photo_url || "", website_theme: profile.website_theme || "signature" }),
+        body: JSON.stringify({ name: profile.name, bio: profile.bio, whatsapp: profile.whatsapp, city: profile.city || "", photo_url: profile.photo_url || "", website_theme: profile.website_theme || "signature", headline: profile.headline || "", about_title: profile.about_title || "Vamos falar sobre o que pode fazer sentido para ti.", about_text: profile.about_text || "Esta é a minha página pessoal. Aqui podes conhecer-me e falar comigo diretamente.", cta_label: profile.cta_label || "Fala comigo", contact_text: profile.contact_text || "Envia-me uma mensagem. Terei todo o gosto em conversar contigo e esclarecer as tuas questões." }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Não foi possível guardar.");
@@ -206,23 +206,32 @@ export default function DashboardClient() {
       <div className="website-theme-picker">
         <span className="account-eyebrow">APARÊNCIA DO WEBSITE</span>
         <h3>Escolhe o estilo da tua página</h3>
-        <div className="website-theme-options">
+        <div className="website-theme-gallery">
           {([
             ["signature", "Signature", "Escuro, moderno e marcante"],
-            ["editorial", "Editorial", "Elegante, com foco na fotografia"],
-            ["minimal", "Minimal", "Claro, simples e direto"],
+            ["editorial", "Editorial", "Elegante e inspirado em revistas"],
+            ["minimal", "Minimal", "Claro, leve e direto"],
           ] as const).map(([value, title, description]) => (
-            <button type="button" key={value} className={profile.website_theme === value ? "website-theme-option selected" : "website-theme-option"} onClick={() => setProfile({ ...profile, website_theme: value })}>
-              <span className={"website-theme-preview preview-" + value}><i/><i/><i/></span>
-              <b>{title}</b><small>{description}</small>
-              {profile.website_theme === value && <span className="theme-selected"><Check size={13}/> Selecionado</span>}
+            <button type="button" key={value} aria-pressed={profile.website_theme === value} className={profile.website_theme === value ? "website-template-card selected" : "website-template-card"} onClick={() => setProfile({ ...profile, website_theme: value })}>
+              <span className={"website-template-shot shot-" + value}>
+                <span className="template-shot-nav"><i>t.</i><i/><i/></span>
+                <span className="template-shot-body"><span className="template-shot-kicker">APRESENTAÇÃO PESSOAL</span><b>{profile.name || "O teu nome"}</b><span className="template-shot-copy">{profile.bio || "A tua apresentação aparece aqui."}</span><span className="template-shot-button">{profile.cta_label || "Fala comigo"}</span></span>
+                <span className="template-shot-photo">{(profile.name || "T").trim().charAt(0).toUpperCase()}</span>
+              </span>
+              <span className="website-template-meta"><b>{title}</b><small>{description}</small>{profile.website_theme === value && <span className="theme-selected"><Check size={13}/> Modelo selecionado</span>}</span>
             </button>
           ))}
         </div>
       </div>
       <form className="account-form account-edit-form" onSubmit={save}>
         <label htmlFor="profile-name">Nome apresentado</label><input id="profile-name" required maxLength={80} value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })}/>
-        <label htmlFor="profile-bio">Apresentação</label><textarea id="profile-bio" required maxLength={500} rows={4} value={profile.bio} onChange={(e) => setProfile({ ...profile, bio: e.target.value })}/>
+        <label htmlFor="profile-headline">Frase curta acima do nome</label><input id="profile-headline" maxLength={90} value={profile.headline || ""} onChange={(e) => setProfile({ ...profile, headline: e.target.value })} placeholder="Ex.: Olá, sou"/>
+        <label htmlFor="profile-bio">Apresentação curta</label><textarea id="profile-bio" required maxLength={500} rows={3} value={profile.bio} onChange={(e) => setProfile({ ...profile, bio: e.target.value })}/>
+        <div className="website-content-divider"><span>SECÇÃO SOBRE MIM</span><small>Personaliza o texto que aparece mais abaixo no website.</small></div>
+        <label htmlFor="profile-about-title">Título da secção</label><input id="profile-about-title" required maxLength={120} value={profile.about_title || ""} onChange={(e) => setProfile({ ...profile, about_title: e.target.value })}/>
+        <label htmlFor="profile-about-text">Texto da secção</label><textarea id="profile-about-text" required maxLength={1000} rows={5} value={profile.about_text || ""} onChange={(e) => setProfile({ ...profile, about_text: e.target.value })} placeholder="Conta a tua história e explica porque partilhas esta proposta."/>
+        <label htmlFor="profile-cta-label">Texto do botão de contacto</label><input id="profile-cta-label" required maxLength={40} value={profile.cta_label || "Fala comigo"} onChange={(e) => setProfile({ ...profile, cta_label: e.target.value })}/>
+        <label htmlFor="profile-contact-text">Texto da secção de contacto</label><textarea id="profile-contact-text" required maxLength={300} rows={3} value={profile.contact_text || ""} onChange={(e) => setProfile({ ...profile, contact_text: e.target.value })}/>
         <label htmlFor="profile-whatsapp">WhatsApp</label><input id="profile-whatsapp" required maxLength={30} value={profile.whatsapp} onChange={(e) => setProfile({ ...profile, whatsapp: e.target.value })}/>
         <label htmlFor="profile-city">Localidade</label><input id="profile-city" maxLength={80} value={profile.city || ""} onChange={(e) => setProfile({ ...profile, city: e.target.value })}/>
         <label htmlFor="profile-photo">Fotografia (link HTTPS opcional)</label><input id="profile-photo" type="url" maxLength={500} value={profile.photo_url || ""} onChange={(e) => setProfile({ ...profile, photo_url: e.target.value })} placeholder="https://…"/>
