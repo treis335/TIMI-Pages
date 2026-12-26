@@ -26,6 +26,7 @@ async function readLimited(request: Request, maxBytes: number) {
 }
 
 export async function POST(request: Request) {
+  if (process.env.TIMI_LEADS_ENABLED !== "true") return json({ error: "O formulário de contactos ainda não está disponível." }, 503);
   const base = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
   const secret = process.env.TIMI_RATE_LIMIT_SECRET;
