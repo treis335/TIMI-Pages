@@ -17,7 +17,7 @@ function safePhoto(value:string|null):string|null {
 const demo:Profile = {
   name:"Alex",slug:"alex-exemplo",
   bio:"Gosto de conhecer pessoas e partilhar soluções e projetos que possam ser interessantes para o dia a dia.",
-  whatsapp:"",city:"Perfil de demonstração",photo_url:null,website_theme:"signature",headline:"",about_title:"Vamos falar sobre o que pode fazer sentido para ti.",about_text:"Esta é a minha página pessoal. Aqui podes conhecer-me, perceber porque decidi partilhar esta proposta e falar comigo diretamente.\n\nPrefiro explicar com clareza, ouvir as tuas perguntas e ajudar-te a perceber se é algo que queres conhecer melhor.",expires_at:"2099-01-01T00:00:00.000Z",active:true
+  whatsapp:"",city:"Perfil de demonstração",photo_url:null,website_theme:"signature",headline:"",about_title:"Vamos falar sobre o que pode fazer sentido para ti.",about_text:"Esta é a minha página pessoal. Aqui podes conhecer-me, perceber porque decidi partilhar esta proposta e falar comigo diretamente.\n\nPrefiro explicar com clareza, ouvir as tuas perguntas e ajudar-te a perceber se é algo que queres conhecer melhor.",cta_label:"Fala comigo",contact_text:"Envia-me uma mensagem. Terei todo o gosto em conversar contigo e esclarecer as tuas questões.",expires_at:"2099-01-01T00:00:00.000Z",active:true
 };
 
 async function getProfile(slug:string):Promise<Profile|null>{
