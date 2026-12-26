@@ -46,8 +46,8 @@ export default function AdminRepresentativesPage() {
 
   const activeCount = items.filter((item) => item.active).length;
 
-  return <main style={{minHeight:"100vh",background:"#080d0c",color:"#f2f6f3",padding:"24px 16px 60px"}}>
-    <div style={{width:"min(1100px,100%)",margin:"0 auto"}}>
+  return <main className="timi-admin-representatives" style={{minHeight:"100vh",background:"#080d0c",color:"#f2f6f3",padding:"24px 16px 60px"}}>
+    <div className="timi-admin-representatives-container" style={{width:"min(1100px,100%)",margin:"0 auto"}}>
       <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0 24px",borderBottom:"1px solid #ffffff20",gap:12,flexWrap:"wrap"}}>
         <Link href="/admin" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link>
         <Link href="/admin" className="back-link"><ArrowLeft size={15}/> Administração</Link>

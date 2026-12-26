@@ -8,7 +8,7 @@ type Announcement = { id: string; title: string; body: string; category: "produc
 
 type Order = {
   id: string; name: string; email: string; whatsapp: string; bio: string;
-  city: string | null; referred_by_slug: string | null;
+  city: string | null; website_theme: string; website_layout: string; referred_by_slug: string | null;
   quoted_amount_cents: number | null; created_at: string;
 };
 
@@ -104,9 +104,9 @@ export default function AdminPage() {
     setAuthenticated(false); setOrders([]);
   }
 
-  return <main style={{minHeight:"100vh",background:"#080d0c",color:"#f2f6f3",padding:"24px 16px 60px"}}>
-    <div style={{width:"min(920px,100%)",margin:"0 auto"}}>
-      <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0 24px",borderBottom:"1px solid #ffffff20"}}>
+  return <main className="timi-admin-page" style={{minHeight:"100vh",background:"#080d0c",color:"#f2f6f3",padding:"24px 16px 60px"}}>
+    <div className="timi-admin-container" style={{width:"min(920px,100%)",margin:"0 auto"}}>
+      <header className="timi-admin-header" style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0 24px",borderBottom:"1px solid #ffffff20"}}>
         <Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link>
         <div style={{display:"flex",gap:14,alignItems:"center"}}><Link href="/admin/representantes" className="back-link">Representantes</Link><Link href="/" className="back-link"><ArrowLeft size={15}/> Voltar ao site</Link></div>
       </header>
@@ -160,6 +160,7 @@ export default function AdminPage() {
               <span style={{fontSize:11,color:"#a8f36b"}}>{new Date(order.created_at).toLocaleString("pt-PT")}</span>
             </div>
             <p style={{fontSize:13,lineHeight:1.7,color:"#d1dbd3",margin:"15px 0"}}>{order.bio}</p>
+            <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}}><span style={{fontSize:10,padding:"6px 9px",borderRadius:7,background:"#1a2921",color:"#c8d8ca"}}>Visual: {({signature:"Signature",editorial:"Editorial",minimal:"Minimal",studio:"Studio",horizon:"Horizon",atelier:"Atelier"} as Record<string,string>)[order.website_theme] || "Signature"}</span><span style={{fontSize:10,padding:"6px 9px",borderRadius:7,background:"#1a2921",color:"#c8d8ca"}}>Composição: {({split:"Equilibrada","portrait-left":"Fotografia primeiro",centered:"Centrada"} as Record<string,string>)[order.website_layout] || "Equilibrada"}</span></div>
             <div style={{fontSize:11,color:"#9aa9a1",display:"flex",gap:14,flexWrap:"wrap"}}>{order.city&&<span>{order.city}</span>}<span>{order.referred_by_slug? `Referido por: ${order.referred_by_slug}`:"Pedido direto"}</span><span>Preço indicado: {((order.quoted_amount_cents||10000)/100).toFixed(2)} €</span></div>
             <button disabled={busy===order.id} onClick={()=>activate(order.id)} className="button button-primary" style={{marginTop:18,opacity:busy===order.id?0.65:1}}>{busy===order.id?"A ativar…":"Ativar página de teste · 0 €"} <CheckCircle2 size={16}/></button>
           </article>)}

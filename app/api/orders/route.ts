@@ -97,6 +97,10 @@ export async function POST(request: Request) {
     const bio = text(data.bio, 450);
     const city = text(data.city, 80);
     const photo = text(data.photoUrl, 500);
+    const themeInput = text(data.websiteTheme, 20);
+    const layoutInput = text(data.websiteLayout, 20);
+    const websiteTheme = ["signature", "editorial", "minimal", "studio", "horizon", "atelier"].includes(themeInput) ? themeInput : "signature";
+    const websiteLayout = ["split", "portrait-left", "centered"].includes(layoutInput) ? layoutInput : "split";
     const consent = data.consent === true;
     const referralInput = text(data.referredBy, 60);
     const referredBy = referralInput && /^[a-z0-9-]{2,60}$/i.test(referralInput)
@@ -179,6 +183,8 @@ export async function POST(request: Request) {
         bio,
         city: city || null,
         photo_url: photo || null,
+        website_theme: websiteTheme,
+        website_layout: websiteLayout,
         status: "request_received",
         referred_by_slug: verifiedReferral,
         referred_by_order_id: verifiedReferralOrderId,
