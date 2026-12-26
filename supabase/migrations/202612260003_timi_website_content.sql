@@ -3,13 +3,13 @@ alter table public.timi_profiles
   add column if not exists about_title text not null default 'Vamos falar sobre o que pode fazer sentido para ti.',
   add column if not exists about_text text not null default 'Esta é a minha página pessoal. Aqui podes conhecer-me, perceber porque decidi partilhar esta proposta e falar comigo diretamente.\n\nPrefiro explicar com clareza, ouvir as tuas perguntas e ajudar-te a perceber se é algo que queres conhecer melhor.';
 
-grant select (headline, about_title, about_text) on public.timi_profiles to anon, authenticated;
+grant select (headline, about_title, about_text, cta_label, contact_text) on public.timi_profiles to anon, authenticated;
 
 create or replace view public.timi_public_profiles
 with (security_invoker = true, security_barrier = true)
 as
 select slug, name, bio, whatsapp, city, photo_url, expires_at, active,
-       website_theme, headline, about_title, about_text
+       website_theme, headline, about_title, about_text, cta_label, contact_text
   from public.timi_profiles
  where active = true
    and expires_at > now();
