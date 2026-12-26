@@ -55,3 +55,27 @@ export async function PATCH(request: Request) {
     return json({ lead: rows[0] });
   } catch { return json({ error: "Não foi possível atualizar o contacto." }, 503); }
 }
+
+export async function DELETE(request: Request) {
+  if (request.headers.get("origin") !== new URL(request.url).origin) return json({ error: "Pedido não autorizado." }, 403);
+  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) return json({ error: "Formato inválido." }, 415);
+  try {
+    const owned = await getOwnedProfile();
+    if (!owned) return json({ error: "Inicia sessão para continuar." }, 401);
+    const body = await request.json() as Record<string, unknown>;
+    const id = typeof body.id === "string" ? body.id : "";
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: "Contacto inválido." }, 400);
+    const { base, key } = config();
+    const query = new URLSearchParams({ id: "eq." + id, profile_id: "eq." + String(owned.profile.id) });
+    const response = await fetch(base + "/rest/v1/timi_leads?" + query, {
+      method: "DELETE",
+      headers: { apikey: key, Authorization: "Bearer " + key, Prefer: "return=minimal" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) throw new Error("Lead delete failed");
+    return json({ ok: true });
+  } catch {
+    return json({ error: "Não foi possível apagar o contacto." }, 503);
+  }
+}
