@@ -63,13 +63,14 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
   if(!p)notFound();
 
   const demoMode=slug==="alex-exemplo";
+  const websiteTheme = ["signature","editorial","minimal","studio","horizon"].includes(p.website_theme) ? p.website_theme : "signature";
   const photoUrl=safePhoto(p.photo_url);
   const initials=p.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
   const phone=p.whatsapp.replace(/[^\d+]/g,"").replace(/^\+/,"");
   const whatsappUrl=phone?`https://wa.me/${phone}`:null;
   const leadsEnabled=!demoMode&&process.env.TIMI_LEADS_ENABLED==="true";
 
-  return <main className={`rep-site rep-theme-${["signature","editorial","minimal","studio","horizon"].includes(p.website_theme) ? p.website_theme : "signature"} rep-layout-${["split","portrait-left","centered"].includes(p.website_layout) ? p.website_layout : "split"}`}>
+  return <main className={`rep-site rep-theme-${websiteTheme} rep-layout-${["split","portrait-left","centered"].includes(p.website_layout) ? p.website_layout : "split"}`}>
     <header className="rep-nav">
       <Link href="/" className="rep-brand" aria-label="TIMI Pages">
         <span className="rep-brand-mark">t.</span><span>Uma página pessoal</span>
@@ -130,7 +131,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
     </section>
 
     <section id="partilhar" className="rep-share-section">
-      <ProfileShare path={`/p/${encodeURIComponent(p.slug)}`} name={p.name}/>
+      <ProfileShare path={`/p/${encodeURIComponent(p.slug)}`} name={p.name} theme={websiteTheme}/>
     </section>
 
     {demoMode&&<p className="rep-demo-note">Perfil de demonstração com dados fictícios. TIMI Pages é um serviço independente e não representa o site oficial da TIMI.</p>}
