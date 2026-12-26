@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, Users, Mail, MessageCircle, Trash2 } from "lucide-react";
 
@@ -138,14 +138,12 @@ export default function DashboardClient() {
   const date = expiry.toLocaleDateString("pt-PT", { day: "2-digit", month: "long", year: "numeric" });
   const money = (cents: number) => new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" }).format(cents / 100);
   const newLeads = leads.filter((lead) => lead.status === "new").length;
-  const filteredLeads = useMemo(() => {
-    const term = leadSearch.trim().toLocaleLowerCase("pt-PT");
-    return leads.filter((lead) => {
-      const matchesStatus = leadStatusFilter === "all" || lead.status === leadStatusFilter;
-      const searchable = [lead.name, lead.email, lead.whatsapp || "", lead.message || ""].join(" ").toLocaleLowerCase("pt-PT");
-      return matchesStatus && (!term || searchable.includes(term));
-    });
-  }, [leads, leadSearch, leadStatusFilter]);
+  const term = leadSearch.trim().toLocaleLowerCase("pt-PT");
+  const filteredLeads = leads.filter((lead) => {
+    const matchesStatus = leadStatusFilter === "all" || lead.status === leadStatusFilter;
+    const searchable = [lead.name, lead.email, lead.whatsapp || "", lead.message || ""].join(" ").toLocaleLowerCase("pt-PT");
+    return matchesStatus && (!term || searchable.includes(term));
+  });
 
   function exportLeads() {
     const quote = (value: string) => String.fromCharCode(34) + value.replace(/"/g, String.fromCharCode(34, 34)) + String.fromCharCode(34);
