@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 
 const field: React.CSSProperties = { width:"100%", border:"1px solid #dce5dc", background:"#fff", color:"#17221b", borderRadius:9, padding:"14px 15px", font:"inherit", fontSize:14 };
 const label: React.CSSProperties = { display:"grid", gap:8, color:"#26372b", fontSize:12, fontWeight:700 };
@@ -54,9 +54,9 @@ export default function CheckoutPage() {
       </header>
       <div className="checkout-grid" style={{display:"grid",gridTemplateColumns:"minmax(0,1.3fr) minmax(230px,.7fr)",gap:22,alignItems:"start",marginTop:35}}>
         <form onSubmit={submit} style={{background:"#f5f8f4",borderRadius:16,padding:"clamp(22px,5vw,38px)",color:"#17221b"}}>
-          <div style={{color:"#5f9846",fontSize:10,fontWeight:800,letterSpacing:1.6}}>PEDIDO DE PÁGINA PESSOAL</div>
+          <div style={{color:"#5f9846",fontSize:10,fontWeight:800,letterSpacing:1.6}}>PASSO FINAL · PEDIDO DE ADESÃO</div>
           <h1 style={{font:"800 32px Manrope",letterSpacing:-1.5,margin:"12px 0 8px"}}>Vamos preparar a tua página.</h1>
-          <p style={{fontSize:13,lineHeight:1.7,color:"#748176",marginBottom:26}}>Preenche os dados essenciais. Nesta fase estamos apenas a recolher pedidos: não há pagamento nem compromisso.</p>
+          <p style={{fontSize:13,lineHeight:1.7,color:"#748176",marginBottom:26}}>Deixa os teus dados para receberes a confirmação da oferta e dos próximos passos. Este pedido ainda não é uma compra e não implica qualquer pagamento.</p>
           <div style={{display:"grid",gap:17}}>
             <label style={label}>Nome a apresentar *<input required maxLength={70} style={field} value={form.name} onChange={e=>set("name",e.target.value)} placeholder="O teu nome"/></label>
             <label style={label}>Email *<input required type="email" maxLength={150} style={field} value={form.email} onChange={e=>set("email",e.target.value)} placeholder="nome@email.com"/></label>
@@ -74,13 +74,14 @@ export default function CheckoutPage() {
           <p style={{fontSize:10,color:"#879187",lineHeight:1.6,textAlign:"center",margin:"13px 0 0"}}>Não é efetuado qualquer pagamento nesta etapa.</p>
         </form>
         <aside style={{background:"#142019",border:"1px solid #a8f36b40",borderRadius:14,padding:23,color:"#f2f6f3"}}>
-          <div style={{fontSize:10,color:"#a8f36b",fontWeight:800,letterSpacing:1.5}}>A TUA PÁGINA</div>
+          <div style={{fontSize:10,color:"#a8f36b",fontWeight:800,letterSpacing:1.5}}>RESUMO DA OFERTA</div>
           <div style={{font:"800 44px Manrope",letterSpacing:-2,marginTop:10}}>{price} €</div>
-          <div style={{fontSize:12,color:"#a9b6ad"}}>{referral ? "Preço especial com referência · 12 meses" : "Preço direto · 12 meses"}</div>
+          <div style={{fontSize:12,color:"#a9b6ad"}}>{referral ? "50 € de desconto · link validado · 12 meses" : "Preço direto previsto · 12 meses"}</div>
+          {referral && <div style={{fontSize:11,color:"#a8f36b",marginTop:8}}>Desconto de 50 € aplicado.</div>}
           <div style={{height:1,background:"#ffffff20",margin:"22px 0"}}/>
-          {["Página pessoal personalizada","Alojamento durante 12 meses","Design para telemóvel e computador","Link pessoal para partilhar"].map(x=><div key={x} style={{display:"flex",gap:9,alignItems:"center",fontSize:11,margin:"13px 0"}}><Check size={15} color="#a8f36b"/>{x}</div>)}
-          <div style={{display:"flex",gap:9,marginTop:23,paddingTop:17,borderTop:"1px solid #ffffff20",fontSize:11,lineHeight:1.6}}><ShieldCheck size={18} color="#a8f36b"/><span>Recomendação direta: 20 € acumulados em saldo por cada compra validada.</span></div>
-          <p style={{fontSize:10,lineHeight:1.6,color:"#a9b6ad",margin:"18px 0 0"}}>O preço e as condições serão confirmados antes de qualquer pagamento.</p>
+          {["Página pessoal personalizada","Escolha entre cinco temas visuais","Alojamento previsto durante 12 meses","Link próprio e QR Code para partilhar"].map(x=><div key={x} style={{display:"flex",gap:9,alignItems:"center",fontSize:11,margin:"13px 0"}}><Check size={15} color="#a8f36b"/>{x}</div>)}
+          <div style={{display:"flex",gap:9,marginTop:23,paddingTop:17,borderTop:"1px solid #ffffff20",fontSize:11,lineHeight:1.6}}><Check size={18} color="#a8f36b"/><span>Sem cobrança nesta fase. O preço e as condições finais serão confirmados antes de qualquer contratação.</span></div>
+          <p style={{fontSize:10,lineHeight:1.6,color:"#a9b6ad",margin:"18px 0 0"}}>O envio deste formulário não cria uma página nem inicia um pagamento.</p>
         </aside>
       </div>
     </div>
