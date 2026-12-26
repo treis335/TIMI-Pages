@@ -6,7 +6,7 @@ import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, User
 
 type Profile = {
   id: string; order_id: string; slug: string; name: string; bio: string; whatsapp: string;
-  city: string | null; photo_url: string | null; active: boolean; expires_at: string;
+  city: string | null; photo_url: string | null; website_theme: "signature" | "editorial" | "minimal"; active: boolean; expires_at: string;
 };
 type Stats = { directReferrals: number; pendingCents: number; availableCents: number; paidCents: number };
 type Lead = {
@@ -62,7 +62,7 @@ export default function DashboardClient() {
     try {
       const response = await fetch("/api/account/profile", {
         method: "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: profile.name, bio: profile.bio, whatsapp: profile.whatsapp, city: profile.city || "", photo_url: profile.photo_url || "" }),
+        body: JSON.stringify({ name: profile.name, bio: profile.bio, whatsapp: profile.whatsapp, city: profile.city || "", photo_url: profile.photo_url || "", website_theme: profile.website_theme || "signature" }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Não foi possível guardar.");
@@ -203,6 +203,23 @@ export default function DashboardClient() {
     <div className="account-editor">
       <div className="account-editor-heading"><div><span className="account-eyebrow">A TUA PÁGINA</span><h2>Os teus dados</h2></div><span className={profile.active && expiry.getTime() > Date.now() ? "account-status active" : "account-status"}>{profile.active && expiry.getTime() > Date.now() ? "Ativa" : "Expirada"}</span></div>
       <p className="account-expiry">Válida até {date}</p>
+      <div className="website-theme-picker">
+        <span className="account-eyebrow">APARÊNCIA DO WEBSITE</span>
+        <h3>Escolhe o estilo da tua página</h3>
+        <div className="website-theme-options">
+          {([
+            ["signature", "Signature", "Escuro, moderno e marcante"],
+            ["editorial", "Editorial", "Elegante, com foco na fotografia"],
+            ["minimal", "Minimal", "Claro, simples e direto"],
+          ] as const).map(([value, title, description]) => (
+            <button type="button" key={value} className={profile.website_theme === value ? "website-theme-option selected" : "website-theme-option"} onClick={() => setProfile({ ...profile, website_theme: value })}>
+              <span className={"website-theme-preview preview-" + value}><i/><i/><i/></span>
+              <b>{title}</b><small>{description}</small>
+              {profile.website_theme === value && <span className="theme-selected"><Check size={13}/> Selecionado</span>}
+            </button>
+          ))}
+        </div>
+      </div>
       <form className="account-form account-edit-form" onSubmit={save}>
         <label htmlFor="profile-name">Nome apresentado</label><input id="profile-name" required maxLength={80} value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })}/>
         <label htmlFor="profile-bio">Apresentação</label><textarea id="profile-bio" required maxLength={500} rows={4} value={profile.bio} onChange={(e) => setProfile({ ...profile, bio: e.target.value })}/>

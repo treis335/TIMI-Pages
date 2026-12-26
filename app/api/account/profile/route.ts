@@ -60,6 +60,8 @@ export async function PATCH(request: Request) {
     const whatsapp = typeof body.whatsapp === "string" ? body.whatsapp.trim() : "";
     const city = typeof body.city === "string" ? body.city.trim() : "";
     const photo = typeof body.photo_url === "string" ? body.photo_url.trim() : "";
+    const websiteTheme = typeof body.website_theme === "string" ? body.website_theme : "signature";
+    if (!["signature", "editorial", "minimal"].includes(websiteTheme)) return NextResponse.json({ error: "Escolhe um modelo válido." }, { status: 400 });
     if (!name || name.length > 80 || !bio || bio.length > 500 || !whatsapp || whatsapp.length > 30 || city.length > 80) {
       return NextResponse.json({ error: "Verifica os campos. Existem limites de caracteres." }, { status: 400 });
     }
@@ -78,7 +80,7 @@ export async function PATCH(request: Request) {
     const base = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
     const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
     if (!base || !key) throw new Error("Missing server configuration");
-    const query = new URLSearchParams({ id: `eq.${String(profile.id)}`, owner_user_id: `eq.${user.id}`, select: "id,order_id,slug,name,bio,whatsapp,city,photo_url,active,expires_at" });
+    const query = new URLSearchParams({ id: `eq.${String(profile.id)}`, owner_user_id: `eq.${user.id}`, select: "id,order_id,slug,name,bio,whatsapp,city,photo_url,website_theme,active,expires_at" });
     const response = await fetch(`${base}/rest/v1/timi_profiles?${query}`, {
       method: "PATCH",
       headers: {
@@ -87,7 +89,7 @@ export async function PATCH(request: Request) {
         "Content-Type": "application/json",
         Prefer: "return=representation",
       },
-      body: JSON.stringify({ name, bio, whatsapp, city: city || null, photo_url: photo || null }),
+      body: JSON.stringify({ name, bio, whatsapp, city: city || null, photo_url: photo || null, website_theme: websiteTheme }),
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
