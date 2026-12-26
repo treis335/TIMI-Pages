@@ -13,7 +13,7 @@ Produto independente para criação e alojamento de páginas pessoais para promo
 ## Estado atual
 - A apresentação comercial, o formulário de pedidos e o perfil público estão preparados.
 - A área privada em `/admin` permite consultar pedidos e ativar manualmente páginas durante 12 meses em modo gratuito de teste.
-- A caixa de entrada em `/dashboard` recebe pedidos de informação enviados através das páginas replicadas; os dados ficam privados e o representante pode atualizar o estado de cada contacto.
+- A caixa de entrada em `/dashboard` recebe pedidos de informação enviados através das páginas replicadas; os dados ficam privados, o representante pode atualizar o estado, preparar respostas manuais por WhatsApp/email e apagar contactos.
 - A captura de contactos permanece desligada por defeito. Só ativar `TIMI_LEADS_ENABLED=true` depois de completar a política de privacidade, identificar o responsável pelo tratamento e validar os textos de consentimento.
 - A área do representante em `/dashboard` usa acesso sem palavra-passe por link enviado ao email; a propriedade da página só é associada depois de o email ser confirmado e corresponder exatamente ao email do pedido.
 - O representante pode editar os dados da sua página, copiar o link pessoal e consultar recomendações diretas e saldo. O saldo permanece apenas informativo/teste enquanto não existirem pagamentos reais.
@@ -42,7 +42,7 @@ No modelo **Confirm sign up**, usar `type=signup` no mesmo URL. Antes do lançam
 - `/dashboard` — área privada do representante.
 - `/api/referrals/validate` — valida links de recomendação ativos.
 - `/api/leads` — recebe pedidos de informação das páginas pessoais, com rate limit e consentimento explícito.
-- `/api/account/leads` — lista e atualiza contactos do representante autenticado.
+- `/api/account/leads` — lista, atualiza e apaga contactos do representante autenticado.\n- As respostas por WhatsApp e email são preparadas localmente; não há envio automático nem campanhas.
 - Os pedidos iniciados a partir de uma página pública guardam o slug e o ID do pedido do promotor que fez a recomendação.
 - O preço apresentado fica em `quoted_amount_cents`; nunca é tratado como pagamento recebido.
 - As recompensas de 20 € só são criadas quando uma confirmação real de pagamento preenche `payment_confirmed_at` e `purchase_amount_cents`. As ativações gratuitas não satisfazem essas condições.
