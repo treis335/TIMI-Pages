@@ -58,7 +58,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
   const whatsappUrl=phone?`https://wa.me/${phone}`:null;
   const leadsEnabled=!demoMode&&process.env.TIMI_LEADS_ENABLED==="true";
 
-  return <main className={`rep-site rep-theme-${["signature","editorial","minimal"].includes(p.website_theme) ? p.website_theme : "signature"} rep-layout-${["split","portrait-left","centered"].includes(p.website_layout) ? p.website_layout : "split"}`}>
+  return <main className={`rep-site rep-theme-${["signature","editorial","minimal","studio"].includes(p.website_theme) ? p.website_theme : "signature"} rep-layout-${["split","portrait-left","centered"].includes(p.website_layout) ? p.website_layout : "split"}`}>
     <header className="rep-nav">
       <Link href="/" className="rep-brand" aria-label="TIMI Pages">
         <span className="rep-brand-mark">t.</span><span>Uma página pessoal</span>
