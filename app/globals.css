@@ -1159,3 +1159,231 @@ input,textarea,select{transition:border-color .18s ease,box-shadow .18s ease}
  .timi-representative-dashboard .account-link-actions{grid-template-columns:1fr 1fr}
  .timi-representative-dashboard .website-template-shot{min-height:180px}
 }
+
+
+/* TIMI Pages responsive system — final layout pass */
+:root{color-scheme:dark}
+html{width:100%;overflow-x:clip}
+body{width:100%;min-width:320px;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+button,a,input,select,textarea{touch-action:manipulation}
+button,a{min-height:0}
+input,select,textarea{font-size:16px}
+:where(main,section,article,aside,header,footer,nav,form,div){min-width:0}
+:where(h1,h2,h3,h4,p,small,strong,b,a,span,label){overflow-wrap:anywhere}
+:where(img,video,iframe,canvas,svg){max-width:100%}
+:where(button,input,select,textarea){max-width:100%}
+:where(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+
+/* Real administrator area */
+.timi-admin-page{width:100%;min-height:100dvh;padding:clamp(16px,3vw,32px) 16px 56px!important}
+.timi-admin-container{width:min(1120px,100%)!important;margin-inline:auto!important}
+.timi-admin-header{gap:14px!important}
+.timi-admin-page .timi-admin-container>div[style*="margin:34px"]{align-items:flex-end}
+.timi-admin-page .timi-admin-container>section[style*="grid-template-columns"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))!important}
+.timi-admin-page .timi-admin-container>section[style*="padding:22px"]{min-width:0}
+.timi-admin-page form>*{min-width:0}
+.timi-admin-page form input,.timi-admin-page form select,.timi-admin-page form textarea{width:100%;min-height:46px}
+.timi-admin-page form textarea{min-height:120px}
+.timi-admin-page article{overflow-wrap:anywhere}
+.timi-admin-page article button{flex:0 0 auto;min-width:40px;min-height:40px}
+.timi-admin-page .button{min-height:42px}
+.timi-admin-page a,.timi-admin-page button{max-width:100%}
+
+/* Representative administration */
+.timi-admin-representatives{width:100%;min-height:100dvh;padding:clamp(16px,3vw,32px) 16px 56px!important}
+.timi-admin-representatives-container{width:min(1180px,100%)!important;margin-inline:auto!important}
+.timi-admin-representatives-container>section[style*="grid-template-columns"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))!important}
+.timi-admin-representatives-container>div[style*="display:flex"]{align-items:stretch}
+.timi-admin-representatives-container>div[style*="display:flex"]>label{min-width:min(100%,260px)}
+.timi-admin-representatives-container>div[style*="display:flex"]>select{min-height:46px}
+.timi-admin-representatives article{min-width:0;overflow-wrap:anywhere}
+.timi-admin-representatives article>div:last-child{min-width:120px}
+.timi-admin-representatives .button{min-height:42px}
+
+/* Representative dashboard */
+.timi-representative-dashboard{width:min(1180px,calc(100% - 48px));margin:34px auto 0}
+.timi-representative-dashboard .account-profile-link,
+.timi-representative-dashboard .account-editor,
+.timi-representative-dashboard .account-leads,
+.timi-representative-dashboard .account-announcements,
+.timi-representative-dashboard .account-commission-levels{min-width:0}
+.timi-representative-dashboard .account-profile-link>*,
+.timi-representative-dashboard .account-lead>*{min-width:0}
+.timi-representative-dashboard .account-link-actions>*,
+.timi-representative-dashboard .account-lead-actions>*{min-height:42px}
+.timi-representative-dashboard .account-lead-main a,
+.timi-representative-dashboard .account-team-member-main a{overflow-wrap:anywhere}
+.timi-representative-dashboard .website-template-card,
+.timi-representative-dashboard .website-layout-option{min-width:0}
+.timi-representative-dashboard .website-template-meta small,
+.timi-representative-dashboard .website-layout-option small{overflow-wrap:anywhere}
+.timi-representative-dashboard .account-edit-form>*{min-width:0}
+.timi-representative-dashboard .account-edit-form input,
+.timi-representative-dashboard .account-edit-form textarea,
+.timi-representative-dashboard .account-edit-form select{width:100%;min-width:0;max-width:100%;min-height:46px}
+.timi-representative-dashboard .account-edit-form textarea{min-height:100px}
+.timi-representative-dashboard .profile-photo-actions input[type=file]{width:100%;font-size:13px}
+
+/* Admin demo */
+.timi-admin-demo{width:100%;min-height:100dvh;overflow-x:clip}
+.timi-admin-demo-sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto}
+.timi-admin-demo-content{width:100%;min-width:0}
+.timi-admin-demo-content article{min-width:0;overflow-wrap:anywhere}
+.timi-admin-demo-content input{min-width:0;max-width:100%}
+
+/* Preview, login, request form and public profiles */
+.guest-preview{width:100%;min-height:100dvh;overflow-x:clip}
+.guest-preview-layout{width:100%;min-width:0}
+.guest-preview-sidebar,.guest-preview-main,.guest-preview-controls,.guest-preview-live-column{min-width:0}
+.guest-preview-editor-grid{min-width:0}
+.guest-preview-control-card input,.guest-preview-control-card textarea{width:100%;min-width:0;max-width:100%;min-height:44px}
+.guest-preview-theme-list button,.guest-preview-layout-list button{min-width:0}
+.guest-preview-live-card{min-width:0}
+.guest-site-mock{max-width:100%;min-width:0}
+.guest-site-mock *{min-width:0;overflow-wrap:anywhere}
+.account-shell{width:100%;min-height:100dvh;padding:0 16px 40px}
+.account-nav{width:min(100%,1120px);margin-inline:auto}
+.account-auth-card{width:min(460px,100%);margin:clamp(36px,9vh,100px) auto 0;padding:clamp(22px,5vw,38px)}
+.checkout-grid{min-width:0}
+.checkout-grid>form,.checkout-expectations{min-width:0}
+.checkout-grid input,.checkout-grid textarea,.checkout-grid select{width:100%;min-width:0;max-width:100%;min-height:46px}
+.public-profile-page{width:100%;overflow-x:clip}
+.public-profile-card{max-width:calc(100% - 32px)}
+.public-profile-content{min-width:0}
+.showroom-page{width:100%;overflow-x:clip}
+.showroom-grid,.showroom-card,.showroom-card-copy{min-width:0}
+
+/* Tablet and compact desktop */
+@media(max-width:1024px){
+ .timi-admin-container,.timi-admin-representatives-container{max-width:100%!important}
+ .timi-admin-demo-sidebar{width:220px!important}
+ .guest-preview-layout{grid-template-columns:220px minmax(0,1fr)!important}
+ .guest-preview-main{padding:28px 20px!important}
+ .guest-preview-editor-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:16px!important}
+ .timi-representative-dashboard{width:calc(100% - 36px)}
+}
+
+/* Phones and small tablets */
+@media(max-width:760px){
+ .timi-admin-page,.timi-admin-representatives{padding:16px 14px calc(42px + env(safe-area-inset-bottom))!important}
+ .timi-admin-header{align-items:flex-start!important;flex-wrap:wrap!important}
+ .timi-admin-header>div{width:100%;display:flex;flex-wrap:wrap;gap:8px!important}
+ .timi-admin-header>div a,.timi-admin-header>div button{flex:1 1 125px;justify-content:center}
+ .timi-admin-page .timi-admin-container>div[style*="margin:34px"]{align-items:flex-start!important;flex-direction:column!important;margin:24px 0 18px!important}
+ .timi-admin-page .timi-admin-container>div[style*="margin:34px"]>div:last-child{width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+ .timi-admin-page .timi-admin-container>div[style*="margin:34px"] .button{justify-content:center;padding:11px 8px;font-size:11px}
+ .timi-admin-page .timi-admin-container>section[style*="grid-template-columns"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .timi-admin-page .timi-admin-container>section[style*="padding:22px"]{padding:16px!important}
+ .timi-admin-page .timi-admin-container>section[style*="padding:22px"]>div:first-child{align-items:flex-start!important}
+ .timi-admin-page form button{width:100%;justify-content:center;min-height:46px}
+ .timi-admin-page article[style*="display:flex"]{align-items:flex-start;gap:10px}
+ .timi-admin-page article[style*="display:flex"]>div:first-child{flex:1 1 100%;min-width:0}
+ .timi-admin-page article[style*="display:flex"]>button{margin-left:auto}
+ .timi-admin-page .timi-admin-container>div[style*="display:grid"]>article{padding:16px!important}
+ .timi-admin-representatives-container>header{align-items:center!important;gap:10px!important}
+ .timi-admin-representatives-container>div[style*="margin:34px"]{align-items:flex-start!important;flex-direction:column!important;margin:24px 0 18px!important}
+ .timi-admin-representatives-container>div[style*="margin:34px"]>button{width:100%;justify-content:center}
+ .timi-admin-representatives-container>section[style*="grid-template-columns"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .timi-admin-representatives-container>div[style*="display:flex"]{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ .timi-admin-representatives-container>div[style*="display:flex"]>label,.timi-admin-representatives-container>div[style*="display:flex"]>select{width:100%;min-width:0}
+ .timi-admin-representatives article[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:15px!important}
+ .timi-admin-representatives article[style*="grid-template-columns"]>div:last-child{display:flex!important;justify-items:stretch!important;justify-content:space-between;align-items:center;width:100%;min-width:0}
+ .timi-admin-representatives article[style*="grid-template-columns"]>div:last-child .button{flex:0 1 auto}
+ .timi-representative-dashboard{width:calc(100% - 28px)!important;margin:22px auto 0!important;padding-bottom:calc(42px + env(safe-area-inset-bottom))}
+ .timi-representative-dashboard .account-dashboard-top{align-items:flex-start!important;flex-wrap:wrap!important;gap:12px!important}
+ .timi-representative-dashboard .account-dashboard-top>div{width:100%;min-width:0}
+ .timi-representative-dashboard .account-dashboard-top .account-logout{margin-left:auto}
+ .timi-representative-dashboard .account-profile-link{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .timi-representative-dashboard .account-link-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .timi-representative-dashboard .account-link-actions>*{min-width:0;justify-content:center;padding:10px 7px!important;font-size:11px}
+ .timi-representative-dashboard .account-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .timi-representative-dashboard .account-stats article{min-width:0;padding:14px!important}
+ .timi-representative-dashboard .account-team-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .timi-representative-dashboard .account-leads-heading,.timi-representative-dashboard .account-second-level-heading{align-items:flex-start!important;flex-wrap:wrap!important;gap:10px}
+ .timi-representative-dashboard .account-lead-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ .timi-representative-dashboard .account-lead-toolbar>*{width:100%;min-width:0;min-height:44px}
+ .timi-representative-dashboard .account-lead{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:15px!important}
+ .timi-representative-dashboard .account-lead>select{width:100%;min-height:44px}
+ .timi-representative-dashboard .account-lead-actions{display:flex!important;flex-wrap:wrap;gap:7px!important}
+ .timi-representative-dashboard .account-lead-actions>*{flex:1 1 135px;justify-content:center;min-height:42px}
+ .timi-representative-dashboard .account-team-member{display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;gap:10px!important}
+ .timi-representative-dashboard .account-team-member>.account-status{grid-column:2}
+ .timi-representative-dashboard .website-theme-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .timi-representative-dashboard .website-layout-options{grid-template-columns:1fr!important}
+ .timi-representative-dashboard .profile-photo-row{display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;gap:12px!important}
+ .timi-representative-dashboard .profile-photo-actions{min-width:0}
+ .timi-admin-demo{display:flex!important;flex-direction:column!important}
+ .timi-admin-demo-sidebar{position:relative!important;top:auto!important;width:100%!important;height:auto!important;max-height:none!important;flex:none!important;padding:14px!important;gap:12px!important;border-right:0!important;border-bottom:1px solid #ffffff18!important;overflow:visible!important}
+ .timi-admin-demo-sidebar>.timi-admin-demo-nav{display:flex!important;gap:6px!important;overflow-x:auto!important;overscroll-behavior-x:contain;padding:2px 0 7px;scrollbar-width:thin}
+ .timi-admin-demo-sidebar>.timi-admin-demo-nav button{flex:0 0 auto;min-height:42px;padding:10px 12px!important}
+ .timi-admin-demo-sidebar>div:last-child{display:flex!important;align-items:center;justify-content:space-between;gap:8px!important;margin-top:0!important}
+ .timi-admin-demo-content{width:100%!important;max-width:none!important;margin:0!important;padding:20px 14px calc(42px + env(safe-area-inset-bottom))!important}
+ .timi-admin-demo-content>header{align-items:flex-start!important}
+ .timi-admin-demo-content>header h1{font-size:24px!important}
+ .timi-admin-demo-content>header>div:last-child{flex-wrap:wrap}
+ .guest-preview-layout{display:flex!important;flex-direction:column!important}
+ .guest-preview-sidebar{width:100%!important;max-width:none!important;padding:12px 14px!important;border-right:0!important;border-bottom:1px solid #ffffff18}
+ .guest-preview-nav{display:flex!important;overflow-x:auto;gap:7px!important;padding:5px 0;overscroll-behavior-x:contain}
+ .guest-preview-nav>*{flex:0 0 auto;white-space:nowrap}
+ .guest-preview-side-note{display:none}
+ .guest-preview-side-cta{width:100%;justify-content:center}
+ .guest-preview-main{width:100%!important;padding:22px 14px calc(38px + env(safe-area-inset-bottom))!important}
+ .guest-preview-editor-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .guest-preview-live-column{grid-row:1}
+ .guest-preview-controls{grid-row:2}
+ .guest-preview-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .guest-preview-heading{align-items:flex-start!important}
+ .guest-preview-live-head{flex-wrap:wrap}
+ .guest-site-mock.guest-device-mobile{width:min(100%,390px)!important}
+ .checkout-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin-top:22px!important}
+ .checkout-expectations{order:2}
+ .account-auth-card{margin-top:34px}
+ .showroom-nav{gap:10px}
+ .showroom-nav-actions{gap:10px}
+ .showroom-hero{grid-template-columns:minmax(0,1fr)!important}
+ .showroom-gallery-section{padding-inline:16px}
+ .showroom-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .showroom-card-copy{grid-template-columns:minmax(0,1fr)!important}
+ .footer-inner{gap:12px;flex-wrap:wrap}
+}
+
+/* Narrow phones — retain useful two-column metrics without clipping */
+@media(max-width:390px){
+ .timi-admin-page,.timi-admin-representatives{padding-inline:10px!important}
+ .timi-admin-page .timi-admin-container>section[style*="grid-template-columns"],
+ .timi-admin-representatives-container>section[style*="grid-template-columns"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .timi-admin-page .timi-admin-container>section[style*="grid-template-columns"] article,
+ .timi-admin-representatives-container>section[style*="grid-template-columns"] article{padding:12px!important}
+ .timi-admin-page .timi-admin-container>section[style*="grid-template-columns"] strong,
+ .timi-admin-representatives-container>section[style*="grid-template-columns"] strong{font-size:22px!important}
+ .timi-admin-page .timi-admin-container>div[style*="margin:34px"]>div:last-child{grid-template-columns:1fr 1fr}
+ .timi-representative-dashboard{width:calc(100% - 20px)!important}
+ .timi-representative-dashboard .account-stats,
+ .timi-representative-dashboard .account-team-summary,
+ .timi-representative-dashboard .website-theme-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .timi-representative-dashboard .account-link-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .guest-preview-top{padding-inline:12px}
+ .guest-preview-top-right>a{font-size:9px}
+ .guest-preview-main{padding-inline:10px!important}
+ .guest-preview-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .guest-preview-stats article{padding:11px!important}
+ .guest-preview-live-head>span:last-child{display:none}
+ .guest-site-mock.guest-device-mobile{border-width:5px!important;padding-inline:8px!important}
+ .showroom-nav{width:calc(100% - 24px)}
+ .showroom-nav-actions>span{display:none}
+ .showroom-hero{width:calc(100% - 28px)}
+ .showroom-grid{grid-template-columns:minmax(0,1fr)!important}
+ .showroom-screen{height:245px}
+ .account-nav{gap:8px}
+ .account-back{font-size:11px}
+ .account-auth-card{padding:22px 18px}
+}
+
+/* Large screens: consistent reading width and no stretched content */
+@media(min-width:1440px){
+ .timi-admin-container{max-width:1180px!important}
+ .timi-admin-representatives-container{max-width:1240px!important}
+ .timi-representative-dashboard{max-width:1240px}
+ .guest-preview-main{max-width:1500px;margin-inline:auto}
+}
