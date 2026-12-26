@@ -29,7 +29,6 @@ export default function LeadCaptureForm({ slug, representative }: { slug: string
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Não foi possível enviar.");
       setSent(true);
-      event.currentTarget.reset();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Não foi possível enviar. Tenta novamente.");
     } finally {
