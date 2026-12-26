@@ -49,14 +49,14 @@ export default function AdminDemoPage() {
     </article>
   );
 
-  return <main style={{ minHeight: "100vh", background: "#080d0c", color: "#f2f6f3", display: "flex" }}>
-    <aside style={{ width: 245, flexShrink: 0, borderRight: "1px solid #ffffff14", padding: "25px 16px", display: "flex", flexDirection: "column", gap: 26 }}>
+  return <main className="timi-admin-demo" style={{ minHeight: "100vh", background: "#080d0c", color: "#f2f6f3", display: "flex" }}>
+    <aside className="timi-admin-demo-sidebar" style={{ width: 245, flexShrink: 0, borderRight: "1px solid #ffffff14", padding: "25px 16px", display: "flex", flexDirection: "column", gap: 26 }}>
       <Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link>
       <div style={{ padding: 12, borderRadius: 12, background: "#142018", border: "1px solid #a8f36b35" }}>
         <div style={{ display: "flex", gap: 7, alignItems: "center", color: "#a8f36b", fontSize: 10, fontWeight: 800, letterSpacing: 1 }}><ShieldCheck size={14}/> MODO DEMONSTRAÇÃO</div>
         <p style={{ margin: "7px 0 0", color: "#aab8ae", fontSize: 11, lineHeight: 1.6 }}>Dados de exemplo. Nenhuma ação altera a plataforma.</p>
       </div>
-      <nav style={{ display: "grid", gap: 5 }}>
+      <nav className="timi-admin-demo-nav" style={{ display: "grid", gap: 5 }}>
         {nav.map(([label, Icon]) => <button key={label as string} onClick={() => setSection(label as string)} style={{ display: "flex", alignItems: "center", gap: 11, padding: "12px 13px", border: 0, borderRadius: 9, background: section === label ? "#1b2b20" : "transparent", color: section === label ? "#b9f58c" : "#a8b5ac", textAlign: "left", cursor: "pointer", font: "600 12px inherit" }}><Icon size={16}/>{label as string}</button>)}
       </nav>
       <div style={{ marginTop: "auto", display: "grid", gap: 10 }}>
@@ -64,7 +64,7 @@ export default function AdminDemoPage() {
         <button onClick={logout} style={{ display: "flex", gap: 9, alignItems: "center", padding: 12, border: 0, background: "transparent", color: "#d1dbd3", cursor: "pointer", textAlign: "left" }}><LogOut size={16}/> Sair da demonstração</button>
       </div>
     </aside>
-    <section style={{ flex: 1, minWidth: 0, padding: "27px clamp(18px, 4vw, 48px) 60px", maxWidth: 1450, margin: "0 auto" }}>
+    <section className="timi-admin-demo-content" style={{ flex: 1, minWidth: 0, padding: "27px clamp(18px, 4vw, 48px) 60px", maxWidth: 1450, margin: "0 auto" }}>
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", paddingBottom: 22, borderBottom: "1px solid #ffffff18" }}>
         <div><div style={{ color: "#a8f36b", fontSize: 10, fontWeight: 800, letterSpacing: 1.5 }}>ÁREA DE ADMINISTRAÇÃO</div><h1 style={{ font: "800 27px Manrope", margin: "7px 0 0" }}>{section}</h1></div>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}><span style={{ color: "#aab8ae", fontSize: 11 }}>Administrador · demonstração</span><button onClick={logout} aria-label="Sair" style={{ background: "#17231c", color: "#eaf2eb", border: "1px solid #344238", borderRadius: 9, padding: 10, cursor: "pointer" }}><LogOut size={16}/></button></div>
