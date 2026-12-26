@@ -415,3 +415,11 @@ button,input,textarea,select{max-width:100%;font:inherit}
 .rep-theme-minimal .rep-orbit{border-color:#356b451b}
 .rep-theme-minimal .rep-primary-cta{background:#245c38;color:#fff}
 @media(max-width:650px){.website-theme-options{grid-template-columns:1fr}.website-theme-option{grid-template-columns:100px 1fr;align-items:center}.website-theme-preview{grid-row:span 3}.website-theme-option>small{align-self:start}}
+
+
+/* Editable public website content */
+.website-content-divider{display:grid;gap:5px;margin:17px 0 4px;padding-top:17px;border-top:1px solid var(--line)}
+.website-content-divider span{font-size:9px;font-weight:800;letter-spacing:1.3px;color:var(--green)}
+.website-content-divider small{font-size:10px;line-height:1.6;color:var(--muted)}
+.rep-about-copy p{white-space:pre-line}
+.rep-intro-grid h2{overflow-wrap:anywhere}
