@@ -4,3 +4,6 @@ TIMI_SUPABASE_SERVICE_ROLE_KEY=
 NEXT_PUBLIC_SITE_URL=
 TIMI_RATE_LIMIT_SECRET=replace-with-a-random-secret-at-least-32-characters
 TIMI_ADMIN_SECRET=replace-with-a-long-random-admin-password
+
+# Enable only after the privacy policy and legal controller details are complete
+TIMI_LEADS_ENABLED=false
