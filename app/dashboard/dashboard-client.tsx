@@ -147,6 +147,19 @@ export default function DashboardClient() {
     });
   }, [leads, leadSearch, leadStatusFilter]);
 
+  function exportLeads() {
+    const quote = (value: string) => String.fromCharCode(34) + value.replace(/"/g, String.fromCharCode(34, 34)) + String.fromCharCode(34);
+    const rows = [["Nome", "Email", "WhatsApp", "Mensagem", "Estado", "Data"], ...filteredLeads.map((lead) => [lead.name, lead.email, lead.whatsapp || "", lead.message || "", statusLabels[lead.status], new Date(lead.created_at).toLocaleString("pt-PT")])];
+    const csv = "\uFEFF" + rows.map((row) => row.map(quote).join(";")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "timi-contactos-" + new Date().toISOString().slice(0, 10) + ".csv";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
   return <section className="account-dashboard">
     <div className="account-dashboard-top"><div><span className="account-eyebrow">O TEU ESPAÇO</span><h1>Olá, {profile.name.split(" ")[0]}.</h1><p>Gere a tua página e acompanha os contactos que chegam até ti.</p></div><button className="account-logout" onClick={logout}><LogOut size={15}/> Sair</button></div>
     <div className="account-profile-link"><div><span>O TEU LINK PESSOAL</span><b>/{profile.slug}</b></div><div className="account-link-actions"><button onClick={copyLink}><Copy size={15}/>{copied ? "Copiado" : "Copiar"}</button><Link href={"/p/" + profile.slug} target="_blank"><ExternalLink size={15}/>Ver página</Link></div></div>
@@ -166,6 +179,7 @@ export default function DashboardClient() {
             <option value="all">Todos os estados</option>
             {Object.entries(statusLabels).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
           </select>
+          <button type="button" onClick={exportLeads} disabled={filteredLeads.length === 0}>Exportar CSV ({filteredLeads.length})</button>
         </div>
         {filteredLeads.length === 0 ? <div className="account-leads-empty">Não existem contactos que correspondam à pesquisa.</div> :
         <div className="account-lead-list">{filteredLeads.map((lead) => <article className="account-lead" key={lead.id}>
