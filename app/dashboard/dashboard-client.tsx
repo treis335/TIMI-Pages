@@ -2,7 +2,7 @@
 
 import { type FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, Users, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, Copy, ExternalLink, LoaderCircle, LogOut, Save, Users, Mail, MessageCircle, Trash2 } from "lucide-react";
 
 type Profile = {
   id: string; order_id: string; slug: string; name: string; bio: string; whatsapp: string;
@@ -29,6 +29,7 @@ export default function DashboardClient() {
   const [copied, setCopied] = useState(false);
   const [copiedLeadId, setCopiedLeadId] = useState("");
   const [updatingLead, setUpdatingLead] = useState("");
+  const [deletingLead, setDeletingLead] = useState("");
 
   async function load() {
     setLoading(true);
@@ -80,6 +81,22 @@ export default function DashboardClient() {
     } catch {
       setError("Não foi possível copiar a mensagem neste dispositivo.");
     }
+  }
+
+  async function deleteLead(lead: Lead) {
+    if (!window.confirm("Apagar definitivamente o contacto de " + lead.name + "?")) return;
+    setDeletingLead(lead.id); setError("");
+    try {
+      const response = await fetch("/api/account/leads", {
+        method: "DELETE", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: lead.id }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Não foi possível apagar o contacto.");
+      setLeads((current) => current.filter((item) => item.id !== lead.id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Ocorreu um erro.");
+    } finally { setDeletingLead(""); }
   }
 
   async function updateLead(id: string, status: Lead["status"]) {
@@ -143,6 +160,7 @@ export default function DashboardClient() {
               {lead.whatsapp && <a href={"https://wa.me/" + lead.whatsapp.replace(/\D/g,"") + "?text=" + encodeURIComponent(followUpMessage(lead))} target="_blank" rel="noreferrer"><MessageCircle size={13}/> WhatsApp</a>}
               <a href={"mailto:" + lead.email + "?subject=" + encodeURIComponent("O teu pedido de informação") + "&body=" + encodeURIComponent(followUpMessage(lead))}><Mail size={13}/> Email</a>
               <button type="button" onClick={() => void copyFollowUp(lead)}><Copy size={13}/> {copiedLeadId === lead.id ? "Copiado" : "Copiar mensagem"}</button>
+              <button type="button" className="account-lead-delete" disabled={deletingLead === lead.id} onClick={() => void deleteLead(lead)}><Trash2 size={13}/> {deletingLead === lead.id ? "A apagar…" : "Apagar contacto"}</button>
             </div>
           </div>
           <select aria-label={"Estado do contacto de " + lead.name} value={lead.status} disabled={updatingLead === lead.id} onChange={(event) => void updateLead(lead.id, event.target.value as Lead["status"])}>
