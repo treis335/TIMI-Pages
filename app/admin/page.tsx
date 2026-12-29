@@ -9,7 +9,7 @@ type Announcement = { id: string; title: string; body: string; category: "produc
 type Order = {
   id: string; name: string; email: string; whatsapp: string; bio: string;
   city: string | null; website_theme: string; website_layout: string; referred_by_slug: string | null;
-  quoted_amount_cents: number | null; created_at: string;
+  quoted_amount_cents: number | null; intent: "website" | "opportunity"; opportunity_ref_slug: string | null; created_at: string;
 };
 
 export default function AdminPage() {
@@ -157,12 +157,12 @@ export default function AdminPage() {
           orders.map(order=><article key={order.id} style={{padding:22,border:"1px solid #26352c",borderRadius:14,background:"#101814"}}>
             <div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}>
               <div><h2 style={{font:"700 18px Manrope",margin:"0 0 5px"}}>{order.name}</h2><p style={{fontSize:12,color:"#9aa9a1",margin:0}}>{order.email} · {order.whatsapp}</p></div>
-              <span style={{fontSize:11,color:"#a8f36b"}}>{new Date(order.created_at).toLocaleString("pt-PT")}</span>
+              <span style={{fontSize:11,color:"#a8f36b"}}>{order.intent === "opportunity" ? "INTERESSE NA OPORTUNIDADE TIMI" : "PEDIDO DE PÁGINA"} · {new Date(order.created_at).toLocaleString("pt-PT")}</span>
             </div>
             <p style={{fontSize:13,lineHeight:1.7,color:"#d1dbd3",margin:"15px 0"}}>{order.bio}</p>
-            <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}}><span style={{fontSize:10,padding:"6px 9px",borderRadius:7,background:"#1a2921",color:"#c8d8ca"}}>Visual: {({signature:"Signature",editorial:"Editorial",minimal:"Minimal",studio:"Studio",horizon:"Horizon",atelier:"Atelier"} as Record<string,string>)[order.website_theme] || "Signature"}</span><span style={{fontSize:10,padding:"6px 9px",borderRadius:7,background:"#1a2921",color:"#c8d8ca"}}>Composição: {({split:"Equilibrada","portrait-left":"Fotografia primeiro",centered:"Centrada"} as Record<string,string>)[order.website_layout] || "Equilibrada"}</span></div>
-            <div style={{fontSize:11,color:"#9aa9a1",display:"flex",gap:14,flexWrap:"wrap"}}>{order.city&&<span>{order.city}</span>}<span>{order.referred_by_slug? `Referido por: ${order.referred_by_slug}`:"Pedido direto"}</span><span>Preço indicado: {((order.quoted_amount_cents||10000)/100).toFixed(2)} €</span></div>
-            <button disabled={busy===order.id} onClick={()=>activate(order.id)} className="button button-primary" style={{marginTop:18,opacity:busy===order.id?0.65:1}}>{busy===order.id?"A ativar…":"Ativar página de teste · 0 €"} <CheckCircle2 size={16}/></button>
+            <div style={{display:order.intent === "opportunity" ? "none" : "flex",gap:8,flexWrap:"wrap",marginBottom:12}}><span style={{fontSize:10,padding:"6px 9px",borderRadius:7,background:"#1a2921",color:"#c8d8ca"}}>Visual: {({signature:"Signature",editorial:"Editorial",minimal:"Minimal",studio:"Studio",horizon:"Horizon",atelier:"Atelier"} as Record<string,string>)[order.website_theme] || "Signature"}</span><span style={{fontSize:10,padding:"6px 9px",borderRadius:7,background:"#1a2921",color:"#c8d8ca"}}>Composição: {({split:"Equilibrada","portrait-left":"Fotografia primeiro",centered:"Centrada"} as Record<string,string>)[order.website_layout] || "Equilibrada"}</span></div>
+            <div style={{fontSize:11,color:"#9aa9a1",display:"flex",gap:14,flexWrap:"wrap"}}>{order.city&&<span>{order.city}</span>}<span>{order.intent === "opportunity" ? (order.opportunity_ref_slug ? `Representante: ${order.opportunity_ref_slug}` : "Pedido sem representante associado") : (order.referred_by_slug ? `Referido por: ${order.referred_by_slug}` : "Pedido direto")}</span>{order.intent !== "opportunity" && <span>Preço indicado: {((order.quoted_amount_cents||10000)/100).toFixed(2)} €</span>}</div>
+            {order.intent === "opportunity" ? <p style={{fontSize:12,color:"#a8f36b",marginTop:16}}>Pedido de informação. Contactar a pessoa para esclarecer a oportunidade TIMI. Não é uma compra nem deve ativar uma página.</p> : <button disabled={busy===order.id} onClick={()=>activate(order.id)} className="button button-primary" style={{marginTop:18,opacity:busy===order.id?0.65:1}}>{busy===order.id?"A ativar…":"Ativar página de teste · 0 €"} <CheckCircle2 size={16}/></button>}
           </article>)}
         </div>
       </>}
