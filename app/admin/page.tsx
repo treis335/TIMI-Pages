@@ -20,7 +20,7 @@ export default function AdminPage() {
   const [announcementBody, setAnnouncementBody] = useState("");
   const [announcementCategory, setAnnouncementCategory] = useState<Announcement["category"]>("update");
   const [publishing, setPublishing] = useState(false);
-  const [overview, setOverview] = useState<{orders:number;pendingOrders:number;activeProfiles:number;pendingRewards:number;availableRewards:number} | null>(null);
+  const [overview, setOverview] = useState<{orders:number;pendingOrders:number;opportunityRequests:number;activeProfiles:number;pendingRewards:number;availableRewards:number} | null>(null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
