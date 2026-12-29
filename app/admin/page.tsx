@@ -118,14 +118,15 @@ export default function AdminPage() {
         {error&&<p role="alert" style={{color:"#b42318",fontSize:12}}>{error}</p>}
       </section> : <>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",margin:"34px 0 24px"}}>
-          <div><div style={{fontSize:10,letterSpacing:1.5,color:"#a8f36b",fontWeight:800}}>PAINEL PRIVADO</div><h1 style={{font:"800 32px Manrope",margin:"8px 0"}}>Pedidos recebidos</h1><p style={{fontSize:12,color:"#9aa9a1"}}>{overview?.pendingOrders ?? orders.length} pedidos por tratar</p></div>
+          <div><div style={{fontSize:10,letterSpacing:1.5,color:"#a8f36b",fontWeight:800}}>PAINEL PRIVADO</div><h1 style={{font:"800 32px Manrope",margin:"8px 0"}}>Pedidos recebidos</h1><p style={{fontSize:12,color:"#9aa9a1"}}>{overview?.pendingOrders ?? orders.filter(order=>order.intent==="website").length} pedidos de páginas por tratar · {overview?.opportunityRequests ?? orders.filter(order=>order.intent==="opportunity").length} pedidos de informação TIMI</p></div>
           <div style={{display:"flex",gap:8}}><Link href="/admin/representantes" className="button" style={{background:"#17231c",color:"#eaf2eb"}}>Representantes</Link><button onClick={()=>load().catch(e=>setError(e.message))} className="button" style={{background:"#17231c",color:"#eaf2eb"}}><RefreshCw size={15}/> Atualizar</button><button onClick={logout} className="button" style={{background:"#17231c",color:"#eaf2eb"}}><LogOut size={15}/> Sair</button></div>
         </div>
 
         <section style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:10,marginBottom:22}}>
           {[
             ["PEDIDOS TOTAIS", overview?.orders ?? "—"],
-            ["PEDIDOS POR TRATAR", overview?.pendingOrders ?? "—"],
+            ["PEDIDOS DE PÁGINAS POR TRATAR", overview?.pendingOrders ?? "—"],
+            ["INTERESSADOS NA TIMI", overview?.opportunityRequests ?? "—"],
             ["PÁGINAS ATIVAS", overview?.activeProfiles ?? "—"],
             ["RECOMPENSAS PENDENTES", overview?.pendingRewards ?? "—"],
             ["RECOMPENSAS DISPONÍVEIS", overview?.availableRewards ?? "—"],
