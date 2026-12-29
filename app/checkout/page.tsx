@@ -21,13 +21,13 @@ export default function CheckoutPage() {
   const [websiteLayout,setWebsiteLayout] = useState<Layout>("split");
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
-  const [done,setDone] = useState(false);
+  const [done,setDone] = useState(false);\n  const [isOpportunity,setIsOpportunity] = useState(false);
   const set = <K extends keyof typeof form,>(key:K,value:typeof form[K]) => setForm(old=>({...old,[key]:value}));
 
   useEffect(() => {
     let mounted = true;
     const params = new URLSearchParams(window.location.search);
-    const candidate = params.get("ref") || "";
+    if (params.get("intent") === "opportunity") setIsOpportunity(true);\n    const candidate = params.get("ref") || "";
     const theme = params.get("theme") as Theme | null;
     const layout = params.get("layout") as Layout | null;
     if (theme && theme in themes) setWebsiteTheme(theme);
@@ -68,11 +68,11 @@ export default function CheckoutPage() {
     </section>
     <div className="timi-request-grid">
       <form className="timi-request-form" onSubmit={submit}>
-        <div className="timi-request-form-heading"><span>OS TEUS DADOS</span><h2>Como podemos falar contigo?</h2><p>Os campos assinalados com * são obrigatórios.</p></div>
+        <div className="timi-request-form-heading"><span>{isOpportunity ? "PEDIDO DE INFORMAÇÃO TIMI" : "OS TEUS DADOS"}</span><h2>Como podemos falar contigo?</h2><p>Os campos assinalados com * são obrigatórios.</p></div>
         <label>Nome a apresentar *<input required maxLength={70} autoComplete="name" value={form.name} onChange={e=>set("name",e.target.value)} placeholder="O teu nome"/></label>
         <label>Email *<input required type="email" maxLength={150} autoComplete="email" value={form.email} onChange={e=>set("email",e.target.value)} placeholder="nome@email.com"/></label>
         <label>WhatsApp / telefone *<input required maxLength={30} autoComplete="tel" value={form.whatsapp} onChange={e=>set("whatsapp",e.target.value)} placeholder="+351 9xx xxx xxx"/></label>
-        <label>Apresentação breve *<textarea required maxLength={450} rows={4} value={form.bio} onChange={e=>set("bio",e.target.value)} placeholder="Conta-nos brevemente quem és e como gostarias de te apresentar."/></label>
+        <label>{isOpportunity ? "O que gostarias de esclarecer? *" : "Apresentação breve *"}<textarea required maxLength={450} rows={4} value={form.bio} onChange={e=>set("bio",e.target.value)} placeholder={isOpportunity ? "Partilha as tuas dúvidas sobre os equipamentos, o modelo ou as condições." : "Conta-nos brevemente quem és e como gostarias de te apresentar."}/></label>
         <div className="timi-request-optional"><span>OPCIONAL</span><p>Estes detalhes podem ser acrescentados mais tarde.</p></div>
         <label>Localidade<input maxLength={80} autoComplete="address-level2" value={form.city} onChange={e=>set("city",e.target.value)} placeholder="Ex.: Lisboa"/></label>
         <label>Link de fotografia<input type="url" maxLength={500} value={form.photoUrl} onChange={e=>set("photoUrl",e.target.value)} placeholder="https://..."/></label>
@@ -87,7 +87,7 @@ export default function CheckoutPage() {
         <div className="timi-request-choice"><small>IDENTIDADE VISUAL</small><b>{themes[websiteTheme]}</b></div>
         <div className="timi-request-choice"><small>COMPOSIÇÃO</small><b>{layouts[websiteLayout]}</b></div>
         <div className="timi-request-summary-divider"/>
-        <ul><li><Check size={15}/> A escolha fica associada ao pedido</li><li><Check size={15}/> A equipa confirma os detalhes contigo</li><li><Check size={15}/> Só avanças depois de conhecer as condições</li></ul>
+        <ul>{isOpportunity ? <><li><Check size={15}/> O representante recebe as tuas dúvidas</li><li><Check size={15}/> Podes pedir a documentação atualizada</li><li><Check size={15}/> Não tens de avançar com qualquer adesão</li></> : <><li><Check size={15}/> A escolha fica associada ao pedido</li><li><Check size={15}/> A equipa confirma os detalhes contigo</li><li><Check size={15}/> Só avanças depois de conhecer as condições</li></>}</ul>
         <p>O envio deste formulário não é uma compra nem cria qualquer obrigação de pagamento.</p>
         <Link href={`/preview?theme=${websiteTheme}&layout=${websiteLayout}`}>Voltar e alterar a escolha <ArrowLeft size={14}/></Link>
       </aside>
