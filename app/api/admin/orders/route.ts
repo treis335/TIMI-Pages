@@ -19,7 +19,7 @@ export async function GET(request: Request) {
   try {
     const { url, key } = config();
     const query = new URLSearchParams({
-      select: "id,name,email,whatsapp,bio,city,photo_url,website_theme,website_layout,referred_by_slug,quoted_amount_cents,status,created_at",
+      select: "id,name,email,whatsapp,bio,city,photo_url,website_theme,website_layout,referred_by_slug,quoted_amount_cents,status,intent,opportunity_ref_slug,created_at",
       status: "eq.request_received", order: "created_at.desc", limit: "100",
     });
     const response = await fetch(`${url}/rest/v1/timi_orders?${query}`, {
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Pedido inválido." }, { status: 400 });
     }
     const { url, key } = config();
-    const lookup = new URLSearchParams({ select: "id,name", id: `eq.${orderId}`, status: "eq.request_received", limit: "1" });
+    const lookup = new URLSearchParams({ select: "id,name,intent", id: `eq.${orderId}`, status: "eq.request_received", intent: "eq.website", limit: "1" });
     const orderResponse = await fetch(`${url}/rest/v1/timi_orders?${lookup}`, {
       headers: headers(key), cache: "no-store", signal: AbortSignal.timeout(8000),
     });
