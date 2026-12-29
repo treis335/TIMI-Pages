@@ -17,17 +17,17 @@ export default function Home() {
     <a className="skip-link" href="#conteudo">Saltar para conteúdo</a>
     <nav className="nav wrap">
       <Brand />
-      <div className="nav-links"><a href="/oportunidade">Conhecer a oportunidade</a><a href="#modelo">Ver exemplo</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
+      <div className="nav-links"><a href="#como-funciona">Como funciona</a><a href="#modelo">Ver exemplo</a><a href="#duvidas">Ajuda</a></div>
       <a className="nav-login" href="/entrar">Entrar <ArrowRight size={14}/></a>
-      <a className="nav-cta" href="/demo">Explorar modelos <ArrowRight size={16}/></a>
+      <a className="nav-cta" href="/demo">Ver como funciona <ArrowRight size={16}/></a>
     </nav>
 
     <section className="hero wrap" id="conteudo">
       <div className="hero-copy">
         <div className="eyebrow"><span className="pulse"/> A TUA PRESENÇA DIGITAL</div>
         <h1>A tua apresentação.<br/><em>Num link que é só teu.</em></h1>
-        <p className="hero-text">Uma página pessoal para apresentares a oportunidade TIMI: mobilidade elétrica, equipamentos, modelo de participação e formas de contacto. Com a tua identidade, a tua história e um percurso claro para quem quer saber mais.</p>
-        <div className="hero-actions"><a className="button button-primary" href="/oportunidade">Conhecer a oportunidade <ArrowRight size={18}/></a><a className="text-link" href="/demo">Ver exemplos de páginas <ArrowRight size={15}/></a></div>
+        <p className="hero-text">Cria uma página pessoal para apresentares a oportunidade TIMI. Nós tratamos da parte técnica; tu só precisas de escolher o estilo e enviar a tua informação.</p>
+        <div className="hero-actions"><a className="button button-primary" href="/oportunidade">Ver como funciona <ArrowRight size={18}/></a><a className="text-link" href="/demo">Ver exemplos de páginas <ArrowRight size={15}/></a></div>
         <div className="hero-proof"><span><Check size={15}/> Design à tua medida</span><span><Check size={15}/> Condições claras antes de avançar</span><span><Check size={15}/> Sem configurações técnicas</span></div>
         <p className="hero-account-link">Já tens uma página? <a href="/entrar">Entrar na tua conta <ArrowRight size={13}/></a></p>
       </div>
@@ -61,9 +61,9 @@ export default function Home() {
     <section className="how-section" id="como-funciona"><div className="wrap how-layout">
       <div><div className="eyebrow">SIMPLES DO INÍCIO AO FIM</div><h2>Da primeira ideia<br/><em>ao teu pedido.</em></h2><p className="muted">Vê primeiro como funciona. Depois, personaliza um exemplo com o teu estilo e envia um pedido com as tuas escolhas. A equipa confirma contigo as condições antes de qualquer contratação. Não tens de instalar nada nem aprender a usar um editor.</p><a className="text-link" href="/oportunidade">Conhecer a oportunidade TIMI <ArrowRight size={16}/></a></div>
       <div className="steps">
-        <div className="step"><span className="step-number">01</span><div><h3>Explora os modelos</h3><p>Compara seis identidades visuais e vê como a tua página pode ficar.</p></div><Check className="step-check" size={18}/></div>
-        <div className="step"><span className="step-number">02</span><div><h3>Personaliza o exemplo</h3><p>Escolhe o estilo, a composição e experimenta a tua apresentação.</p></div><Check className="step-check" size={18}/></div>
-        <div className="step"><span className="step-number">03</span><div><h3>Envia um pedido</h3><p>A tua escolha fica registada. A equipa contacta-te para explicar as condições, sem pagamento ou compromisso.</p></div><Check className="step-check" size={18}/></div>
+        <div className="step"><span className="step-number">01</span><div><h3>Vê um exemplo</h3><p>Vê como poderá ficar a tua página.</p></div><Check className="step-check" size={18}/></div>
+        <div className="step"><span className="step-number">02</span><div><h3>Escolhe o teu estilo</h3><p>Escolhe um visual e indica como queres apresentar-te.</p></div><Check className="step-check" size={18}/></div>
+        <div className="step"><span className="step-number">03</span><div><h3>Envia os teus dados</h3><p>A equipa recebe o teu pedido e entra em contacto para explicar tudo, sem pagamento nesta fase.</p></div><Check className="step-check" size={18}/></div>
       </div>
     </div></section>
 
