@@ -34,15 +34,16 @@ export async function GET(request: Request) {
   try {
     const { url, key } = config();
     const now = new Date().toISOString();
-    const [orders, pendingOrders, activeProfiles, pendingRewards, availableRewards] = await Promise.all([
+    const [orders, pendingOrders, opportunityRequests, activeProfiles, pendingRewards, availableRewards] = await Promise.all([
       count(url, key, "timi_orders", { intent: "eq.website" }),
       count(url, key, "timi_orders", { intent: "eq.website", status: "eq.request_received" }),
+      count(url, key, "timi_orders", { intent: "eq.opportunity", status: "eq.request_received" }),
       count(url, key, "timi_profiles", { active: "eq.true", expires_at: `gt.${now}` }),
       count(url, key, "timi_referral_rewards", { status: "eq.pending" }),
       count(url, key, "timi_referral_rewards", { status: "eq.available" }),
     ]);
     return NextResponse.json({
-      orders, pendingOrders, activeProfiles, pendingRewards, availableRewards,
+      orders, pendingOrders, opportunityRequests, activeProfiles, pendingRewards, availableRewards,
     }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json({ error: "Não foi possível carregar as estatísticas." }, { status: 503 });
