@@ -87,7 +87,8 @@ export default function PreviewClient() {
                 <div className="timi-preview-site-copy"><small>{headline || "A TUA APRESENTAÇÃO"}</small><h3>Olá, sou<br/><em>{name || "O teu nome"}</em></h3><p>{bio || "A tua apresentação aparece aqui."}</p><span>{cta || "Fala comigo"} <ArrowRight size={14}/></span></div>
                 <div className="timi-preview-site-photo"><i>{(name.trim()[0] || "A").toUpperCase()}</i><small>FOTOGRAFIA</small></div>
               </div>
-              <div className="timi-preview-site-about"><small>UM POUCO SOBRE MIM</small><h4>Um espaço para te dar a conhecer.</h4><p>Uma apresentação pessoal, com a tua identidade e as tuas formas de contacto.</p></div>\n              <div className="timi-preview-opportunity"><small>A OPORTUNIDADE TIMI</small><h4>Mobilidade elétrica e novas possibilidades.</h4><p>Conhece os equipamentos, percebe o modelo de participação e coloca as tuas dúvidas antes de decidir.</p><div><span><b>01</b> Equipamentos</span><span><b>02</b> Como funciona</span><span><b>03</b> Perguntas frequentes</span></div></div>
+              <div className="timi-preview-site-about"><small>UM POUCO SOBRE MIM</small><h4>Um espaço para te dar a conhecer.</h4><p>Uma apresentação pessoal, com a tua identidade e as tuas formas de contacto.</p></div>
+              <div className="timi-preview-opportunity"><small>A OPORTUNIDADE TIMI</small><h4>Mobilidade elétrica e novas possibilidades.</h4><p>Conhece os equipamentos, percebe o modelo de participação e coloca as tuas dúvidas antes de decidir.</p><div><span><b>01</b> Equipamentos</span><span><b>02</b> Como funciona</span><span><b>03</b> Perguntas frequentes</span></div></div>
               <div className="timi-preview-site-footer">TIMI PAGES <span>EXEMPLO VISUAL · NÃO PUBLICADO</span></div>
             </div>
           </div>
