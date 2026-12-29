@@ -21,13 +21,15 @@ export default function CheckoutPage() {
   const [websiteLayout,setWebsiteLayout] = useState<Layout>("split");
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
-  const [done,setDone] = useState(false);\n  const [isOpportunity,setIsOpportunity] = useState(false);
+  const [done,setDone] = useState(false);
+  const [isOpportunity,setIsOpportunity] = useState(false);
   const set = <K extends keyof typeof form,>(key:K,value:typeof form[K]) => setForm(old=>({...old,[key]:value}));
 
   useEffect(() => {
     let mounted = true;
     const params = new URLSearchParams(window.location.search);
-    if (params.get("intent") === "opportunity") setIsOpportunity(true);\n    const candidate = params.get("ref") || "";
+    if (params.get("intent") === "opportunity") setIsOpportunity(true);
+    const candidate = params.get("ref") || "";
     const theme = params.get("theme") as Theme | null;
     const layout = params.get("layout") as Layout | null;
     if (theme && theme in themes) setWebsiteTheme(theme);
