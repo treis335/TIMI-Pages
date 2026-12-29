@@ -8,8 +8,8 @@ type Announcement = { id: string; title: string; body: string; category: "produc
 
 type Order = {
   id: string; name: string; email: string; whatsapp: string; bio: string;
-  city: string | null; referred_by_slug: string | null;
-  quoted_amount_cents: number | null; created_at: string;
+  city: string | null; website_theme: string; website_layout: string; referred_by_slug: string | null;
+  quoted_amount_cents: number | null; intent: "website" | "opportunity"; opportunity_ref_slug: string | null; created_at: string;
 };
 
 export default function AdminPage() {
@@ -20,7 +20,7 @@ export default function AdminPage() {
   const [announcementBody, setAnnouncementBody] = useState("");
   const [announcementCategory, setAnnouncementCategory] = useState<Announcement["category"]>("update");
   const [publishing, setPublishing] = useState(false);
-  const [overview, setOverview] = useState<{orders:number;pendingOrders:number;activeProfiles:number;pendingRewards:number;availableRewards:number} | null>(null);
+  const [overview, setOverview] = useState<{orders:number;pendingOrders:number;opportunityRequests:number;activeProfiles:number;pendingRewards:number;availableRewards:number} | null>(null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -104,9 +104,9 @@ export default function AdminPage() {
     setAuthenticated(false); setOrders([]);
   }
 
-  return <main style={{minHeight:"100vh",background:"#080d0c",color:"#f2f6f3",padding:"24px 16px 60px"}}>
-    <div style={{width:"min(920px,100%)",margin:"0 auto"}}>
-      <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0 24px",borderBottom:"1px solid #ffffff20"}}>
+  return <main className="timi-admin-page" style={{minHeight:"100vh",background:"#080d0c",color:"#f2f6f3",padding:"24px 16px 60px"}}>
+    <div className="timi-admin-container" style={{width:"min(920px,100%)",margin:"0 auto"}}>
+      <header className="timi-admin-header" style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0 24px",borderBottom:"1px solid #ffffff20"}}>
         <Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link>
         <div style={{display:"flex",gap:14,alignItems:"center"}}><Link href="/admin/representantes" className="back-link">Representantes</Link><Link href="/" className="back-link"><ArrowLeft size={15}/> Voltar ao site</Link></div>
       </header>
@@ -118,14 +118,15 @@ export default function AdminPage() {
         {error&&<p role="alert" style={{color:"#b42318",fontSize:12}}>{error}</p>}
       </section> : <>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",margin:"34px 0 24px"}}>
-          <div><div style={{fontSize:10,letterSpacing:1.5,color:"#a8f36b",fontWeight:800}}>PAINEL PRIVADO</div><h1 style={{font:"800 32px Manrope",margin:"8px 0"}}>Pedidos recebidos</h1><p style={{fontSize:12,color:"#9aa9a1"}}>{overview?.pendingOrders ?? orders.length} pedidos por tratar</p></div>
+          <div><div style={{fontSize:10,letterSpacing:1.5,color:"#a8f36b",fontWeight:800}}>PAINEL PRIVADO</div><h1 style={{font:"800 32px Manrope",margin:"8px 0"}}>Pedidos recebidos</h1><p style={{fontSize:12,color:"#9aa9a1"}}>{overview?.pendingOrders ?? orders.filter(order=>order.intent==="website").length} pedidos de páginas por tratar · {overview?.opportunityRequests ?? orders.filter(order=>order.intent==="opportunity").length} pedidos de informação TIMI</p></div>
           <div style={{display:"flex",gap:8}}><Link href="/admin/representantes" className="button" style={{background:"#17231c",color:"#eaf2eb"}}>Representantes</Link><button onClick={()=>load().catch(e=>setError(e.message))} className="button" style={{background:"#17231c",color:"#eaf2eb"}}><RefreshCw size={15}/> Atualizar</button><button onClick={logout} className="button" style={{background:"#17231c",color:"#eaf2eb"}}><LogOut size={15}/> Sair</button></div>
         </div>
 
         <section style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:10,marginBottom:22}}>
           {[
             ["PEDIDOS TOTAIS", overview?.orders ?? "—"],
-            ["PEDIDOS POR TRATAR", overview?.pendingOrders ?? "—"],
+            ["PEDIDOS DE PÁGINAS POR TRATAR", overview?.pendingOrders ?? "—"],
+            ["INTERESSADOS NA TIMI", overview?.opportunityRequests ?? "—"],
             ["PÁGINAS ATIVAS", overview?.activeProfiles ?? "—"],
             ["RECOMPENSAS PENDENTES", overview?.pendingRewards ?? "—"],
             ["RECOMPENSAS DISPONÍVEIS", overview?.availableRewards ?? "—"],
@@ -157,11 +158,12 @@ export default function AdminPage() {
           orders.map(order=><article key={order.id} style={{padding:22,border:"1px solid #26352c",borderRadius:14,background:"#101814"}}>
             <div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}>
               <div><h2 style={{font:"700 18px Manrope",margin:"0 0 5px"}}>{order.name}</h2><p style={{fontSize:12,color:"#9aa9a1",margin:0}}>{order.email} · {order.whatsapp}</p></div>
-              <span style={{fontSize:11,color:"#a8f36b"}}>{new Date(order.created_at).toLocaleString("pt-PT")}</span>
+              <span style={{fontSize:11,color:"#a8f36b"}}>{order.intent === "opportunity" ? "INTERESSE NA OPORTUNIDADE TIMI" : "PEDIDO DE PÁGINA"} · {new Date(order.created_at).toLocaleString("pt-PT")}</span>
             </div>
             <p style={{fontSize:13,lineHeight:1.7,color:"#d1dbd3",margin:"15px 0"}}>{order.bio}</p>
-            <div style={{fontSize:11,color:"#9aa9a1",display:"flex",gap:14,flexWrap:"wrap"}}>{order.city&&<span>{order.city}</span>}<span>{order.referred_by_slug? `Referido por: ${order.referred_by_slug}`:"Pedido direto"}</span><span>Preço indicado: {((order.quoted_amount_cents||10000)/100).toFixed(2)} €</span></div>
-            <button disabled={busy===order.id} onClick={()=>activate(order.id)} className="button button-primary" style={{marginTop:18,opacity:busy===order.id?0.65:1}}>{busy===order.id?"A ativar…":"Ativar página de teste · 0 €"} <CheckCircle2 size={16}/></button>
+            <div style={{display:order.intent === "opportunity" ? "none" : "flex",gap:8,flexWrap:"wrap",marginBottom:12}}><span style={{fontSize:10,padding:"6px 9px",borderRadius:7,background:"#1a2921",color:"#c8d8ca"}}>Visual: {({signature:"Signature",editorial:"Editorial",minimal:"Minimal",studio:"Studio",horizon:"Horizon",atelier:"Atelier"} as Record<string,string>)[order.website_theme] || "Signature"}</span><span style={{fontSize:10,padding:"6px 9px",borderRadius:7,background:"#1a2921",color:"#c8d8ca"}}>Composição: {({split:"Equilibrada","portrait-left":"Fotografia primeiro",centered:"Centrada"} as Record<string,string>)[order.website_layout] || "Equilibrada"}</span></div>
+            <div style={{fontSize:11,color:"#9aa9a1",display:"flex",gap:14,flexWrap:"wrap"}}>{order.city&&<span>{order.city}</span>}<span>{order.intent === "opportunity" ? (order.opportunity_ref_slug ? `Representante: ${order.opportunity_ref_slug}` : "Pedido sem representante associado") : (order.referred_by_slug ? `Referido por: ${order.referred_by_slug}` : "Pedido direto")}</span>{order.intent !== "opportunity" && <span>Preço indicado: {((order.quoted_amount_cents||10000)/100).toFixed(2)} €</span>}</div>
+            {order.intent === "opportunity" ? <p style={{fontSize:12,color:"#a8f36b",marginTop:16}}>Pedido de informação. Contactar a pessoa para esclarecer a oportunidade TIMI. Não é uma compra nem deve ativar uma página.</p> : <button disabled={busy===order.id} onClick={()=>activate(order.id)} className="button button-primary" style={{marginTop:18,opacity:busy===order.id?0.65:1}}>{busy===order.id?"A ativar…":"Ativar página de teste · 0 €"} <CheckCircle2 size={16}/></button>}
           </article>)}
         </div>
       </>}

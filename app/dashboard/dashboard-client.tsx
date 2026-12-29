@@ -173,7 +173,7 @@ export default function DashboardClient() {
   }
 
   if (loading) return <div className="account-loading"><LoaderCircle className="spin" size={24}/> A carregar o teu espaço…</div>;
-  if (!profile) return <section className="account-dashboard">
+  if (!profile) return <section className="account-dashboard timi-representative-dashboard">
     <div className="account-dashboard-heading"><span className="account-eyebrow">A TUA CONTA</span><h1>A tua página ainda não está ativa.</h1><p>Entra com o email que usaste no pedido. Quando a equipa ativar a tua página, ela aparecerá automaticamente aqui.</p></div>
     {error && <div className="account-alert">{error}</div>}
     <div className="account-empty-actions"><button className="button button-primary" onClick={() => void load()}>Voltar a verificar <ArrowRight size={16}/></button><button className="account-logout" onClick={logout}><LogOut size={15}/> Terminar sessão</button></div>
