@@ -56,7 +56,7 @@ export default function CheckoutPage() {
   if(done) return <main className="timi-request-page"><section className="timi-request-success">
     <span className="timi-request-success-icon"><Check size={27}/></span><span className="timi-request-eyebrow">TIMI PAGES · PEDIDO REGISTADO</span>
     <h1>Obrigado. Recebemos o teu pedido.</h1>
-    <p>Este é apenas um pedido de informação. Não foi efetuado qualquer pagamento nem foi publicada uma página. A equipa irá analisar os dados e esclarecer contigo as condições e os próximos passos.</p>
+    <p>{isOpportunity ? "O teu pedido de informação sobre a oportunidade TIMI foi registado. O representante poderá contactar-te para esclarecer as tuas dúvidas. Não foi efetuado qualquer pagamento." : "Este é apenas um pedido de informação. Não foi efetuado qualquer pagamento nem foi publicada uma página. A equipa irá analisar os dados e esclarecer contigo as condições e os próximos passos."}</p>
     <Link href="/" className="timi-request-primary">Voltar ao início <ArrowRight size={16}/></Link>
   </section></main>;
 
@@ -64,8 +64,8 @@ export default function CheckoutPage() {
     <header className="timi-request-header"><Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link><Link href="/preview"><ArrowLeft size={15}/> Voltar à personalização</Link></header>
     <section className="timi-request-intro">
       <span className="timi-customizer-step">PASSO 3 DE 3 <span/> PEDIDO DE INFORMAÇÃO</span>
-      <h1>Vamos preparar<br/><em>a tua página.</em></h1>
-      <p>Deixa-nos os teus dados. A tua escolha visual fica associada ao pedido e a equipa contacta-te para confirmar os detalhes.</p>
+      <h1>{isOpportunity ? <>Queres saber mais<br/><em>sobre a oportunidade?</em></> : <>Vamos preparar<br/><em>a tua página.</em></>}</h1>
+      <p>{isOpportunity ? "Deixa os teus contactos e indica o que gostarias de esclarecer. O representante poderá explicar-te o modelo e encaminhar-te para a informação oficial." : "Deixa-nos os teus dados. A tua escolha visual fica associada ao pedido e a equipa contacta-te para confirmar os detalhes."}</p>
       <div className="timi-funnel-progress"><span className="done">01 <small>Explorar</small></span><i/><span className="done">02 <small>Personalizar</small></span><i/><span className="current">03 <small>Pedido</small></span></div>
     </section>
     <div className="timi-request-grid">
@@ -84,12 +84,12 @@ export default function CheckoutPage() {
         <small className="timi-request-no-charge">Sem pagamento · Sem compromisso · Sem publicação automática</small>
       </form>
       <aside className="timi-request-summary">
-        <span className="timi-request-summary-icon"><ShieldCheck size={19}/></span><span className="timi-request-eyebrow">RESUMO DA TUA ESCOLHA</span>
-        <h2>É assim que vamos começar.</h2>
+        <span className="timi-request-summary-icon"><ShieldCheck size={19}/></span><span className="timi-request-eyebrow">{isOpportunity ? "O TEU PEDIDO" : "RESUMO DA TUA ESCOLHA"}</span>
+        <h2>{isOpportunity ? "Vamos esclarecer as tuas dúvidas." : "É assim que vamos começar."}</h2>
         <div className="timi-request-choice"><small>IDENTIDADE VISUAL</small><b>{themes[websiteTheme]}</b></div>
         <div className="timi-request-choice"><small>COMPOSIÇÃO</small><b>{layouts[websiteLayout]}</b></div>
         <div className="timi-request-summary-divider"/>
-        <ul>{isOpportunity ? <><li><Check size={15}/> O representante recebe as tuas dúvidas</li><li><Check size={15}/> Podes pedir a documentação atualizada</li><li><Check size={15}/> Não tens de avançar com qualquer adesão</li></> : <><li><Check size={15}/> A escolha fica associada ao pedido</li><li><Check size={15}/> A equipa confirma os detalhes contigo</li><li><Check size={15}/> Só avanças depois de conhecer as condições</li></>}</ul>
+        <ul>{isOpportunity ? <><li><Check size={15}/> O representante recebe as tuas dúvidas</li><li><Check size={15}/> Podes pedir a documentação atualizada</li><li><Check size={15}/> Não tens de avançar com qualquer adesão</li></> : <>{isOpportunity ? <><li><Check size={15}/> O representante recebe as tuas dúvidas</li><li><Check size={15}/> Podes pedir a documentação atualizada</li><li><Check size={15}/> Não tens de avançar com qualquer adesão</li></> : <><li><Check size={15}/> A escolha fica associada ao pedido</li><li><Check size={15}/> A equipa confirma os detalhes contigo</li><li><Check size={15}/> Só avanças depois de conhecer as condições</li></>}</>}</ul>
         <p>O envio deste formulário não é uma compra nem cria qualquer obrigação de pagamento.</p>
         <Link href={`/preview?theme=${websiteTheme}&layout=${websiteLayout}`}>Voltar e alterar a escolha <ArrowLeft size={14}/></Link>
       </aside>
