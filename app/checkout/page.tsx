@@ -45,7 +45,7 @@ export default function CheckoutPage() {
   async function submit(e:React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setError("");
     try {
-      const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,referredBy:referral||null,websiteTheme,websiteLayout})});
+      const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,intent:isOpportunity?"opportunity":"website",referredBy:referral||null,websiteTheme,websiteLayout})});
       const d=await r.json();
       if(!r.ok) throw new Error(d.error||"Não foi possível registar o pedido.");
       setDone(true);
@@ -61,7 +61,7 @@ export default function CheckoutPage() {
   </section></main>;
 
   return <main className="timi-request-page">
-    <header className="timi-request-header"><Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link><Link href="/preview"><ArrowLeft size={15}/> Voltar à personalização</Link></header>
+    <header className="timi-request-header"><Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link><Link href={isOpportunity ? "/oportunidade" : `/preview?theme=${websiteTheme}&layout=${websiteLayout}`}><ArrowLeft size={15}/> {isOpportunity ? "Voltar à oportunidade" : "Voltar à personalização"}</Link></header>
     <section className="timi-request-intro">
       <span className="timi-customizer-step">PASSO 3 DE 3 <span/> PEDIDO DE INFORMAÇÃO</span>
       <h1>{isOpportunity ? <>Queres saber mais<br/><em>sobre a oportunidade?</em></> : <>Vamos preparar<br/><em>a tua página.</em></>}</h1>
@@ -75,9 +75,7 @@ export default function CheckoutPage() {
         <label>Email *<input required type="email" maxLength={150} autoComplete="email" value={form.email} onChange={e=>set("email",e.target.value)} placeholder="nome@email.com"/></label>
         <label>WhatsApp / telefone *<input required maxLength={30} autoComplete="tel" value={form.whatsapp} onChange={e=>set("whatsapp",e.target.value)} placeholder="+351 9xx xxx xxx"/></label>
         <label>{isOpportunity ? "O que gostarias de esclarecer? *" : "Apresentação breve *"}<textarea required maxLength={450} rows={4} value={form.bio} onChange={e=>set("bio",e.target.value)} placeholder={isOpportunity ? "Partilha as tuas dúvidas sobre os equipamentos, o modelo ou as condições." : "Conta-nos brevemente quem és e como gostarias de te apresentar."}/></label>
-        <div className="timi-request-optional"><span>OPCIONAL</span><p>Estes detalhes podem ser acrescentados mais tarde.</p></div>
-        <label>Localidade<input maxLength={80} autoComplete="address-level2" value={form.city} onChange={e=>set("city",e.target.value)} placeholder="Ex.: Lisboa"/></label>
-        <label>Link de fotografia<input type="url" maxLength={500} value={form.photoUrl} onChange={e=>set("photoUrl",e.target.value)} placeholder="https://..."/></label>
+        {!isOpportunity && <><div className="timi-request-optional"><span>OPCIONAL</span><p>Estes detalhes podem ser acrescentados mais tarde.</p></div><label>Localidade<input maxLength={80} autoComplete="address-level2" value={form.city} onChange={e=>set("city",e.target.value)} placeholder="Ex.: Lisboa"/></label><label>Link de fotografia<input type="url" maxLength={500} value={form.photoUrl} onChange={e=>set("photoUrl",e.target.value)} placeholder="https://..."/></label></>}
         <label className="timi-request-consent"><input required type="checkbox" checked={form.consent} onChange={e=>set("consent",e.target.checked)}/><span>Li a <Link href="/privacidade" target="_blank">Política de Privacidade</Link> e autorizo a utilização dos meus dados para tratar deste pedido.</span></label>
         {error&&<p role="alert" className="timi-request-error">{error}</p>}
         <button disabled={busy} className="timi-request-primary" type="submit">{busy?"A enviar pedido…":"Enviar pedido de informação"} <ArrowRight size={17}/></button>
@@ -86,12 +84,11 @@ export default function CheckoutPage() {
       <aside className="timi-request-summary">
         <span className="timi-request-summary-icon"><ShieldCheck size={19}/></span><span className="timi-request-eyebrow">{isOpportunity ? "O TEU PEDIDO" : "RESUMO DA TUA ESCOLHA"}</span>
         <h2>{isOpportunity ? "Vamos esclarecer as tuas dúvidas." : "É assim que vamos começar."}</h2>
-        <div className="timi-request-choice"><small>IDENTIDADE VISUAL</small><b>{themes[websiteTheme]}</b></div>
-        <div className="timi-request-choice"><small>COMPOSIÇÃO</small><b>{layouts[websiteLayout]}</b></div>
+        {!isOpportunity && <><div className="timi-request-choice"><small>IDENTIDADE VISUAL</small><b>{themes[websiteTheme]}</b></div><div className="timi-request-choice"><small>COMPOSIÇÃO</small><b>{layouts[websiteLayout]}</b></div></>}
         <div className="timi-request-summary-divider"/>
         <ul>{isOpportunity ? <><li><Check size={15}/> O representante recebe as tuas dúvidas</li><li><Check size={15}/> Podes pedir a documentação atualizada</li><li><Check size={15}/> Não tens de avançar com qualquer adesão</li></> : <>{isOpportunity ? <><li><Check size={15}/> O representante recebe as tuas dúvidas</li><li><Check size={15}/> Podes pedir a documentação atualizada</li><li><Check size={15}/> Não tens de avançar com qualquer adesão</li></> : <><li><Check size={15}/> A escolha fica associada ao pedido</li><li><Check size={15}/> A equipa confirma os detalhes contigo</li><li><Check size={15}/> Só avanças depois de conhecer as condições</li></>}</>}</ul>
         <p>O envio deste formulário não é uma compra nem cria qualquer obrigação de pagamento.</p>
-        <Link href={`/preview?theme=${websiteTheme}&layout=${websiteLayout}`}>Voltar e alterar a escolha <ArrowLeft size={14}/></Link>
+        <Link href={isOpportunity ? "/oportunidade" : `/preview?theme=${websiteTheme}&layout=${websiteLayout}`}>{isOpportunity ? "Voltar à apresentação" : "Voltar e alterar a escolha"} <ArrowLeft size={14}/></Link>
       </aside>
     </div>
     <footer className="timi-request-footer"><Link href="/">TIMI Pages</Link><span>Serviço independente · Pedido sem compromisso</span><Link href="/termos">Condições</Link></footer>
