@@ -35,8 +35,8 @@ export async function GET(request: Request) {
     const { url, key } = config();
     const now = new Date().toISOString();
     const [orders, pendingOrders, activeProfiles, pendingRewards, availableRewards] = await Promise.all([
-      count(url, key, "timi_orders", {}),
-      count(url, key, "timi_orders", { status: "eq.request_received" }),
+      count(url, key, "timi_orders", { intent: "eq.website" }),
+      count(url, key, "timi_orders", { intent: "eq.website", status: "eq.request_received" }),
       count(url, key, "timi_profiles", { active: "eq.true", expires_at: `gt.${now}` }),
       count(url, key, "timi_referral_rewards", { status: "eq.pending" }),
       count(url, key, "timi_referral_rewards", { status: "eq.available" }),
