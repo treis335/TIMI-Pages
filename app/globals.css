@@ -1593,3 +1593,60 @@ input,select,textarea{font-size:16px}
  .timi-request-form{padding:18px 14px}
  .timi-request-success{margin:8vh auto}
 }
+
+
+/* TIMI opportunity funnel */
+.timi-opportunity-page{background:#080b10;color:#f5f7fa;min-height:100vh;overflow:hidden}
+.timi-opportunity-nav,.timi-opportunity-footer{width:min(1180px,calc(100% - 48px));margin:auto;display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.timi-opportunity-nav nav{display:flex;gap:26px;align-items:center;color:#aab3c0;font-size:13px}
+.timi-opportunity-nav nav a:hover,.timi-opportunity-footer a:hover{color:#fff}
+.timi-opportunity-hero{width:min(1180px,calc(100% - 48px));margin:55px auto 110px;display:grid;grid-template-columns:1.04fr .96fr;gap:70px;align-items:center}
+.timi-opportunity-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#8da6c7;font-size:10px;font-weight:800;letter-spacing:.16em}
+.timi-opportunity-hero h1,.timi-opportunity-heading h2,.timi-opportunity-model h2,.timi-opportunity-transparency h2,.timi-opportunity-faq h2,.timi-opportunity-cta h2{font-size:clamp(38px,5.3vw,68px);line-height:1.04;letter-spacing:-.055em;margin:20px 0}
+.timi-opportunity-page h1 em,.timi-opportunity-page h2 em{font-style:normal;color:#91b9ed}
+.timi-opportunity-hero-copy>p,.timi-opportunity-heading>p,.timi-opportunity-model-intro>p,.timi-opportunity-faq>div>p,.timi-opportunity-cta>p{color:#aab4c2;line-height:1.8;font-size:15px;max-width:590px}
+.timi-opportunity-actions{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}
+.timi-opportunity-primary,.timi-opportunity-cta>a{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px;border-radius:8px;background:#d9e8fb;color:#101722;font-size:13px;font-weight:800}
+.timi-opportunity-secondary{color:#d2d9e3;font-size:13px}
+.timi-opportunity-trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;color:#9daaba;font-size:11px}
+.timi-opportunity-trust span{display:flex;align-items:center;gap:6px}
+.timi-opportunity-trust svg{color:#8fbd9e}
+.timi-opportunity-hero-visual{min-height:480px;border:1px solid #273444;border-radius:18px;background:radial-gradient(ellipse at 50% 42%,#24415e 0%,#101b2a 45%,#0b111a 76%);padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 100px #0008}
+.timi-opportunity-visual-top,.timi-opportunity-visual-bottom{display:flex;justify-content:space-between;gap:12px;color:#a8b8cb;font-size:10px;letter-spacing:.1em}
+.timi-opportunity-vehicle{height:300px;display:grid;place-items:center;color:#c5dafa;filter:drop-shadow(0 10px 24px #6b9edb55)}
+.timi-opportunity-vehicle svg{width:clamp(100px,18vw,180px);height:auto}
+.timi-opportunity-visual-bottom{display:flex;flex-direction:column;letter-spacing:0;font-size:12px}
+.timi-opportunity-visual-bottom b{font-size:19px;color:#fff}.timi-opportunity-visual-bottom span{color:#aab4c2}
+.timi-opportunity-section,.timi-opportunity-model,.timi-opportunity-faq{width:min(1180px,calc(100% - 48px));margin:0 auto 110px}
+.timi-opportunity-heading{max-width:720px;margin-bottom:38px}
+.timi-opportunity-heading h2,.timi-opportunity-model h2,.timi-opportunity-transparency h2,.timi-opportunity-faq h2{font-size:clamp(34px,4.2vw,52px)}
+.timi-opportunity-steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #27313e;border-bottom:1px solid #27313e}
+.timi-opportunity-steps article{padding:28px 24px 28px 0;display:grid;grid-template-columns:40px 1fr 18px;gap:14px;align-items:start;border-right:1px solid #27313e}
+.timi-opportunity-steps article+article{padding-left:24px}.timi-opportunity-steps article:last-child{border:0}
+.timi-opportunity-steps article>span{font-size:12px;color:#8fb4e2;font-weight:800}
+.timi-opportunity-steps h3,.timi-opportunity-model-grid h3{margin:0 0 10px;font-size:18px}.timi-opportunity-steps p,.timi-opportunity-model-grid p{margin:0;color:#9eabb9;font-size:13px;line-height:1.7}
+.timi-opportunity-steps article>svg{color:#91b9ed;margin-top:3px}
+.timi-opportunity-model{padding:70px 0;border-top:1px solid #202a36;border-bottom:1px solid #202a36}
+.timi-opportunity-model-intro{max-width:740px;margin-bottom:38px}
+.timi-opportunity-model-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.timi-opportunity-model-grid article{padding:23px;border:1px solid #283442;border-radius:12px;background:#0d141e}
+.timi-opportunity-model-grid article>span{width:42px;height:42px;border-radius:10px;background:#17283b;color:#9fc6f4;display:grid;place-items:center;margin-bottom:25px}
+.timi-opportunity-model-grid small{display:block;color:#8099b6;font-size:9px;letter-spacing:.12em;margin-bottom:10px}
+.timi-opportunity-model-grid h3{font-size:17px}
+.timi-opportunity-transparency{width:min(1180px,calc(100% - 48px));margin:0 auto 110px;padding:38px;display:grid;grid-template-columns:50px 1.2fr .8fr;gap:25px;align-items:start;border:1px solid #354354;border-radius:16px;background:linear-gradient(120deg,#101b29,#0c121b)}
+.timi-opportunity-transparency-icon{width:46px;height:46px;border-radius:12px;background:#1a3048;color:#a6cafa;display:grid;place-items:center}
+.timi-opportunity-transparency h2{margin:14px 0;font-size:clamp(30px,3.5vw,43px)}
+.timi-opportunity-transparency p{color:#aab4c2;font-size:13px;line-height:1.8;margin:0}
+.timi-opportunity-checklist{display:flex;flex-direction:column;gap:16px;padding-top:12px;color:#d4dce6;font-size:12px}
+.timi-opportunity-checklist b{font-size:14px;margin-bottom:4px}.timi-opportunity-checklist span{display:flex;gap:9px;align-items:center}.timi-opportunity-checklist svg{color:#8fbd9e;flex:none}
+.timi-opportunity-faq{display:grid;grid-template-columns:.75fr 1.25fr;gap:80px}
+.timi-opportunity-questions details{border-bottom:1px solid #293440;padding:18px 0}
+.timi-opportunity-questions summary{display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;list-style:none;font-size:14px;font-weight:700}
+.timi-opportunity-questions summary::-webkit-details-marker{display:none}.timi-opportunity-questions summary svg{color:#91b9ed;flex:none}
+.timi-opportunity-questions p{color:#aab4c2;font-size:13px;line-height:1.8;max-width:650px}
+.timi-opportunity-cta{text-align:center;padding:80px 24px 90px;background:radial-gradient(ellipse at 50% 100%,#1b3550,#0a1018 65%);border-top:1px solid #263445}
+.timi-opportunity-cta>svg{color:#a8c9ef;margin-bottom:18px}.timi-opportunity-cta h2{font-size:clamp(32px,4vw,48px)}
+.timi-opportunity-cta>p{margin:0 auto 25px;max-width:640px}
+.timi-opportunity-footer{color:#8996a6;font-size:11px;border-top:1px solid #202a36}
+@media(max-width:850px){.timi-opportunity-hero{grid-template-columns:1fr;gap:35px;margin:35px auto 75px}.timi-opportunity-hero-visual{min-height:360px}.timi-opportunity-vehicle{height:200px}.timi-opportunity-model-grid{grid-template-columns:repeat(2,1fr)}.timi-opportunity-transparency{grid-template-columns:45px 1fr}.timi-opportunity-checklist{grid-column:2}.timi-opportunity-faq{grid-template-columns:1fr;gap:25px}}
+@media(max-width:600px){.timi-opportunity-nav,.timi-opportunity-footer,.timi-opportunity-hero,.timi-opportunity-section,.timi-opportunity-model,.timi-opportunity-faq,.timi-opportunity-transparency{width:calc(100% - 32px)}.timi-opportunity-nav{padding:18px 0}.timi-opportunity-nav nav{gap:14px;font-size:11px}.timi-opportunity-hero{margin:28px auto 65px}.timi-opportunity-hero h1{font-size:42px}.timi-opportunity-hero-copy>p{font-size:14px}.timi-opportunity-trust{gap:10px;flex-direction:column}.timi-opportunity-hero-visual{min-height:310px;padding:18px}.timi-opportunity-vehicle{height:170px}.timi-opportunity-section,.timi-opportunity-model,.timi-opportunity-faq{margin-bottom:70px}.timi-opportunity-steps{grid-template-columns:1fr}.timi-opportunity-steps article,.timi-opportunity-steps article+article{padding:20px 0;border-right:0;border-bottom:1px solid #27313e}.timi-opportunity-steps article:last-child{border-bottom:0}.timi-opportunity-model{padding:45px 0}.timi-opportunity-model-grid{grid-template-columns:1fr}.timi-opportunity-model-grid article{padding:20px}.timi-opportunity-transparency{padding:22px;grid-template-columns:1fr;gap:16px;margin-bottom:70px}.timi-opportunity-checklist{grid-column:auto}.timi-opportunity-faq{gap:12px}.timi-opportunity-footer{flex-wrap:wrap;gap:15px}.timi-opportunity-footer>span{order:3;width:100%}.timi-opportunity-cta{padding:60px 20px}.timi-opportunity-cta h2{font-size:34px}}
