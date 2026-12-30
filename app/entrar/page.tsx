@@ -14,7 +14,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <p>Entra ou cria a tua conta com o número de telemóvel e uma palavra-passe. Não enviamos SMS, emails ou códigos.</p>
       {status && messages[status] && <div className="account-alert">{messages[status]}</div>}
       <LoginForm defaultMode={defaultMode}/>
-      <small>O número de telemóvel funciona apenas como nome de acesso. Não é verificado nem usado para confirmar a tua identidade. Se te esqueceres da palavra-passe, contacta o suporte da TIMI Pages para uma redefinição manual.</small>
+      <small>O número de telemóvel funciona apenas como nome de acesso. Não é verificado nem usado para confirmar a tua identidade. A recuperação é feita manualmente pela administração. Os contactos de suporte serão publicados antes da abertura comercial.</small>
       <Link href="/demo" className="account-demo-link">Queres conhecer o produto? <span>Vê os dois modelos disponíveis.</span></Link>
     </section>
   </main>;
