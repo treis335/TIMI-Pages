@@ -1,7 +1,6 @@
 "use client";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createBrowserClient } from "@supabase/ssr";
 
 function normalizePhone(value: string) {
  const compact=value.trim().replace(/[\\s().-]/g,"");
@@ -27,18 +26,10 @@ export default function LoginForm() {
   if(mode==="register" && name.trim().length<2){setError("Indica o teu nome.");return;}
   setBusy(true);
   try {
-   const url=process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_TIMI_SUPABASE_URL;
-   const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_TIMI_SUPABASE_ANON_KEY;
-   if(!url||!key) throw new Error("A autenticação ainda não está configurada. Contacta a equipa TIMI.");
-   const supabase=createBrowserClient(url,key);
-   if(mode==="register"){
-    const {data,error}=await supabase.auth.signUp({phone:normalized,password,options:{data:{name:name.trim()}}});
-    if(error) throw error;
-    if(!data.session){setNotice("Conta criada. Agora entra com o teu número e palavra-passe.");setMode("login");setPassword("");return;}
-   } else {
-    const {error}=await supabase.auth.signInWithPassword({phone:normalized,password});
-    if(error) throw error;
-   }
+   const response=await fetch("/api/account/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:mode,phone:normalized,password,name:name.trim()})});
+   const result=await response.json();
+   if(!response.ok) throw new Error(result.error||"Não foi possível concluir o pedido.");
+   if(mode==="register"&&!result.authenticated){setNotice(result.message||"Conta criada. Agora entra com o teu número e palavra-passe.");setMode("login");setPassword("");return;}
    router.replace("/dashboard"); router.refresh();
   } catch(e) { setError(e instanceof Error ? e.message : "Não foi possível concluir o pedido."); }
   finally { setBusy(false); }
