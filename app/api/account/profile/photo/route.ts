@@ -44,10 +44,10 @@ export async function POST(request: Request) {
       }
       chunks.push(value);
     }
-    const bytes = new Uint8Array(total);
+    const bodyBytes = new Uint8Array(total);
     let offset = 0;
-    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-    const boundedRequest = new Request(request.url, { method: "POST", headers: request.headers, body: bytes });
+    for (const chunk of chunks) { bodyBytes.set(chunk, offset); offset += chunk.byteLength; }
+    const boundedRequest = new Request(request.url, { method: "POST", headers: request.headers, body: bodyBytes });
     const form = await boundedRequest.formData();
     const file = form.get("photo");
     if (!(file instanceof File)) return NextResponse.json({ error: "Seleciona uma fotografia." }, { status: 400 });
