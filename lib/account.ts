@@ -1,13 +1,66 @@
-type AuthUser={id:string};
-const PROFILE_SELECT="id,order_id,slug,name,bio,whatsapp,city,photo_url,website_theme,website_layout,headline,about_title,about_text,cta_label,contact_text,active,expires_at,owner_user_id";
-function serviceConfig(){const url=process.env.TIMI_SUPABASE_URL?.replace(/\/$/,"");const key=process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;if(!url||!key)throw new Error("A ligação segura à base de dados não está configurada.");return{url,key};}
-async function rest(path:string,init:RequestInit={}){const{url,key}=serviceConfig();const response=await fetch(`${url}/rest/v1/${path}`,{...init,headers:{apikey:key,Authorization:`Bearer ${key}`,"Content-Type":"application/json",...(init.headers||{})},cache:"no-store",signal:AbortSignal.timeout(8000)});if(!response.ok)throw new Error("Não foi possível consultar a conta.");return response.status===204?[]:response.json();}
-export async function getOrClaimProfile(user:AuthUser){const query=new URLSearchParams({select:PROFILE_SELECT,owner_user_id:`eq.${user.id}`,active:"eq.true",expires_at:`gt.${new Date().toISOString()}`,limit:"1"});const rows=await rest(`timi_profiles?${query}`) as Record<string,unknown>[];return rows[0]||null;}
-export async function getReferralStats(orderId:string){
- const rewardQuery=new URLSearchParams({select:"amount_cents,status,level",referrer_order_id:`eq.${orderId}`,limit:"500"});
- const rewards=await rest(`timi_referral_rewards?${rewardQuery}`) as {amount_cents:number;status:string;level:number}[];
- const referralQuery=new URLSearchParams({select:"id,status",referred_by_order_id:`eq.${orderId}`,limit:"500"});
- const referrals=await rest(`timi_orders?${referralQuery}`) as {id:string;status:string}[];
- const sum=(status:string,level?:number)=>rewards.filter(x=>x.status===status&&(level===undefined||x.level===level)).reduce((n,x)=>n+Number(x.amount_cents||0),0);
- return{directReferrals:referrals.length,pendingCents:sum("pending"),availableCents:sum("available"),paidCents:sum("paid"),level1PendingCents:sum("pending",1),level1AvailableCents:sum("available",1),level2PendingCents:sum("pending",2),level2AvailableCents:sum("available",2)};
+import { randomUUID } from "node:crypto";
+
+type AuthUser = { id: string; user_metadata?: Record<string, unknown> };
+const PROFILE_SELECT = "id,order_id,slug,name,bio,whatsapp,city,photo_url,website_theme,website_layout,headline,about_title,about_text,cta_label,contact_text,active,expires_at,owner_user_id";
+
+function serviceConfig() {
+  const url = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
+  const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error("A ligação segura à base de dados não está configurada.");
+  return { url, key };
+}
+
+async function rest(path: string, init: RequestInit = {}) {
+  const { url, key } = serviceConfig();
+  const response = await fetch(`${url}/rest/v1/${path}`, {
+    ...init,
+    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...(init.headers || {}) },
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error("Não foi possível consultar a conta.");
+  return response.status === 204 ? [] : response.json();
+}
+
+function makeSlug(value: string) {
+  const base = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "pagina";
+  return `${base}-${randomUUID().replace(/-/g, "").slice(0, 8)}`;
+}
+
+export async function getOrClaimProfile(user: AuthUser) {
+  const query = new URLSearchParams({ select: PROFILE_SELECT, owner_user_id: `eq.${user.id}`, limit: "1" });
+  const rows = await rest(`timi_profiles?${query}`) as Record<string, unknown>[];
+  return rows[0] || null;
+}
+
+export async function ensureRepresentativeProfile(user: AuthUser, requestedName?: string) {
+  const existing = await getOrClaimProfile(user);
+  if (existing) return existing;
+
+  const metadataName = typeof user.user_metadata?.name === "string" ? user.user_metadata.name : "";
+  const name = (requestedName || metadataName || "A minha página").trim().slice(0, 80) || "A minha página";
+  const payload = {
+    order_id: null, owner_user_id: user.id, slug: makeSlug(name), name,
+    bio: "", whatsapp: "", city: null, photo_url: null, active: true,
+    expires_at: "2099-12-31T23:59:59.000Z",
+    website_theme: "signature", website_layout: "split",
+    headline: "APRESENTAÇÃO PESSOAL", about_title: "Um pouco sobre mim",
+    about_text: "Partilho aqui a minha apresentação e a melhor forma de entrares em contacto comigo.",
+    cta_label: "Fala comigo", contact_text: "Se quiseres saber mais, envia-me uma mensagem.",
+  };
+
+  try {
+    const rows = await rest("timi_profiles?select=" + PROFILE_SELECT, {
+      method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(payload),
+    }) as Record<string, unknown>[];
+    if (rows[0]) return rows[0];
+  } catch {
+    const raced = await getOrClaimProfile(user);
+    if (raced) return raced;
+    throw new Error("Não foi possível criar a tua página. Tenta novamente.");
+  }
+  const raced = await getOrClaimProfile(user);
+  if (raced) return raced;
+  throw new Error("Não foi possível criar a tua página. Tenta novamente.");
 }

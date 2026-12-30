@@ -64,14 +64,14 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
   if(!p)notFound();
 
   const demoMode=slug==="alex-exemplo";
-  const websiteTheme: WebsiteTheme = ["signature","editorial","minimal","studio","horizon","atelier"].includes(p.website_theme) ? p.website_theme as WebsiteTheme : "signature";
+  const websiteTheme: WebsiteTheme = "signature";
   const photoUrl=safePhoto(p.photo_url);
   const initials=p.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
   const phone=p.whatsapp.replace(/[^\d+]/g,"").replace(/^\+/,"");
   const whatsappUrl=phone?`https://wa.me/${phone}`:null;
   const leadsEnabled=!demoMode;
 
-  return <main className={`rep-site rep-theme-${websiteTheme} rep-layout-${["split","portrait-left","centered"].includes(p.website_layout) ? p.website_layout : "split"}`}>
+  return <main className={`rep-site rep-theme-${websiteTheme} rep-layout-split`}>
     <header className="rep-nav">
       <Link href="/" className="rep-brand" aria-label="TIMI Pages">
         <span className="rep-brand-mark">t.</span><span>Uma página pessoal</span>
@@ -98,7 +98,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
         <div className="rep-portrait-glow"/>
         <div className="rep-portrait">
           {photoUrl?<img src={photoUrl} alt={`Fotografia de ${p.name}`} referrerPolicy="no-referrer"/>:<div className="rep-initials">{initials}</div>}
-          <div className="rep-portrait-caption"><span className="rep-caption-dot"/><div><b>{p.name}</b><small>Promotor independente</small></div></div>
+          <div className="rep-portrait-caption"><span className="rep-caption-dot"/><div><b>{p.name}</b><small>Página pessoal</small></div></div>
         </div>
         <span className="rep-orbit rep-orbit-a"/><span className="rep-orbit rep-orbit-b"/>
       </div>
@@ -137,6 +137,6 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
 
     {demoMode&&<p className="rep-demo-note">Perfil de demonstração com dados fictícios. TIMI Pages é um serviço independente e não representa o site oficial da TIMI.</p>}
     {whatsappUrl&&<a className="rep-mobile-contact" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label={`Falar com ${p.name} no WhatsApp`}><MessageCircle size={18}/>{p.cta_label || "Fala comigo"}<ArrowRight size={17}/></a>}
-    <footer className="rep-footer"><span>Uma página pessoal criada com</span><Link href="/">TIMI Pages</Link></footer>
+    <footer className="rep-footer"><span>Uma landing page criada com</span><Link href="/">TIMI Pages</Link></footer>
   </main>;
 }
