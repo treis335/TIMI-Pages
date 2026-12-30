@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Globe2, LayoutTemplate, Smartphone } from
 
 const models = [
   { number: "01", title: "Landing page da TIMI Pages", description: "A página institucional do produto: explica o serviço, apresenta as vantagens e encaminha visitantes para criar uma conta.", href: "/", action: "Ver a landing page da aplicação", tag: "MODELO INSTITUCIONAL", icon: Globe2 },
-  { number: "02", title: "Landing page para representantes TIMI", description: "Uma página pessoal para apresentar o representante, partilhar a sua mensagem e receber contactos. O representante gere os seus próprios conteúdos.", href: "/preview", action: "Personalizar este modelo", tag: "MODELO PESSOAL", icon: LayoutTemplate },
+  { number: "02", title: "Landing page para representantes TIMI", description: "Uma página pessoal para apresentar o representante, partilhar a sua mensagem e disponibilizar contactos diretos. O formulário opcional permanece desativado até à validação da privacidade.", href: "/preview", action: "Personalizar este modelo", tag: "MODELO PESSOAL", icon: LayoutTemplate },
 ];
 
 export default function DemoPage() {
