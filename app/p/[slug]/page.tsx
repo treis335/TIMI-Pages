@@ -69,7 +69,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
   const initials=p.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
   const phone=p.whatsapp.replace(/[^\d+]/g,"").replace(/^\+/,"");
   const whatsappUrl=phone?`https://wa.me/${phone}`:null;
-  const leadsEnabled=!demoMode;
+  const leadsEnabled=!demoMode && process.env.TIMI_LEADS_ENABLED === "true";
 
   return <main className={`rep-site rep-theme-${websiteTheme} rep-layout-split`}>
     <header className="rep-nav">
