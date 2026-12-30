@@ -69,7 +69,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
   const initials=p.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
   const phone=p.whatsapp.replace(/[^\d+]/g,"").replace(/^\+/,"");
   const whatsappUrl=phone?`https://wa.me/${phone}`:null;
-  const leadsEnabled=!demoMode && process.env.TIMI_LEADS_ENABLED === "true";
+  const leadsEnabled=!demoMode;
 
   return <main className={`rep-site rep-theme-${websiteTheme} rep-layout-split`}>
     <header className="rep-nav">
@@ -92,7 +92,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
             : <a className="rep-primary-cta" href="#partilhar">Conhece a minha página <ArrowRight size={16}/></a>}
           <a className="rep-secondary-cta" href="#sobre">Saber mais <ArrowDown size={15}/></a>
         </div>
-        <div className="rep-trust-line"><span><Check size={14}/> Página pessoal</span><span><Check size={14}/> Conteúdo editável</span></div>
+        <div className="rep-trust-line"><span><Check size={14}/> Contacto direto</span><span><Check size={14}/> Informação pessoal</span></div>
       </div>
       <div className="rep-portrait-wrap">
         <div className="rep-portrait-glow"/>
@@ -121,7 +121,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
       </div>
     </section>
 
-    {(whatsappUrl || leadsEnabled) && <section className="rep-contact-section" id="contacto">
+    <section className="rep-contact-section" id="contacto">
       <div className="rep-contact-card">
         <div className="rep-section-kicker">ESTOU DISPONÍVEL</div>
         <h2>Ficou alguma dúvida?<br/><em>Falamos.</em></h2>
@@ -129,7 +129,7 @@ export default async function PublicProfilePage({params}:{params:Promise<{slug:s
         {whatsappUrl&&<a className="rep-primary-cta" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={17}/>{p.cta_label || "Conversar no WhatsApp"} <ArrowRight size={16}/></a>}
         {leadsEnabled&&<LeadCaptureForm slug={p.slug} representative={p.name}/>}
       </div>
-    </section>}
+    </section>
 
     <section id="partilhar" className="rep-share-section">
       <ProfileShare path={`/p/${encodeURIComponent(p.slug)}`} name={p.name} theme={websiteTheme}/>

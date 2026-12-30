@@ -6,4 +6,4 @@ create index if not exists timi_profiles_owner_user_idx
   where owner_user_id is not null;
 
 comment on column public.timi_profiles.owner_user_id is
-  'Supabase Auth user ID that owns this landing page. Ownership is self-service and does not verify identity or TIMI representative status.';
+  'Supabase Auth user ID that claimed this profile after verifying the same order email. Never exposed publicly.';

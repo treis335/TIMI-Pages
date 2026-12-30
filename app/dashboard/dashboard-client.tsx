@@ -12,7 +12,7 @@ type Profile = {
 type EditableField = "name" | "bio" | "whatsapp" | "city" | "headline" | "about_title" | "about_text" | "cta_label" | "contact_text";
 type Lead = {
   id: string; name: string; email: string; whatsapp: string | null; message: string | null;
-  created_at: string;
+  status: "new" | "contacted" | "qualified" | "not_interested"; created_at: string;
 };
 
 const fieldStyle = { width: "100%", minWidth: 0, padding: "13px 14px", borderRadius: 10, border: "1px solid #344238", background: "#080d0c", color: "#f2f6f3", font: "inherit", outline: "none" } as const;
@@ -96,6 +96,13 @@ export default function DashboardClient() {
     window.location.assign("/entrar");
   }
 
+  async function updateLead(id: string, status: Lead["status"]) {
+    const response = await fetch("/api/account/leads", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, status }) });
+    const result = await response.json();
+    if (!response.ok) { setError(result.error || "Não foi possível atualizar o contacto."); return; }
+    setLeads((current) => current.map((lead) => lead.id === id ? { ...lead, status } : lead));
+  }
+
   async function deleteLead(id: string) {
     if (!window.confirm("Apagar este contacto?")) return;
     const response = await fetch("/api/account/leads", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
@@ -151,7 +158,9 @@ export default function DashboardClient() {
                 <button type="button" aria-label="Apagar contacto" onClick={() => void deleteLead(lead.id)} style={{ border: 0, background: "transparent", color: "#ffb4a9", cursor: "pointer" }}><Trash2 size={16}/></button>
               </div>
               {lead.message && <p style={{ color: "#c4d1c7", fontSize: 12, lineHeight: 1.6 }}>{lead.message}</p>}
-              <small style={{ color: "#829087" }}>Pedido de contacto recebido</small>
+              <select aria-label="Estado do contacto" value={lead.status} onChange={(e) => void updateLead(lead.id, e.target.value as Lead["status"])} style={{ ...fieldStyle, marginTop: 8 }}>
+                <option value="new">Novo</option><option value="contacted">Contactado</option><option value="qualified">Interessado</option><option value="not_interested">Sem interesse</option>
+              </select>
             </article>)}
           </div>}
       </section>

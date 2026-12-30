@@ -4,18 +4,18 @@ import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Privacidade | TIMI Pages",
-  description: "Informação preliminar sobre os dados tratados pela plataforma independente TIMI Pages.",
+  description: "Informação sobre os dados pessoais tratados no pedido de criação de uma página TIMI Pages.",
 };
 
 const sections = [
-  ["1. Responsável pelo tratamento", "A TIMI Pages é uma plataforma independente de criação e alojamento de landing pages. Esta página ainda não contém a identificação legal completa do responsável pelo tratamento nem os respetivos contactos. Esses elementos têm de ser preenchidos e confirmados antes da abertura comercial."],
-  ["2. Dados da conta", "Para criar uma conta são pedidos o nome, o número de telemóvel e uma palavra-passe. O número funciona apenas como identificador de acesso e não é confirmado por SMS. A autenticação é processada pelo Supabase Auth; a aplicação não guarda a palavra-passe em texto simples. Não enviamos emails, SMS ou códigos de autenticação."],
-  ["3. Dados da landing page", "O utilizador pode publicar nome, apresentação, localidade, contacto WhatsApp, fotografia e outros textos escolhidos por si. Estes conteúdos ficam visíveis publicamente no endereço da página. Não publiques dados pessoais de terceiros sem autorização."],
-  ["4. Formulários de contacto", "O formulário de contacto público está desativado por defeito. Só será ativado quando a política estiver completa e os textos de consentimento forem validados. Quando estiver ativo, poderá recolher nome, email, WhatsApp opcional e mensagem, para encaminhar o pedido ao responsável pela página. A TIMI Pages não verifica a identidade, a condição de representante, a veracidade dos dados ou a atividade TIMI."],
-  ["5. Fornecedores e alojamento", "A plataforma utiliza Supabase para autenticação, base de dados e armazenamento de fotografias, e Vercel para alojamento da aplicação. A localização, os papéis de cada fornecedor, os prazos de conservação e os mecanismos de transferência de dados devem ser confirmados e descritos em detalhe antes do lançamento comercial."],
-  ["6. Conservação e direitos", "Os prazos concretos de conservação ainda têm de ser definidos. Antes do lançamento, serão publicados os meios de contacto para solicitar acesso, retificação, apagamento, limitação ou oposição ao tratamento, bem como para apresentar reclamação à Comissão Nacional de Proteção de Dados, nos termos aplicáveis."],
-  ["7. Segurança", "A plataforma utiliza controlos de acesso, sessões protegidas, permissões de base de dados e limites de tentativas. Nenhum sistema pode garantir segurança absoluta."],
-  ["8. Atualizações", "Esta política será atualizada quando os dados tratados, fornecedores ou funcionalidades mudarem. A versão final e a data de entrada em vigor serão publicadas antes da abertura comercial."],
+  ["1. Quem trata os dados", "TIMI Pages é um serviço independente. Antes da abertura ao público, esta página tem de ser completada com a identificação legal e os contactos do responsável pelo tratamento. Não submetas dados pessoais enquanto essa identificação não estiver disponível."],
+  ["2. Que dados são pedidos", "Os formulários podem recolher nome, endereço de email, telefone/WhatsApp, apresentação, localidade, endereço de fotografia, mensagem e registo da tua autorização. Quando pedes informações numa página pessoal, os dados que submetes são encaminhados para o representante identificado nessa página. Não incluas dados sensíveis nem informação de terceiros."],
+  ["3. Para que são utilizados", "Os dados do formulário de adesão são utilizados para gerir o pedido de criação da página. Os dados submetidos no formulário de contacto de uma página pessoal são disponibilizados ao respetivo representante para que possa responder ao pedido de informação. Não são vendidos nem utilizados pela TIMI Pages para criar listas de publicidade."],
+  ["4. Fundamento e escolha", "O envio do formulário depende da tua autorização para tratar os dados necessários à resposta ao pedido. Podes retirar essa autorização e pedir que o pedido seja apagado, sem afetar o tratamento realizado anteriormente."],
+  ["5. Conservação e fornecedores", "Os dados só devem ser conservados durante o período necessário para responder ao pedido e cumprir obrigações legais aplicáveis. Os representantes devem utilizar os contactos apenas para responder ao pedido recebido e respeitar os pedidos de apagamento. A infraestrutura de alojamento e base de dados prevista é independente de outros projetos. Os fornecedores, localização do alojamento, papéis de cada interveniente e prazos concretos de conservação têm de ser identificados nesta política antes do lançamento."],
+  ["6. Os teus direitos", "Podes solicitar acesso, retificação, apagamento, limitação ou oposição ao tratamento, nos termos da lei aplicável, e apresentar reclamação à Comissão Nacional de Proteção de Dados. Para exercer os teus direitos, utiliza o contacto do responsável pelo tratamento, que deverá ser publicado aqui antes do lançamento."],
+  ["7. Segurança", "São aplicadas medidas técnicas para limitar o acesso aos pedidos e proteger as credenciais de serviço. Nenhum sistema pode garantir segurança absoluta."],
+  ["8. Atualizações", "Esta informação pode ser revista quando o serviço, os fornecedores ou as operações de tratamento mudarem. A versão aplicável e a data de atualização devem ser indicadas antes da abertura do serviço."],
 ];
 
 export default function PrivacyPage() {
@@ -24,10 +24,10 @@ export default function PrivacyPage() {
     <article className="legal-card">
       <div className="eyebrow">TRANSPARÊNCIA</div>
       <h1>Política de privacidade</h1>
-      <p className="legal-lead">Documento preliminar de pré-lançamento. A identificação legal do responsável, contactos, prazos de conservação e restantes elementos obrigatórios têm de ser completados e revistos antes da abertura comercial.</p>
+      <p className="legal-lead">Esta é a estrutura informativa do pré-lançamento. A identificação legal do responsável, contactos, fornecedores, localização do alojamento e prazos de conservação têm de ser preenchidos e confirmados antes de recolher dados de clientes.</p>
       {sections.map(([title,body])=><section key={title}><h2>{title}</h2><p>{body}</p></section>)}
-      <p className="legal-warning">Pré-lançamento: o formulário de contacto permanece desativado até à conclusão e validação desta política.</p>
-      <Link href="/demo" className="text-link">Ver os dois modelos <span>↗</span></Link>
+      <p className="legal-warning">Pré-lançamento: não publicar o formulário para utilização comercial até completar e validar os elementos identificados nesta página.</p>
+      <Link href="/checkout" className="text-link">Voltar ao pedido <span>↗</span></Link>
     </article>
   </main>;
 }
