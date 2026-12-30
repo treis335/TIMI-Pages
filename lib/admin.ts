@@ -51,7 +51,7 @@ export async function checkAdminLoginRateLimit(request: Request) {
   const base = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
   const secret = process.env.TIMI_RATE_LIMIT_SECRET || key;
-  const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || (process.env.NODE_ENV === "production" ? "" : "local-development");
   if (!base || !key || !secret || secret.length < 32 || !ip) return false;
   const fingerprint = createHmac("sha256", secret).update("admin:" + ip).digest("hex");
   try {
