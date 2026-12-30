@@ -24,7 +24,7 @@ export async function GET() {
     const owned = await getOwnedProfile();
     if (!owned) return json({ error: "Inicia sessão para continuar." }, 401);
     const { base, key } = config();
-    const query = new URLSearchParams({ select: "id,name,email,whatsapp,message,status,created_at", profile_id: "eq." + String(owned.profile.id), order: "created_at.desc", limit: "100" });
+    const query = new URLSearchParams({ select: "id,name,email,whatsapp,message,created_at", profile_id: "eq." + String(owned.profile.id), order: "created_at.desc", limit: "100" });
     const response = await fetch(base + "/rest/v1/timi_leads?" + query, {
       headers: { apikey: key, Authorization: "Bearer " + key }, cache: "no-store", signal: AbortSignal.timeout(8000),
     });
@@ -35,6 +35,7 @@ export async function GET() {
 export async function DELETE(request: Request) {
   if (request.headers.get("origin") !== new URL(request.url).origin) return json({ error: "Pedido não autorizado." }, 403);
   if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) return json({ error: "Formato inválido." }, 415);
+  if (Number(request.headers.get("content-length") || 0) > 1024) return json({ error: "Pedido demasiado grande." }, 413);
   try {
     const owned = await getOwnedProfile();
     if (!owned) return json({ error: "Inicia sessão para continuar." }, 401);
