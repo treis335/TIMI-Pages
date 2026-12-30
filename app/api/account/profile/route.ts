@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 async function authenticatedUser() {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user || !data.user.email_confirmed_at) return null;
+  if (error || !data.user || !data.user) return null;
   return data.user;
 }
 

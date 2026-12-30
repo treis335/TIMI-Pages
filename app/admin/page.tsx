@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, ExternalLink, LogOut, RefreshCw, ShieldCheck, Newspaper, Send, Trash2 } from "lucide-react";
+import AdminLoginForm from "./admin-login-form";
 
 type Announcement = { id: string; title: string; body: string; category: "product" | "update" | "campaign" | "news"; published_at: string };
 
@@ -108,13 +109,13 @@ export default function AdminPage() {
     <div className="timi-admin-container" style={{width:"min(920px,100%)",margin:"0 auto"}}>
       <header className="timi-admin-header" style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0 24px",borderBottom:"1px solid #ffffff20"}}>
         <Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link>
-        <div style={{display:"flex",gap:14,alignItems:"center"}}><Link href="/admin/representantes" className="back-link">Representantes</Link><Link href="/" className="back-link"><ArrowLeft size={15}/> Voltar ao site</Link></div>
+        <div style={{display:"flex",gap:14,alignItems:"center"}}><Link href="/admin/representantes" className="back-link">Representantes</Link><Link href="/admin/contas" className="back-link">Associar contas</Link><Link href="/" className="back-link"><ArrowLeft size={15}/> Voltar ao site</Link></div>
       </header>
       {!authenticated ? <section style={{width:"min(420px,100%)",margin:"12vh auto",padding:30,borderRadius:18,background:"#f5f8f4",color:"#17221b"}}>
         <div style={{width:48,height:48,borderRadius:14,background:"#e8f2e3",display:"grid",placeItems:"center",color:"#477c35"}}><ShieldCheck/></div>
         <h1 style={{font:"800 28px Manrope",margin:"18px 0 8px"}}>Administração</h1>
         <p style={{fontSize:13,lineHeight:1.7,color:"#718075"}}>Entra com a conta Google autorizada para aceder à administração.</p>
-        <Link href="/entrar" className="button button-primary" style={{display:"flex",marginTop:22}}>Continuar com Google</Link>
+        <AdminLoginForm onAuthenticated={() => setAuthenticated(true)} onError={setError} />
         {error&&<p role="alert" style={{color:"#b42318",fontSize:12}}>{error}</p>}
       </section> : <>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",margin:"34px 0 24px"}}>

@@ -12,7 +12,7 @@ export default async function DashboardPage() {
   if (error || !data.user) redirect("/entrar");
 
   return <main className="account-shell">
-    <header className="account-nav"><Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link><span className="account-user">{data.user.email}</span></header>
+    <header className="account-nav"><Link href="/" className="brand"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></Link><span className="account-user">{data.user.phone || "Conta TIMI"}</span></header>
     <DashboardClient />
   </main>;
 }
