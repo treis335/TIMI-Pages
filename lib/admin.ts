@@ -48,7 +48,7 @@ export function sameOrigin(request: Request) {
 }
 
 export async function checkAdminLoginRateLimit(request: Request) {
-  const base = process.env.TIMI_SUPABASE_URL?.replace(/\\/$/, "");
+  const base = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
   const secret = process.env.TIMI_RATE_LIMIT_SECRET || key;
   const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
