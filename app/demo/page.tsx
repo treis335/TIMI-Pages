@@ -17,7 +17,6 @@ export default function DemoPage() {
       <div className="showroom-section-heading"><div><span className="showcase-kicker">APENAS DOIS MODELOS</span><h2>Escolhe o teu<br/><em>ponto de partida.</em></h2></div><p>Não existem seis temas nem variantes de apresentação. Cada modelo tem uma função específica.</p></div>
       <div className="showroom-grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,360px),1fr))" }}>
         {models.map((model) => {
-          const Icon = model.icon;
           return <article className="showroom-card" key={model.number}>
             <div className={"showroom-screen shot-" + (model.number === "01" ? "signature" : "atelier")}>
               <div className="showroom-screen-nav"><b>t.</b><span>{model.number === "01" ? "Produto" : "Sobre mim"}</span><span>{model.number === "01" ? "Ajuda" : "Contacto"}</span><i/></div>

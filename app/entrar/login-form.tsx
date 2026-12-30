@@ -10,9 +10,9 @@ function normalizePhone(value: string) {
   return "";
 }
 
-export default function LoginForm() {
+export default function LoginForm({ defaultMode = "login" }: { defaultMode?: "login" | "register" }) {
   const router = useRouter();
-  const [mode, setMode] = useState<"login" | "register">("login");
+  const [mode, setMode] = useState<"login" | "register">(defaultMode);
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");

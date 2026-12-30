@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "../../../../lib/supabase/server";
@@ -28,11 +28,31 @@ function adminClient() {
   return createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } });
 }
 
+async function checkRateLimit(request: Request) {
+  const base = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
+  const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
+  const secret = process.env.TIMI_RATE_LIMIT_SECRET;
+  const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (!base || !key || !secret || secret.length < 32 || !ip) throw new Error("A proteção de acesso não está configurada.");
+  const fingerprint = createHmac("sha256", secret).update("auth:" + ip).digest("hex");
+  const response = await fetch(base + "/rest/v1/rpc/timi_consume_order_rate_limit", {
+    method: "POST",
+    headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_fingerprint: fingerprint, p_limit: 20, p_window_seconds: 900 }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(6000),
+  });
+  if (!response.ok) throw new Error("Não foi possível verificar o limite de tentativas.");
+  return await response.json() === true;
+}
+
 export async function POST(request: Request) {
   if (request.headers.get("origin") !== new URL(request.url).origin) return NextResponse.json({ error: "Pedido não autorizado." }, { status: 403 });
   if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) return NextResponse.json({ error: "Formato inválido." }, { status: 415 });
 
   try {
+    if (Number(request.headers.get("content-length") || 0) > 4096) return NextResponse.json({ error: "Pedido demasiado grande." }, { status: 413 });
+    if (!(await checkRateLimit(request))) return NextResponse.json({ error: "Demasiadas tentativas. Aguarda 15 minutos e tenta novamente." }, { status: 429 });
     const body = await request.json() as { action?: unknown; phone?: unknown; password?: unknown; name?: unknown };
     const action = body.action;
     const phone = typeof body.phone === "string" ? normalizePhone(body.phone) : "";

@@ -30,7 +30,24 @@ export async function PATCH(request: Request) {
   try {
     const user = await authenticatedUser();
     if (!user) return NextResponse.json({ error: "Inicia sessão para continuar." }, { status: 401 });
-    const body = await request.json() as Record<string, unknown>;
+    const reader = request.body?.getReader();
+    if (!reader) return NextResponse.json({ error: "Pedido inválido." }, { status: 400 });
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > 8192) {
+        await reader.cancel();
+        return NextResponse.json({ error: "Pedido demasiado grande." }, { status: 413 });
+      }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    const body = JSON.parse(new TextDecoder().decode(bytes)) as Record<string, unknown>;
     const name = typeof body.name === "string" ? body.name.trim() : "";
     const bio = typeof body.bio === "string" ? body.bio.trim() : "";
     const whatsapp = typeof body.whatsapp === "string" ? body.whatsapp.trim() : "";
