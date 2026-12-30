@@ -12,9 +12,14 @@ export async function GET(request:Request){
   ]);
   if(!pr.ok||!ur.ok)throw new Error("Não foi possível consultar contas e páginas.");
   const profiles=await pr.json() as {id:string;name:string;slug:string;owner_user_id:string|null;order_id:string}[];
+  const orderIds=profiles.map(p=>p.order_id);
+  const ordersResponse=orderIds.length?await fetch(`${url}/rest/v1/timi_orders?select=id,whatsapp&id=in.(${orderIds.join(",")})`,{headers:h,cache:"no-store"}):null;
+  if(ordersResponse&&!ordersResponse.ok)throw new Error("Não foi possível consultar os contactos dos pedidos.");
+  const orders=ordersResponse?await ordersResponse.json() as {id:string;whatsapp:string}[]:[];
+  const orderPhones=new Map(orders.map(o=>[o.id,o.whatsapp]));
   const auth=await ur.json() as {users?:{id:string;phone?:string;created_at:string;user_metadata?:{name?:string}}[]};
   const users=(auth.users||[]).map(u=>({id:u.id,phone:u.phone||"",name:typeof u.user_metadata?.name==="string"?u.user_metadata.name:"",createdAt:u.created_at}));
-  return NextResponse.json({profiles,users},{headers:{"Cache-Control":"no-store"}});
+  return NextResponse.json({profiles:profiles.map(p=>({...p,order_phone:orderPhones.get(p.order_id)||""})),users},{headers:{"Cache-Control":"no-store"}});
  }catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Erro inesperado."},{status:503});}
 }
 export async function PATCH(request:Request){
