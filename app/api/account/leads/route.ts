@@ -9,7 +9,7 @@ const json = (body: Record<string, unknown>, status = 200) =>
 async function getOwnedProfile() {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user || !data.user) return null;
+  if (error || !data.user) return null;
   const profile = await getOrClaimProfile(data.user);
   return profile ? { profile } : null;
 }

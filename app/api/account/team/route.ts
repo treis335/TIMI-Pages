@@ -66,7 +66,7 @@ export async function GET() {
   try {
     const supabase = await createSupabaseServerClient();
     const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user || !data.user) return NextResponse.json({ error: "Inicia sessão para continuar." }, { status: 401 });
+    if (error || !data.user) return NextResponse.json({ error: "Inicia sessão para continuar." }, { status: 401 });
     const profile = await getOrClaimProfile(data.user);
     if (!profile) return NextResponse.json({ error: "Ainda não existe uma página ativa associada a esta conta." }, { status: 404 });
 

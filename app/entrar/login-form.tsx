@@ -3,10 +3,10 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 
 function normalizePhone(value: string) {
- const compact=value.trim().replace(/[\\s().-]/g,"");
- if(/^9\\d{8}$/.test(compact)) return "+351"+compact;
- if(/^00351\\d{9}$/.test(compact)) return "+"+compact.slice(2);
- if(/^\\+\\d{8,15}$/.test(compact)) return compact;
+ const compact=value.trim().replace(/[\s().-]/g,"");
+ if(/^9\d{8}$/.test(compact)) return "+351"+compact;
+ if(/^00351\d{9}$/.test(compact)) return "+"+compact.slice(2);
+ if(/^\\+\d{8,15}$/.test(compact)) return compact;
  return "";
 }
 export default function LoginForm() {

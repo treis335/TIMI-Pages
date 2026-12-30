@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 import {createSupabaseServerClient} from "../../../../lib/supabase/server";
 export const runtime="nodejs";
-function normalizePhone(value:string){const compact=value.trim().replace(/[\\s().-]/g,"");if(/^9\\d{8}$/.test(compact))return "+351"+compact;if(/^00351\\d{9}$/.test(compact))return "+"+compact.slice(2);if(/^\\+\\d{8,15}$/.test(compact))return compact;return "";}
+function normalizePhone(value:string){const compact=value.trim().replace(/[\s().-]/g,"");if(/^9\d{8}$/.test(compact))return "+351"+compact;if(/^00351\d{9}$/.test(compact))return "+"+compact.slice(2);if(/^\\+\d{8,15}$/.test(compact))return compact;return "";}
 export async function POST(request:Request){
  if(request.headers.get("origin")!==new URL(request.url).origin)return NextResponse.json({error:"Pedido não autorizado."},{status:403});
  if(!request.headers.get("content-type")?.toLowerCase().includes("application/json"))return NextResponse.json({error:"Formato inválido."},{status:415});
