@@ -31,8 +31,8 @@ function adminClient() {
 async function checkRateLimit(request: Request) {
   const base = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
-  const secret = process.env.TIMI_RATE_LIMIT_SECRET;
-  const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const secret = process.env.TIMI_RATE_LIMIT_SECRET || key;
+  const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || (process.env.NODE_ENV === "production" ? "" : "local-development");
   if (!base || !key || !secret || secret.length < 32 || !ip) throw new Error("A proteção de acesso não está configurada.");
   const fingerprint = createHmac("sha256", secret).update("auth:" + ip).digest("hex");
   const response = await fetch(base + "/rest/v1/rpc/timi_consume_order_rate_limit", {
