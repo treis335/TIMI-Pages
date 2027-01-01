@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Bike, Check, ChevronDown, CircleHelp, ShieldCheck, Users, Wallet } from "lucide-react";
 import "./timi-funnel.css";
 
@@ -11,7 +12,7 @@ const MEDIA = {
   videoCover: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1500&q=85",
 };
 
-function JoinButton({ children = "Criar conta na TIMI", className = "" }: { children?: React.ReactNode; className?: string }) {
+function JoinButton({ children = "Criar conta na TIMI", className = "" }: { children?: ReactNode; className?: string }) {
   return <a className={`funnel-cta ${className}`} href={REGISTER_URL} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={17}/></a>;
 }
 
