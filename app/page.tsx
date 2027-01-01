@@ -33,6 +33,25 @@ export default function Home() {
         <span className="timi-image-note">MOBILIDADE ELÉTRICA · IMAGEM ILUSTRATIVA</span>
       </section>
 
+
+      <section className="timi-video" aria-labelledby="timi-video-title">
+        <div className="timi-video-heading">
+          <span>CONHECE O PROJETO</span>
+          <h2 id="timi-video-title">Vê a TIMI em <em>movimento.</em></h2>
+          <p>Descobre mais sobre o projeto através do vídeo de apresentação.</p>
+        </div>
+        <div className="timi-video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/--sCm6fQ2_A"
+            title="Vídeo promocional da TIMI"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      </section>
+
       <section className="timi-how">
         <div className="timi-section-heading">
           <span>UMA IDEIA SIMPLES</span>
