@@ -9,8 +9,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "TIMI Pages — A tua página pessoal",
-  description: "Cria uma página pessoal simples para te apresentares e partilhares os teus contactos.",
+  title: "TIMI — Descobre a oportunidade",
+  description: "Conhece a proposta TIMI, explora o projeto e consulta a informação antes de decidir.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
