@@ -191,3 +191,36 @@
  .timi-steps .timi-step-copy h3{font-size:16px}
  .timi-steps .timi-step-copy p{font-size:11px}
 }
+
+
+/* Testemunho em destaque */
+.timi-testimonials{width:min(1120px,calc(100% - 72px));margin:0 auto;padding:86px 0 96px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.timi-testimonials-heading{max-width:680px;margin:0 auto 34px;text-align:center}
+.timi-testimonials-heading>span{color:var(--green);font-size:9px;font-weight:800;letter-spacing:2px}
+.timi-testimonials-heading h2{font:800 clamp(35px,4.4vw,55px)/1.05 Manrope,sans-serif;letter-spacing:-2.7px;margin:14px 0}
+.timi-testimonials-heading h2 em{font-style:normal;color:var(--green)}
+.timi-testimonials-heading p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.timi-testimonial-card{display:grid;grid-template-columns:minmax(230px,.72fr) 1.28fr;max-width:900px;min-height:290px;margin:auto;border:1px solid #ffffff1c;background:linear-gradient(120deg,#17231a 0%,#101812 58%,#0d140f 100%);box-shadow:0 24px 70px #0005;overflow:hidden}
+.timi-testimonial-person{position:relative;min-height:290px;overflow:hidden;background:#1a2a1d}
+.timi-testimonial-person:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#0b110de0,transparent)}
+.timi-testimonial-person img{display:block;width:100%;height:100%;min-height:290px;object-fit:cover;object-position:center 35%}
+.timi-testimonial-person>div{position:absolute;z-index:1;left:22px;right:16px;bottom:20px;display:flex;flex-direction:column;gap:4px}
+.timi-testimonial-person strong{font:800 16px Manrope,sans-serif;color:#fff}
+.timi-testimonial-person span{font-size:10px;color:#c3d0c4}
+.timi-testimonial-quote{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:42px 48px}
+.timi-quote-mark{height:44px;color:var(--green);font:800 70px/.9 Georgia,serif}
+.timi-testimonial-quote blockquote{margin:8px 0 25px;color:#f0f5ef;font:600 clamp(19px,2.1vw,25px)/1.55 Manrope,sans-serif;letter-spacing:-.4px}
+.timi-testimonial-placeholder{color:#9eaf9f;font-size:8px;font-weight:800;letter-spacing:1.2px;line-height:1.6}
+@media(max-width:760px){
+ .timi-testimonials{width:calc(100% - 36px);padding:68px 0 74px}
+ .timi-testimonials-heading{margin-bottom:24px}
+ .timi-testimonials-heading h2{font-size:clamp(32px,8.5vw,41px);letter-spacing:-1.8px}
+ .timi-testimonials-heading p{font-size:12px}
+ .timi-testimonial-card{grid-template-columns:1fr;max-width:480px}
+ .timi-testimonial-person{min-height:0;height:235px}
+ .timi-testimonial-person img{min-height:0;height:100%;object-position:center 34%}
+ .timi-testimonial-person>div{left:18px;bottom:16px}
+ .timi-testimonial-quote{padding:27px 22px 25px}
+ .timi-testimonial-quote blockquote{font-size:19px;line-height:1.5;margin:6px 0 19px}
+}
+@media(max-width:380px){.timi-testimonial-person{height:210px}.timi-testimonial-quote{padding:23px 18px}.timi-testimonial-quote blockquote{font-size:17px}}
