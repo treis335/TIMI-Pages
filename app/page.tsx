@@ -24,9 +24,9 @@ export default function Home() {
         <div className="timi-hero-image" role="img" aria-label="Bicicleta numa cidade, imagem ilustrativa" />
         <div className="timi-hero-content">
           <span className="timi-eyebrow"><i /> UMA OPORTUNIDADE PARA FAZER PARTE</span>
-          <h1>E se o teu dinheiro pudesse pôr o mundo <em>em movimento?</em></h1>
-          <p>Junta-te à TIMI e participa num projeto internacional de bicicletas elétricas partilhadas.</p>
-          <p className="timi-hero-detail">As bicicletas são disponibilizadas para aluguer e podes participar nos rendimentos gerados, de acordo com as condições do programa.</p>
+          <h1>Investe numa ideia que põe o mundo <em>em movimento.</em></h1>
+          <p>A TIMI liga-te a um projeto internacional de bicicletas elétricas partilhadas, com bicicletas disponibilizadas para aluguer em diferentes locais do mundo.</p>
+          <p className="timi-hero-detail">Ao aderires, participas nesta atividade e poderás beneficiar dos rendimentos gerados pelos alugueres, de acordo com as regras e condições do programa.</p>
           <JoinLink />
           <span className="timi-hero-note">Dá o primeiro passo. Descobre a oportunidade TIMI.</span>
         </div>
@@ -43,19 +43,19 @@ export default function Home() {
             <span className="timi-step-icon"><CircleDollarSign size={25} /></span>
             <small>01</small>
             <h3>Participa no projeto</h3>
-            <p>Junta-te à iniciativa TIMI através do programa de participação.</p>
+            <p>Dá o primeiro passo para investires no projeto de mobilidade partilhada da TIMI.</p>
           </article>
           <article>
             <span className="timi-step-icon"><Bike size={25} /></span>
             <small>02</small>
             <h3>Bicicletas em aluguer</h3>
-            <p>As bicicletas elétricas são disponibilizadas para utilização e aluguer.</p>
+            <p>A rede disponibiliza bicicletas elétricas para utilização e aluguer.</p>
           </article>
           <article>
             <span className="timi-step-icon"><Globe2 size={25} /></span>
             <small>03</small>
             <h3>Participa nos rendimentos</h3>
-            <p>Podes receber uma parte dos rendimentos dos alugueres, segundo as regras do programa.</p>
+            <p>A tua participação pode dar acesso a uma parte dos rendimentos dos alugueres, conforme as condições do programa.</p>
           </article>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function Home() {
       <section className="timi-final">
         <span>O TEU PRÓXIMO PASSO COMEÇA AQUI</span>
         <h2>Não fiques a ver o mundo passar.<br /><em>Faz parte do movimento.</em></h2>
-        <p>Cria a tua conta e descobre a oportunidade TIMI.</p>
+        <p>Cria a tua conta e dá o primeiro passo para conheceres o projeto.</p>
         <JoinLink />
       </section>
 
