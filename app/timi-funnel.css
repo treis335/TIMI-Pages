@@ -106,3 +106,691 @@
  .timi-video-action .timi-cta{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.timi-hero-image{animation:none!important;transform:none!important}}
+
+
+/* Conversão: hierarquia mais direta e menos distrações */
+.timi-hero-content>p{max-width:620px;font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:#e5eee5}
+.timi-hero-actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap;margin-top:30px}
+.timi-watch-link{display:inline-flex;align-items:center;gap:9px;color:#f1f5ef;font-size:12px;font-weight:700;transition:color .2s}
+.timi-watch-link:hover{color:var(--green)}
+.timi-hero-content>.timi-hero-actions+.timi-hero-note{margin-top:20px}
+.timi-intro-strip{width:min(1120px,calc(100% - 72px));margin:auto;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);padding:24px 0}
+.timi-intro-strip>div{display:flex;align-items:center;justify-content:center;gap:11px;color:var(--green);border-right:1px solid var(--line)}
+.timi-intro-strip>div:last-child{border:0}
+.timi-intro-strip span{font-size:9px;font-weight:800;letter-spacing:1.3px;color:#d4dfd5}
+.timi-section-heading>p{margin:-22px 0 34px;color:var(--muted);font-size:13px}
+.timi-final>.timi-cta{min-width:255px}
+.timi-footer-disclosure{max-width:850px}
+@media(max-width:760px){
+ .timi-hero-content>p{font-size:14px}
+ .timi-hero-actions{align-items:stretch;flex-direction:column;gap:18px;margin-top:23px}
+ .timi-hero-actions>.timi-cta{width:100%}
+ .timi-watch-link{justify-content:center;min-height:28px}
+ .timi-intro-strip{width:calc(100% - 40px);grid-template-columns:1fr;gap:0;padding:10px 0}
+ .timi-intro-strip>div{justify-content:flex-start;border-right:0;border-bottom:1px solid var(--line);padding:14px 5px}
+ .timi-intro-strip>div:last-child{border-bottom:0}
+ .timi-intro-strip span{font-size:8px}
+ .timi-section-heading>p{font-size:11px;line-height:1.6;margin:-14px 0 25px}
+ .timi-final>.timi-cta{width:100%}
+}
+
+
+/* Cartões de etapas — grelha consistente em desktop e mobile */
+.timi-how{width:min(1160px,calc(100% - 80px));padding:96px 0 108px}
+.timi-section-heading{max-width:760px;margin-bottom:38px}
+.timi-section-heading h2{margin-bottom:15px;max-width:720px}
+.timi-section-heading>p{margin:0;max-width:560px;font-size:14px;line-height:1.7}
+.timi-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:0}
+.timi-steps article,.timi-steps article+article{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  min-width:0;min-height:265px;padding:25px 25px 27px;
+  border:1px solid #ffffff17;border-radius:3px;
+  background:linear-gradient(145deg,#17221a 0%,#101812 58%,#0d140f 100%);
+  overflow:hidden;transition:border-color .25s,transform .25s,background .25s;
+}
+.timi-steps article:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,var(--green),transparent 80%);opacity:.65}
+.timi-steps article:hover{border-color:#b8f47765;transform:translateY(-4px);background:linear-gradient(145deg,#1b2a1e 0%,#111b14 65%,#0d140f 100%)}
+.timi-step-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.timi-steps .timi-step-icon{width:52px;height:52px;display:grid;place-items:center;margin:0;border:1px solid #b8f47730;border-radius:2px;background:#b8f47712;color:var(--green);flex:none}
+.timi-step-number{color:var(--green);font:800 12px Manrope,sans-serif;letter-spacing:1px}
+.timi-step-number i{font-style:normal;color:#718174;font-size:9px;font-weight:600}
+.timi-step-copy{padding-top:38px}
+.timi-steps .timi-step-copy h3{margin:0 0 11px;font:800 clamp(18px,1.7vw,21px)/1.2 Manrope,sans-serif;letter-spacing:-.45px}
+.timi-steps .timi-step-copy p{max-width:34ch;margin:0;color:#aab7ac;font-size:13px;line-height:1.75;overflow-wrap:break-word}
+@media(min-width:761px) and (max-width:1050px){
+ .timi-how{width:calc(100% - 56px)}
+ .timi-steps{gap:12px}
+ .timi-steps article,.timi-steps article+article{padding:21px 19px 23px;min-height:255px}
+ .timi-steps .timi-step-copy h3{font-size:18px}
+ .timi-steps .timi-step-copy p{font-size:12px}
+}
+@media(max-width:760px){
+ .timi-how{width:calc(100% - 36px);padding:70px 0 76px}
+ .timi-section-heading{margin-bottom:25px}
+ .timi-section-heading h2{font-size:clamp(32px,8.5vw,41px);line-height:1.08;letter-spacing:-1.8px;margin:12px 0}
+ .timi-section-heading>p{font-size:12px;line-height:1.65}
+ .timi-steps{grid-template-columns:minmax(0,1fr);gap:11px}
+ .timi-steps article,.timi-steps article+article{
+   min-height:0;display:grid;grid-template-columns:54px minmax(0,1fr);align-items:start;
+   gap:15px;padding:17px 17px 18px;border:1px solid #ffffff18;border-radius:3px;
+ }
+ .timi-steps article:before{width:2px}
+ .timi-step-top{display:contents}
+ .timi-steps .timi-step-icon{grid-column:1;grid-row:1;width:48px;height:48px;margin:0}
+ .timi-step-number{grid-column:1;grid-row:2;text-align:center;font-size:10px;white-space:nowrap;margin-top:-3px}
+ .timi-step-number i{font-size:8px}
+ .timi-step-copy{grid-column:2;grid-row:1 / span 2;padding:2px 0 0;min-width:0}
+ .timi-steps .timi-step-copy h3{font-size:17px;line-height:1.25;letter-spacing:-.3px;margin:0 0 7px}
+ .timi-steps .timi-step-copy p{font-size:12px;line-height:1.6;max-width:none}
+ .timi-steps article:hover{transform:none}
+}
+@media(max-width:380px){
+ .timi-how{width:calc(100% - 28px)}
+ .timi-steps article,.timi-steps article+article{grid-template-columns:46px minmax(0,1fr);gap:12px;padding:14px}
+ .timi-steps .timi-step-icon{width:42px;height:42px}
+ .timi-steps .timi-step-copy h3{font-size:16px}
+ .timi-steps .timi-step-copy p{font-size:11px}
+}
+
+
+/* Testemunho em destaque */
+.timi-testimonials{width:min(1120px,calc(100% - 72px));margin:0 auto;padding:86px 0 96px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.timi-testimonials-heading{max-width:680px;margin:0 auto 34px;text-align:center}
+.timi-testimonials-heading>span{color:var(--green);font-size:9px;font-weight:800;letter-spacing:2px}
+.timi-testimonials-heading h2{font:800 clamp(35px,4.4vw,55px)/1.05 Manrope,sans-serif;letter-spacing:-2.7px;margin:14px 0}
+.timi-testimonials-heading h2 em{font-style:normal;color:var(--green)}
+.timi-testimonials-heading p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.timi-testimonial-card{display:grid;grid-template-columns:minmax(230px,.72fr) 1.28fr;max-width:900px;min-height:290px;margin:auto;border:1px solid #ffffff1c;background:linear-gradient(120deg,#17231a 0%,#101812 58%,#0d140f 100%);box-shadow:0 24px 70px #0005;overflow:hidden}
+.timi-testimonial-person{position:relative;min-height:290px;overflow:hidden;background:#1a2a1d}
+.timi-testimonial-person:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#0b110de0,transparent)}
+.timi-testimonial-person img{display:block;width:100%;height:100%;min-height:290px;object-fit:cover;object-position:center 35%}
+.timi-testimonial-person>div{position:absolute;z-index:1;left:22px;right:16px;bottom:20px;display:flex;flex-direction:column;gap:4px}
+.timi-testimonial-person strong{font:800 16px Manrope,sans-serif;color:#fff}
+.timi-testimonial-person span{font-size:10px;color:#c3d0c4}
+.timi-testimonial-quote{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:42px 48px}
+.timi-quote-mark{height:44px;color:var(--green);font:800 70px/.9 Georgia,serif}
+.timi-testimonial-quote blockquote{margin:8px 0 25px;color:#f0f5ef;font:600 clamp(19px,2.1vw,25px)/1.55 Manrope,sans-serif;letter-spacing:-.4px}
+.timi-testimonial-placeholder{color:#9eaf9f;font-size:8px;font-weight:800;letter-spacing:1.2px;line-height:1.6}
+@media(max-width:760px){
+ .timi-testimonials{width:calc(100% - 36px);padding:68px 0 74px}
+ .timi-testimonials-heading{margin-bottom:24px}
+ .timi-testimonials-heading h2{font-size:clamp(32px,8.5vw,41px);letter-spacing:-1.8px}
+ .timi-testimonials-heading p{font-size:12px}
+ .timi-testimonial-card{grid-template-columns:1fr;max-width:480px}
+ .timi-testimonial-person{min-height:0;height:235px}
+ .timi-testimonial-person img{min-height:0;height:100%;object-position:center 34%}
+ .timi-testimonial-person>div{left:18px;bottom:16px}
+ .timi-testimonial-quote{padding:27px 22px 25px}
+ .timi-testimonial-quote blockquote{font-size:19px;line-height:1.5;margin:6px 0 19px}
+}
+@media(max-width:380px){.timi-testimonial-person{height:210px}.timi-testimonial-quote{padding:23px 18px}.timi-testimonial-quote blockquote{font-size:17px}}
+
+/* Grelha de testemunhos */
+.timi-testimonial-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.timi-testimonial-tile{min-width:0;padding:20px 18px 17px;border:1px solid #ffffff1b;background:linear-gradient(145deg,#17231a,#0d140f);box-shadow:0 18px 48px #0003}
+.timi-testimonial-person{display:flex;align-items:center;gap:12px;min-height:62px}
+.timi-testimonial-person img{width:62px;height:62px;flex:none;object-fit:cover;border:1px solid #b8f47775;border-radius:50%}
+.timi-testimonial-person>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.timi-testimonial-person strong{font:800 13px Manrope,sans-serif}
+.timi-testimonial-person span{font-size:10px;color:#aab7ac}
+.timi-testimonial-tile blockquote{margin:19px 0 17px;color:#e3ebe3;font-size:12px;line-height:1.75}
+.timi-testimonial-tile .timi-testimonial-placeholder{font-size:8px;letter-spacing:1px;color:var(--green);font-weight:800}
+.timi-testimonial-note{text-align:center;color:#839186;font-size:9px;line-height:1.6;margin:22px 0 0}
+.timi-video-testimonials{width:min(1120px,calc(100% - 72px));margin:auto;padding:78px 0 92px;border-bottom:1px solid var(--line)}
+.timi-video-testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.timi-video-placeholder{min-width:0;border:1px solid #ffffff20;background:#101812;overflow:hidden}
+.timi-video-placeholder-art{aspect-ratio:16/9;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#38543b,#101812 70%)}
+.timi-video-placeholder-art-2{background:radial-gradient(circle at 50% 40%,#394d59,#101812 70%)}
+.timi-video-placeholder-art-3{background:radial-gradient(circle at 50% 40%,#55503a,#101812 70%)}
+.timi-video-placeholder-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080d0bd9,transparent 65%)}
+.timi-video-play{z-index:1;width:54px;height:54px;display:grid;place-items:center;border:1px solid #b8f477;border-radius:50%;color:var(--green);background:#080d0b9c}
+.timi-video-number{position:absolute;z-index:1;left:15px;bottom:13px;color:#e7efe7;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.timi-video-placeholder-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px}
+.timi-video-placeholder-caption strong{font:700 12px Manrope,sans-serif}
+.timi-video-placeholder-caption span{color:#9eaf9f;font-size:9px}
+@media(max-width:900px){.timi-testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .timi-testimonials{width:calc(100% - 36px);padding:68px 0 74px}
+ .timi-testimonial-grid{grid-template-columns:1fr;gap:11px}
+ .timi-testimonial-tile{padding:16px}
+ .timi-testimonial-tile blockquote{font-size:12px;margin:14px 0}
+ .timi-video-testimonials{width:calc(100% - 36px);padding:66px 0 72px}
+ .timi-video-testimonial-grid{grid-template-columns:1fr;gap:13px}
+ .timi-video-placeholder-caption{padding:12px}
+}
+
+
+/* DIREÇÃO VISUAL CINEMATOGRÁFICA — TIMI */
+.timi-page{
+  --bg:#050806;
+  --panel:#0b120d;
+  --panel-raised:#111c13;
+  --text:#f6f8f3;
+  --muted:#a9b5aa;
+  --green:#c2ff72;
+  --line:#c2ff7224;
+  background:
+    radial-gradient(ellipse at 82% 7%,#9be94d0d 0,transparent 34%),
+    #050806;
+}
+.timi-header{
+  width:min(1320px,calc(100% - 88px));
+  height:86px;
+}
+.timi-logo{
+  font-size:30px;
+  letter-spacing:-2px;
+  text-shadow:0 0 28px #c2ff7222;
+}
+.timi-header-cta{
+  border-radius:3px;
+  min-height:46px;
+  padding:0 21px;
+  background:linear-gradient(115deg,#d4ff9b,#a9ed58);
+  box-shadow:0 0 30px #b8f47724, inset 0 1px #ffffff90;
+}
+.timi-hero{
+  min-height:min(820px,calc(100svh - 86px));
+  border-top:1px solid #c2ff721a;
+  border-bottom:1px solid #c2ff7224;
+  overflow:hidden;
+  background:#050806;
+}
+.timi-hero-image{
+  background-image:
+    linear-gradient(90deg,#050806 0%,#050806e8 23%,#0508068c 51%,#05080612 100%),
+    linear-gradient(0deg,#050806 0%,transparent 34%),
+    url('https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=2400&q=92');
+  background-size:cover;
+  background-position:center 53%;
+  filter:saturate(.88) contrast(1.08);
+  transform:scale(1.025);
+}
+.timi-hero:before{
+  background:
+    radial-gradient(ellipse at 78% 47%,#b8f47720 0%,#b8f47708 24%,transparent 52%),
+    linear-gradient(90deg,#050806 0%,#050806ed 23%,#050806a8 50%,#05080620 100%),
+    linear-gradient(0deg,#050806 0%,transparent 25%);
+}
+.timi-hero:after{
+  z-index:-1;
+  background:
+    linear-gradient(118deg,transparent 48%,#c2ff7210 72%,transparent 100%),
+    radial-gradient(ellipse at 82% 50%,#b8f4771c 0%,transparent 38%);
+}
+.timi-hero-content{
+  width:min(1320px,calc(100% - 88px));
+  padding:120px 0 135px;
+}
+.timi-eyebrow{
+  font-size:10px;
+  letter-spacing:2.6px;
+  color:#d0ff9b;
+}
+.timi-eyebrow i{
+  width:8px;height:8px;
+  box-shadow:0 0 10px #c2ff72,0 0 24px #c2ff72a0;
+}
+.timi-hero h1{
+  max-width:790px;
+  font-size:clamp(62px,8vw,112px);
+  line-height:.94;
+  letter-spacing:-7px;
+  margin:31px 0 27px;
+  text-shadow:0 12px 70px #000b;
+}
+.timi-hero h1 em,.timi-final h2 em,.timi-video-heading h2 em,.timi-section-heading h2 em,.timi-testimonials-heading h2 em{
+  color:#c2ff72;
+  text-shadow:0 0 35px #b8f47725;
+}
+.timi-hero-content>p{
+  max-width:550px;
+  color:#e4ece2;
+  font-size:18px;
+  line-height:1.75;
+}
+.timi-hero-actions{gap:30px;margin-top:34px}
+.timi-cta{
+  position:relative;
+  min-height:61px;
+  padding:0 29px;
+  gap:20px;
+  border-radius:3px;
+  background:linear-gradient(115deg,#d3ff9a 0%,#b8f477 55%,#a7e85d 100%);
+  box-shadow:0 8px 35px #b8f47725,0 0 0 1px #ffffff20 inset;
+  font-size:13px;
+  letter-spacing:.15px;
+}
+.timi-cta:hover{
+  background:linear-gradient(115deg,#e1ffbd,#c8ff8d);
+  box-shadow:0 10px 42px #b8f47740,0 0 0 1px #ffffff50 inset;
+}
+.timi-watch-link{
+  font-size:12px;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+}
+.timi-hero-note{
+  margin-top:23px!important;
+  color:#aab8a9;
+  font-size:10px;
+  letter-spacing:.25px;
+}
+.timi-image-note{
+  right:38px;bottom:28px;
+  padding:10px 13px;
+  border:1px solid #ffffff24;
+  background:#0508068c;
+  backdrop-filter:blur(12px);
+  color:#e1eadf;
+  font-size:8px;
+  letter-spacing:2px;
+}
+.timi-intro-strip{
+  width:min(1180px,calc(100% - 88px));
+  padding:29px 0;
+  border-bottom:1px solid #c2ff7224;
+}
+.timi-intro-strip>div{min-height:30px}
+.timi-intro-strip svg{filter:drop-shadow(0 0 9px #b8f47770)}
+.timi-intro-strip span{font-size:9px;letter-spacing:1.8px}
+.timi-video,.timi-how,.timi-testimonials,.timi-video-testimonials,.timi-footer{
+  width:min(1180px,calc(100% - 88px));
+}
+.timi-video{padding:112px 0 118px}
+.timi-video-heading{margin-bottom:38px}
+.timi-video-heading>span,.timi-section-heading>span,.timi-testimonials-heading>span,.timi-final>span{
+  color:#c2ff72;
+  font-size:9px;
+  letter-spacing:2.7px;
+}
+.timi-video-heading h2,.timi-section-heading h2,.timi-testimonials-heading h2{
+  font-size:clamp(40px,5vw,64px);
+  letter-spacing:-3.5px;
+}
+.timi-video-frame{
+  border:1px solid #c2ff7233;
+  box-shadow:0 35px 100px #000b,0 0 55px #b8f4770b;
+}
+.timi-video-action{
+  border:1px solid #c2ff722b;
+  background:linear-gradient(100deg,#b8f47712,transparent 75%);
+  padding:22px 26px;
+}
+.timi-video-action .timi-cta{min-height:51px}
+.timi-how{padding:112px 0 122px}
+.timi-steps article,.timi-steps article+article{
+  min-height:285px;
+  border:1px solid #c2ff7225;
+  border-radius:4px;
+  background:
+    radial-gradient(ellipse at 100% 0%,#b8f47710,transparent 48%),
+    linear-gradient(145deg,#111b13 0%,#090f0b 100%);
+  box-shadow:0 22px 60px #0004,inset 0 1px #ffffff08;
+}
+.timi-steps article:after{
+  content:"";
+  position:absolute;right:-60px;top:-75px;
+  width:180px;height:180px;border-radius:50%;
+  border:1px solid #c2ff7210;
+  box-shadow:0 0 50px #b8ff7208;
+  pointer-events:none;
+}
+.timi-steps article:hover{
+  border-color:#c2ff7280;
+  box-shadow:0 28px 75px #0007,0 0 35px #b8f4770b,inset 0 1px #ffffff12;
+}
+.timi-steps .timi-step-icon{
+  border:1px solid #c2ff7240;
+  background:#b8f47714;
+  box-shadow:0 0 28px #b8f4770b;
+}
+.timi-testimonials{
+  padding:112px 0 120px;
+  border-color:#c2ff7224;
+}
+.timi-testimonials-heading{margin-bottom:43px}
+.timi-testimonial-tile{
+  padding:22px 20px 19px;
+  border:1px solid #c2ff7225;
+  border-radius:4px;
+  background:
+    radial-gradient(ellipse at 100% 0%,#b8f4770c,transparent 55%),
+    linear-gradient(145deg,#111b13,#080e0a);
+  box-shadow:0 22px 60px #0005,inset 0 1px #ffffff08;
+}
+.timi-testimonial-person img{
+  border:1px solid #c2ff7280;
+  box-shadow:0 0 22px #b8f47717;
+}
+.timi-testimonial-tile blockquote{font-size:13px;line-height:1.8}
+.timi-testimonial-tile .timi-testimonial-placeholder{color:#c2ff72}
+.timi-video-testimonials{
+  padding:105px 0 118px;
+  border-color:#c2ff7224;
+}
+.timi-video-placeholder{
+  border:1px solid #c2ff722b;
+  border-radius:4px;
+  background:#0b120d;
+  box-shadow:0 22px 60px #0005;
+}
+.timi-video-placeholder-art{
+  background:
+    radial-gradient(ellipse at 50% 48%,#b8f47732 0%,#314b2b 20%,#101a12 66%,#080d09 100%);
+}
+.timi-video-placeholder-art-2{
+  background:
+    radial-gradient(ellipse at 50% 48%,#b8f47724 0%,#263d2a 22%,#101a12 66%,#080d09 100%);
+}
+.timi-video-placeholder-art-3{
+  background:
+    radial-gradient(ellipse at 50% 48%,#b8f4772c 0%,#35452a 22%,#101a12 66%,#080d09 100%);
+}
+.timi-video-play{
+  width:62px;height:62px;
+  border:1px solid #c2ff72;
+  background:#050806b8;
+  box-shadow:0 0 35px #b8f47730;
+}
+.timi-video-placeholder-caption{padding:16px 17px}
+.timi-final{
+  padding:118px 24px 126px;
+  background:
+    radial-gradient(ellipse at 50% 115%,#6a9c3a30 0%,#1b2b1c 25%,#080e09 68%),
+    #080e09;
+}
+.timi-final:after{
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,#c2ff7210,transparent 50%);
+}
+.timi-final h2{
+  position:relative;
+  font-size:clamp(44px,6vw,76px);
+  letter-spacing:-4px;
+}
+.timi-final>p{font-size:14px}
+.timi-final>.timi-cta{position:relative;z-index:1}
+.timi-footer{
+  padding:32px 0 38px;
+}
+.timi-footer-disclosure{font-size:10px!important;line-height:1.8}
+.timi-mobile-cta{
+  background:#050806ed;
+  border-top:1px solid #c2ff7230;
+  box-shadow:0 -12px 40px #0008;
+}
+@media(max-width:760px){
+  .timi-header{width:calc(100% - 36px);height:70px}
+  .timi-logo{font-size:25px}
+  .timi-hero{min-height:760px;min-height:min(850px,calc(100svh - 70px));align-items:flex-end}
+  .timi-hero-image{
+    background-image:
+      linear-gradient(0deg,#050806 0%,#050806ee 20%,#0508068c 55%,#05080620 100%),
+      url('https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1400&q=88');
+    background-position:58% center;
+  }
+  .timi-hero:before{
+    background:
+      radial-gradient(ellipse at 70% 40%,#b8f47720,transparent 45%),
+      linear-gradient(0deg,#050806 0%,#050806e8 24%,#05080680 62%,#05080620 100%);
+  }
+  .timi-hero-content{width:calc(100% - 40px);padding:90px 0 76px}
+  .timi-hero h1{font-size:clamp(49px,12.5vw,72px);letter-spacing:-3.8px;line-height:.98}
+  .timi-hero-content>p{font-size:14px;line-height:1.7}
+  .timi-hero-actions{gap:15px}
+  .timi-hero-actions>.timi-cta{width:100%}
+  .timi-watch-link{justify-content:center;min-height:34px}
+  .timi-image-note{right:14px;top:14px;bottom:auto;padding:8px 10px;font-size:7px}
+  .timi-intro-strip{width:calc(100% - 40px);padding:9px 0}
+  .timi-video,.timi-how,.timi-testimonials,.timi-video-testimonials{width:calc(100% - 36px)}
+  .timi-video{padding:72px 0 78px}
+  .timi-video-heading h2,.timi-section-heading h2,.timi-testimonials-heading h2{font-size:clamp(34px,9vw,44px);letter-spacing:-2px}
+  .timi-how{padding:76px 0 82px}
+  .timi-steps article,.timi-steps article+article{min-height:0}
+  .timi-testimonials{padding:76px 0 82px}
+  .timi-video-testimonials{padding:74px 0 82px}
+  .timi-final{padding:82px 20px 88px}
+  .timi-final h2{font-size:clamp(36px,10vw,50px);letter-spacing:-2.3px}
+  .timi-footer{width:calc(100% - 36px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .timi-hero-image{animation:none!important;transform:none!important}
+}
+
+
+/* TIMI video gallery */
+.timi-video-embed{
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:#030604;
+}
+.timi-video-embed iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+}
+.timi-video-placeholder-caption{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.timi-video-placeholder-caption strong{
+  color:#f4f8ef;
+  font-size:14px;
+  font-weight:650;
+}
+.timi-video-placeholder-caption span{
+  color:#c2ff72;
+  font-size:10px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+
+
+/* Mobile: imagem de destaque maior e melhor integrada com o texto */
+@media(max-width:760px){
+  .timi-hero{
+    min-height:850px;
+    min-height:max(850px,calc(100svh - 70px));
+    align-items:flex-end;
+  }
+  .timi-hero-image{
+    background-size:cover;
+    background-position:64% 24%;
+  }
+  .timi-hero:before{
+    background:
+      linear-gradient(180deg,#05080612 0%,#05080620 34%,#050806a8 57%,#050806f2 78%,#050806 100%),
+      linear-gradient(90deg,#05080648 0%,transparent 80%);
+  }
+  .timi-hero-content{
+    padding:390px 0 76px;
+  }
+  .timi-hero h1{
+    max-width:11ch;
+    font-size:clamp(46px,11.8vw,66px);
+    line-height:1;
+    letter-spacing:-3.2px;
+    text-wrap:balance;
+  }
+  .timi-hero-content>p{
+    max-width:34ch;
+    font-size:14px;
+    line-height:1.65;
+  }
+  .timi-video-testimonial-grid{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+  .timi-video-placeholder-caption{
+    padding:15px 16px;
+  }
+}
+@media(min-width:761px){
+  .timi-video-testimonial-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+
+
+/* Testemunhos: retratos editoriais e cartões equilibrados */
+.timi-testimonials{
+  width:min(1180px,calc(100% - 88px));
+  padding:104px 0 112px;
+}
+.timi-testimonials-heading{
+  max-width:760px;
+  margin:0 auto 42px;
+}
+.timi-testimonial-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.timi-testimonial-tile{
+  display:grid;
+  grid-template-columns:minmax(150px,.78fr) minmax(0,1.22fr);
+  min-height:270px;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #c2ff7230;
+  border-radius:5px;
+  background:linear-gradient(135deg,#142018 0%,#090f0b 100%);
+  box-shadow:0 24px 65px #0006,inset 0 1px #ffffff0a;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.timi-testimonial-tile:hover{
+  transform:translateY(-4px);
+  border-color:#c2ff7270;
+  box-shadow:0 30px 75px #0008,0 0 32px #b8f4770d;
+}
+.timi-testimonial-tile .timi-testimonial-person{
+  position:relative;
+  display:block;
+  min-height:270px;
+  height:100%;
+  overflow:hidden;
+  background:#17251a;
+}
+.timi-testimonial-tile .timi-testimonial-person:after{
+  content:"";
+  position:absolute;
+  inset:48% 0 0;
+  background:linear-gradient(0deg,#050806e8,transparent);
+  pointer-events:none;
+}
+.timi-testimonial-tile .timi-testimonial-person img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:cover;
+  object-position:center 34%;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  transition:transform .5s;
+}
+.timi-testimonial-tile:hover .timi-testimonial-person img{transform:scale(1.045)}
+.timi-testimonial-tile .timi-testimonial-person>div{
+  position:absolute;
+  z-index:1;
+  left:15px;
+  right:12px;
+  bottom:16px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.timi-testimonial-tile .timi-testimonial-person strong{
+  color:#fff;
+  font:800 14px/1.2 Manrope,sans-serif;
+  text-shadow:0 2px 12px #000;
+}
+.timi-testimonial-tile .timi-testimonial-person span{
+  color:#d0ddcf;
+  font-size:10px;
+}
+.timi-testimonial-tile blockquote{
+  align-self:center;
+  margin:0;
+  padding:28px 25px;
+  color:#e8efe7;
+  font:500 13px/1.85 'DM Sans',sans-serif;
+}
+.timi-testimonial-tile blockquote:before{
+  content:"“";
+  display:block;
+  margin-bottom:8px;
+  color:#c2ff72;
+  font:800 42px/.7 Georgia,serif;
+}
+.timi-video-testimonials{
+  padding-top:100px;
+  padding-bottom:108px;
+}
+.timi-video-testimonial-grid{gap:20px}
+.timi-video-placeholder{
+  border-radius:5px;
+  transition:transform .25s,border-color .25s;
+}
+.timi-video-placeholder:hover{
+  transform:translateY(-3px);
+  border-color:#c2ff7270;
+}
+.timi-video-placeholder-caption{min-height:58px}
+.timi-video-placeholder-caption strong{line-height:1.4}
+.timi-video-placeholder-caption span{white-space:nowrap}
+.timi-intro-strip{
+  display:flex;
+  justify-content:center;
+  gap:clamp(24px,6vw,90px);
+}
+.timi-intro-strip>div{display:flex;align-items:center;gap:11px}
+.timi-video,.timi-how{scroll-margin-top:24px}
+@media(max-width:900px){
+  .timi-testimonial-grid{gap:14px}
+  .timi-testimonial-tile{grid-template-columns:minmax(125px,.72fr) minmax(0,1.28fr)}
+  .timi-testimonial-tile blockquote{padding:22px 18px;font-size:12px}
+}
+@media(max-width:760px){
+  .timi-testimonials{
+    width:calc(100% - 36px);
+    padding:72px 0 78px;
+  }
+  .timi-testimonials-heading{margin-bottom:27px}
+  .timi-testimonial-grid{grid-template-columns:1fr;gap:14px}
+  .timi-testimonial-tile{
+    grid-template-columns:112px minmax(0,1fr);
+    min-height:190px;
+  }
+  .timi-testimonial-tile .timi-testimonial-person{min-height:190px}
+  .timi-testimonial-tile .timi-testimonial-person>div{left:10px;right:7px;bottom:11px;gap:3px}
+  .timi-testimonial-tile .timi-testimonial-person strong{font-size:11px}
+  .timi-testimonial-tile .timi-testimonial-person span{font-size:9px}
+  .timi-testimonial-tile blockquote{padding:20px 16px;font-size:12px;line-height:1.7}
+  .timi-testimonial-tile blockquote:before{font-size:34px;margin-bottom:7px}
+  .timi-testimonial-tile:hover{transform:none}
+  .timi-video-testimonials{padding:72px 0 78px}
+  .timi-video-testimonial-grid{gap:14px}
+  .timi-intro-strip{gap:10px;flex-wrap:wrap;justify-content:space-between}
+  .timi-intro-strip>div{gap:7px}
+  .timi-intro-strip span{font-size:8px;letter-spacing:1px}
+}
+@media(max-width:390px){
+  .timi-testimonial-tile{grid-template-columns:96px minmax(0,1fr);min-height:185px}
+  .timi-testimonial-tile .timi-testimonial-person{min-height:185px}
+  .timi-testimonial-tile blockquote{padding:16px 13px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .timi-testimonial-tile,.timi-testimonial-tile img,.timi-video-placeholder{transition:none!important}
+}
