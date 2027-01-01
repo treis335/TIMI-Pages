@@ -1,15 +1,14 @@
-"use client";
-
 import Link from "next/link";
+import type { ReactNode } from "react";
 import {
   ArrowRight, ArrowUpRight, Bike, Check, ChevronDown, CircleHelp,
-  Clock3, Coins, Gift, ShieldCheck, Sparkles, Users, Wallet, Zap
+  Coins, ShieldCheck, Sparkles, Users, Wallet, Zap
 } from "lucide-react";
 import "./timi-funnel.css";
 
 const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
 
-function JoinButton({ children = "Quero conhecer a TIMI", className = "" }: { children?: React.ReactNode; className?: string }) {
+function JoinButton({ children = "Quero conhecer a TIMI", className = "" }: { children?: ReactNode; className?: string }) {
   return (
     <a className={`funnel-cta ${className}`} href={REGISTER_URL} target="_blank" rel="noreferrer">
       {children}<ArrowUpRight size={18} />
