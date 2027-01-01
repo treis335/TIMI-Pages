@@ -93,10 +93,10 @@ export default function Home() {
         </div>
         <div className="timi-testimonial-grid">
           {[
-            { name: "Ana Ferreira", role: "🇧🇷 Brasil", image: "https://images.unsplash.com/photo-1598292254404-da6a31f7fa75?auto=format&fit=crop&crop=faces&w=240&h=240&q=85", quote: "Conheci a TIMI e achei a proposta muito interessante. Quero continuar acompanhando e entendendo melhor o projeto." },
-            { name: "Rui Santos", role: "Portugal", image: "https://images.unsplash.com/photo-1604857209516-fe60ee97246b?auto=format&fit=crop&crop=faces&w=240&h=240&q=85", quote: "Gostei do conceito de mobilidade compartilhada e da facilidade para conhecer melhor a proposta." },
-            { name: "Carla Mendes", role: "Portugal", image: "https://images.unsplash.com/photo-1617694941773-d01368cdbe6e?auto=format&fit=crop&crop=faces&w=240&h=240&q=85", quote: "Foi muito legal conhecer melhor essa proposta de mobilidade e entender como funciona." },
-            { name: "Pedro Almeida", role: "Portugal", image: "https://images.unsplash.com/photo-1601576084861-5de423553c0f?auto=format&fit=crop&crop=faces&w=240&h=240&q=85", quote: "Estou acompanhando o projeto e consultando as informações e condições diretamente na plataforma." },
+            { name: "Ana Ferreira", role: "🇧🇷 Brasil", image: "https://images.unsplash.com/photo-1598292254404-da6a31f7fa75?auto=format&fit=crop&crop=faces&w=900&h=1100&q=90", quote: "Conheci a TIMI e achei a proposta muito interessante. Quero continuar acompanhando e entendendo melhor o projeto." },
+            { name: "Rui Santos", role: "Portugal", image: "https://images.unsplash.com/photo-1604857209516-fe60ee97246b?auto=format&fit=crop&crop=faces&w=900&h=1100&q=90", quote: "Gostei do conceito de mobilidade compartilhada e da facilidade para conhecer melhor a proposta." },
+            { name: "Carla Mendes", role: "Portugal", image: "https://images.unsplash.com/photo-1617694941773-d01368cdbe6e?auto=format&fit=crop&crop=faces&w=900&h=1100&q=90", quote: "Foi muito legal conhecer melhor essa proposta de mobilidade e entender como funciona." },
+            { name: "Pedro Almeida", role: "Portugal", image: "https://images.unsplash.com/photo-1601576084861-5de423553c0f?auto=format&fit=crop&crop=faces&w=900&h=1100&q=90", quote: "Estou acompanhando o projeto e consultando as informações e condições diretamente na plataforma." },
           ].map((item) => (
             <article className="timi-testimonial-tile" key={item.name}>
               <div className="timi-testimonial-person">
@@ -104,7 +104,6 @@ export default function Home() {
                 <div><strong>{item.name}</strong><span>{item.role}</span></div>
               </div>
               <blockquote>{item.quote}</blockquote>
-              <span className="timi-testimonial-placeholder">DEPOIMENTO ILUSTRATIVO</span>
             </article>
           ))}
         </div>
