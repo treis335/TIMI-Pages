@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   ArrowRight, ArrowUpRight, Bike, Check, ChevronDown, CircleHelp,
-  Coins, ShieldCheck, Sparkles, Users, Wallet, Zap
+  Coins, ShieldCheck, Sparkles, Users, Wallet, Zap, Play, Image as ImageIcon
 } from "lucide-react";
 import "./timi-funnel.css";
 
@@ -58,7 +58,7 @@ export default function Home() {
             <p className="funnel-hero-lead">Descobre a proposta TIMI: mobilidade elétrica, participação em equipamentos e um programa de recomendação — reunidos numa única plataforma.</p>
             <div className="funnel-hero-actions">
               <JoinButton>Quero descobrir a TIMI</JoinButton>
-              <a className="funnel-link" href="#oportunidade">Explorar a oportunidade <ArrowRight size={17} /></a>
+              <Link className="funnel-link" href="/projeto">Conhecer o projeto <ArrowRight size={17} /></Link>
             </div>
             <div className="funnel-points">
               <span><Check size={15} /> Conhece o modelo</span>
@@ -72,13 +72,39 @@ export default function Home() {
             <div className="funnel-visual-ring ring-b" />
             <div className="funnel-visual-card">
               <div className="funnel-visual-top"><span>THE NEXT MOVE</span><span className="funnel-live"><i /> TIMI</span></div>
-              <div className="funnel-bike"><Bike size={190} strokeWidth={1.05} /></div>
+              <div className="funnel-bike"><img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1100&q=85" alt="Bicicleta em ambiente urbano" /><div className="funnel-bike-overlay">MOBILIDADE ELÉTRICA <span>Uma nova forma de olhar para a mobilidade.</span></div></div>
               <div className="funnel-visual-caption"><div><small>UM ECOSSISTEMA</small><b>Mobilidade. Participação. Comunidade.</b></div><Zap size={25} /></div>
             </div>
             <div className="funnel-float-card"><Sparkles size={17} /><span><b>Uma oportunidade para explorar</b><small>Conhece primeiro. Decide depois.</small></span></div>
           </div>
         </div>
         <a href="#oportunidade" className="funnel-scroll">DESCOBRE A PROPOSTA <span>↓</span></a>
+      </section>
+
+      <section className="funnel-video-section" aria-label="Vídeo de apresentação">
+        <div className="funnel-video-copy">
+          <span className="funnel-section-label">VÊ A APRESENTAÇÃO</span>
+          <h2>Conhece a proposta <em>em poucos minutos.</em></h2>
+          <p>Este espaço está preparado para receber o vídeo oficial de apresentação da TIMI.</p>
+        </div>
+        <div className="funnel-video-window">
+          <img src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1400&q=85" alt="Ciclista numa estrada urbana" />
+          <div className="funnel-video-shade" />
+          <div className="funnel-video-placeholder"><span><Play size={24} fill="currentColor" /></span><b>Vídeo de apresentação</b><small>Link oficial a adicionar</small></div>
+          <div className="funnel-video-corner">TIMI · APRESENTAÇÃO</div>
+        </div>
+      </section>
+
+      <section className="funnel-image-story">
+        <div className="funnel-image-story-heading">
+          <span className="funnel-section-label">UM OLHAR SOBRE A MOBILIDADE</span>
+          <h2>Uma área em movimento.<br /><em>Novas possibilidades.</em></h2>
+        </div>
+        <div className="funnel-image-grid">
+          <figure className="funnel-image-large"><img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1200&q=85" alt="Bicicleta junto a uma paisagem urbana" /><figcaption>Mobilidade elétrica</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85" alt="Pessoa a pedalar ao ar livre" /><figcaption>Mobilidade no dia a dia</figcaption></figure>
+        </div>
+        <p className="funnel-image-note">Imagens ilustrativas. Não representam necessariamente equipamentos, instalações ou ativos da TIMI.</p>
       </section>
 
       <section className="funnel-intro" id="oportunidade">
@@ -93,6 +119,11 @@ export default function Home() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="funnel-project-teaser">
+        <div><span className="funnel-section-label">QUERES PERCEBER TODOS OS DETALHES?</span><h2>Consulta o projeto antes de tomares uma decisão.</h2><p>Na página de informação reunimos a descrição do projeto, modalidades, condições e os dados de rendimento que forem confirmados oficialmente.</p></div>
+        <Link href="/projeto" className="funnel-cta">Ver informação do projeto <ArrowRight size={18} /></Link>
       </section>
 
       <section className="funnel-feature-band">
@@ -170,7 +201,7 @@ export default function Home() {
 
       <footer className="funnel-footer">
         <div className="funnel-footer-main"><Link href="/" className="funnel-brand">TIMI<span>®</span></Link><p>Mobilidade, participação e comunidade.</p></div>
-        <div className="funnel-footer-links"><Link href="/termos">Termos e condições</Link><Link href="/privacidade">Privacidade</Link><a href={REGISTER_URL} target="_blank" rel="noreferrer">Plataforma oficial</a></div>
+        <div className="funnel-footer-links"><Link href="/projeto">Informação do projeto</Link><Link href="/termos">Termos e condições</Link><Link href="/privacidade">Privacidade</Link><a href={REGISTER_URL} target="_blank" rel="noreferrer">Plataforma oficial</a></div>
         <div className="funnel-disclaimer">A participação pode envolver risco de perda de capital. Qualquer rendimento é variável e não garantido. As receitas e estimativas apresentadas pela plataforma não constituem promessa de retorno. Confirma a entidade responsável, a documentação contratual, os custos, os riscos, as regras de funcionamento e as condições de levantamento antes de efetuares qualquer investimento. Esta página é uma apresentação independente e não constitui aconselhamento financeiro.</div>
       </footer>
 
