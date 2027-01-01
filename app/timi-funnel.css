@@ -94,3 +94,45 @@
 .funnel-project-teaser{width:calc(100% - 36px);margin:0 auto 60px;padding:24px;align-items:flex-start;flex-direction:column;gap:20px}
 .funnel-project-teaser h2{font-size:28px}
 }
+
+
+/* Visual refresh: clearer hierarchy, image-led sections and compact mobile layout */
+.funnel-hero{min-height:0;padding:72px 0 75px}
+.funnel-hero-grid{min-height:520px;grid-template-columns:1fr 1fr;gap:55px}
+.funnel-hero h1{font-size:clamp(43px,5vw,68px);letter-spacing:-3.8px;max-width:620px}
+.funnel-hero-lead{font-size:15px;max-width:520px}
+.funnel-hero-visual{height:490px}
+.funnel-hero-photo{position:relative;width:100%;height:430px;overflow:hidden;border-radius:22px;border:1px solid #ffffff24;box-shadow:0 35px 100px #0008;transform:rotate(1deg)}
+.funnel-hero-photo:after,.funnel-feature-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#07100bd9)}
+.funnel-hero-photo img,.funnel-feature-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.funnel-hero-photo>span,.funnel-feature-photo>span{position:absolute;z-index:1;bottom:16px;left:17px;color:#e4eee6;font-size:8px;font-weight:800;letter-spacing:1.2px}
+.funnel-hero-stamp{position:absolute;z-index:2;left:-24px;bottom:20px;display:flex;align-items:center;gap:12px;padding:17px 20px;border:1px solid #ffffff20;border-radius:12px;background:#111b15;box-shadow:0 15px 40px #0008}
+.funnel-hero-stamp>svg{color:var(--tf-green)}.funnel-hero-stamp b,.funnel-hero-stamp small{display:block}.funnel-hero-stamp b{font:700 12px Manrope}.funnel-hero-stamp small{margin-top:4px;color:var(--tf-muted);font-size:9px}
+.funnel-video-section{width:min(1180px,calc(100% - 56px));margin:35px auto 95px;display:grid;grid-template-columns:.65fr 1.35fr;gap:45px;align-items:center}
+.funnel-video-copy h2{margin:18px 0;font:800 clamp(34px,4vw,48px)/1.08 Manrope;letter-spacing:-2.5px}.funnel-video-copy h2 em{font-style:normal;color:var(--tf-green)}.funnel-video-copy p{color:var(--tf-muted);font-size:12px;line-height:1.9}
+.funnel-video-window{height:350px;position:relative;overflow:hidden;border-radius:17px;border:1px solid #ffffff20;background:#111b15}
+.funnel-video-window>img{width:100%;height:100%;object-fit:cover;display:block;opacity:.65}.funnel-video-shade{position:absolute;inset:0;background:linear-gradient(100deg,#07100b88,#07100b35)}
+.funnel-video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}.funnel-video-placeholder>span{padding:9px 13px;border:1px solid #b4f47770;border-radius:30px;color:var(--tf-green);font-size:8px;font-weight:800;letter-spacing:1.4px;background:#08110dbb}.funnel-video-placeholder b{font:800 26px Manrope}.funnel-video-placeholder small{color:#d1ddd4;font-size:10px}.funnel-video-corner{position:absolute;right:17px;bottom:15px;color:#ffffffa8;font-size:8px;letter-spacing:1.2px}
+.funnel-intro{padding-top:75px;padding-bottom:95px}.funnel-intro>p{max-width:620px}
+.funnel-pillar{min-height:215px;padding:26px;border-radius:14px;background:linear-gradient(145deg,#121d16,#0d1511);border:1px solid var(--tf-line)}
+.funnel-pillar h3{font-size:17px}.funnel-pillar p{font-size:11px;line-height:1.8}
+.funnel-feature-band{grid-template-columns:.9fr 1.1fr;align-items:center;gap:50px;padding:70px max(28px,calc((100% - 1180px)/2))}
+.funnel-feature-photo{height:360px;position:relative;overflow:hidden;border-radius:17px;border:1px solid #ffffff20}
+.funnel-feature-copy h2{max-width:600px;font-size:clamp(32px,3.8vw,45px);line-height:1.12;letter-spacing:-2px}
+.funnel-feature-copy>p{font-size:12px;line-height:1.9}
+.funnel-cta-light{margin-top:18px}
+.funnel-how{padding-top:95px;padding-bottom:95px}
+.funnel-network{padding-top:85px;padding-bottom:85px}
+.funnel-faq{padding-top:90px;padding-bottom:95px}
+.funnel-risk{width:min(1080px,calc(100% - 56px));margin:0 auto 70px;padding:23px;display:grid;grid-template-columns:28px 1fr;gap:14px;border:1px solid #e8ad5d55;border-radius:13px;background:#241b13}
+.funnel-risk>svg{color:#f2bd79}.funnel-risk b{font:800 12px Manrope;color:#ffe0b6}.funnel-risk p{margin:7px 0 0;color:#d4c0a8;font-size:10px;line-height:1.85}
+.funnel-final{padding-top:85px;padding-bottom:90px}.funnel-final h2{font-size:clamp(40px,5vw,60px)}
+.funnel-footer{padding-bottom:90px}
+@media(max-width:760px){
+.funnel-nav{width:calc(100% - 36px);height:68px}.funnel-nav nav{gap:0}.funnel-nav nav>a:not(.funnel-cta){display:none}.funnel-nav .funnel-cta{min-height:40px;padding:0 13px}
+.funnel-hero{width:calc(100% - 36px);padding:48px 0 55px}.funnel-hero-grid{grid-template-columns:1fr;gap:32px;min-height:0}.funnel-hero h1{font-size:clamp(42px,11vw,57px);letter-spacing:-2.9px;margin:20px 0}.funnel-hero-lead{font-size:13px}.funnel-hero-actions{gap:16px;flex-wrap:wrap}.funnel-points{gap:10px 15px;margin-top:24px}.funnel-hero-visual{height:330px;margin:0 4px 0 13px}.funnel-hero-photo{height:300px;border-radius:15px}.funnel-hero-stamp{left:-13px;bottom:0;padding:12px 14px}.funnel-scroll{display:none}
+.funnel-video-section{width:calc(100% - 36px);margin:35px auto 60px;grid-template-columns:1fr;gap:20px}.funnel-video-copy h2{font-size:36px}.funnel-video-window{height:220px;border-radius:13px}.funnel-video-placeholder b{font-size:21px}
+.funnel-intro{padding:58px 18px 65px}.funnel-intro h2{font-size:37px;letter-spacing:-2px}.funnel-pillar-grid{grid-template-columns:1fr;gap:10px}.funnel-pillar{min-height:0;padding:21px}.funnel-feature-band{grid-template-columns:1fr;gap:25px;padding:55px 18px}.funnel-feature-photo{height:220px}.funnel-feature-copy h2{font-size:34px}.funnel-how{padding:65px 18px}.funnel-network{grid-template-columns:1fr;padding:60px 18px;gap:35px}.funnel-network-art{min-height:270px;transform:scale(.88)}.funnel-network-copy h2{font-size:34px}
+.funnel-faq{grid-template-columns:1fr;padding:65px 18px;gap:25px}.funnel-faq-heading h2{font-size:37px}.funnel-risk{width:calc(100% - 36px);margin-bottom:45px;padding:17px;grid-template-columns:22px 1fr}.funnel-risk p{font-size:10px}.funnel-final{padding:65px 18px}.funnel-final h2{font-size:42px;letter-spacing:-2px}.funnel-footer{padding:28px 18px 100px}.funnel-footer-links{flex-wrap:wrap;gap:13px 18px}.funnel-footer-main{margin-bottom:18px}
+}
+@media(max-width:390px){.funnel-hero h1{font-size:39px}.funnel-hero-actions .funnel-cta{width:100%}.funnel-hero-actions .funnel-link{padding:8px 0}.funnel-video-window{height:190px}}
