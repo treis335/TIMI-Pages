@@ -1660,3 +1660,38 @@ input,select,textarea{font-size:16px}
 .timi-preview-opportunity>div span{padding:9px 7px;border-radius:7px;background:#1a2a3c;font-size:8px;color:#dce7f4}
 .timi-preview-opportunity>div b{display:block;color:#8fb7e7;font-size:9px;margin-bottom:4px}
 @media(max-width:600px){.timi-preview-opportunity{padding:13px}.timi-preview-opportunity>div{grid-template-columns:1fr}.timi-preview-opportunity>div span{font-size:9px}}
+
+
+/* TIMI Pages — one model, one simple flow */
+.single-preview,.single-public{min-height:100vh;background:#080d0c;color:#f2f6f3;padding:0 24px;font-family:'DM Sans',sans-serif}
+.single-preview>header,.single-public>header{height:76px;max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26352c}
+.single-brand{font:700 18px Manrope,sans-serif;letter-spacing:-.5px}.single-brand b{color:#a8f36b}
+.single-preview-link{display:flex;align-items:center;gap:8px;color:#a8f36b;font-size:13px;font-weight:700}
+.single-preview-intro{max-width:1080px;margin:65px auto 35px}
+.single-preview-intro>span{font-size:10px;letter-spacing:1.6px;color:#a8f36b;font-weight:700}
+.single-preview-intro h1{font:800 clamp(38px,6vw,62px)/1.08 Manrope;letter-spacing:-2.8px;margin:16px 0}
+.single-preview-intro h1 em{font-style:normal;color:#a8f36b}
+.single-preview-intro p{color:#9aa9a1;font-size:14px}
+.single-preview-grid{max-width:1080px;margin:0 auto 70px;display:grid;grid-template-columns:.8fr 1fr;gap:35px;align-items:start}
+.single-preview-form{display:grid;gap:16px;padding:24px;border:1px solid #26352c;border-radius:16px;background:#101814}
+.single-preview-form label{display:grid;gap:8px;color:#c4d1c7;font-size:12px;font-weight:600}
+.single-preview-form input,.single-preview-form textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #344238;background:#080d0c;color:#f2f6f3;font:inherit;resize:vertical}
+.single-preview-create,.single-public-cta{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 18px;border-radius:10px;background:#a8f36b;color:#10170e;font-weight:800;font-size:13px}
+.single-preview-card{background:#f4f7f2;color:#18241b;border-radius:18px;padding:38px;min-height:420px;box-shadow:0 25px 80px #0005}
+.single-preview-avatar,.single-public-avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#d6e8c9;color:#315b34;font:800 27px Manrope;margin-bottom:24px}
+.single-preview-card>span,.single-public-card>span{font-size:9px;letter-spacing:1.6px;color:#68815f;font-weight:800}
+.single-preview-card h2,.single-public-card h1{font:800 34px Manrope;letter-spacing:-1.5px;margin:10px 0}
+.single-preview-card h3{font-size:15px;color:#4e654e;margin:0 0 15px}
+.single-preview-card p,.single-public-bio{font-size:14px;line-height:1.8;color:#657166}
+.single-preview-divider{height:1px;background:#dce4d9;margin:27px 0}
+.single-preview-card>small{display:block;color:#6b806b;font-size:9px;letter-spacing:1.4px;margin-bottom:9px}
+.single-preview-card> b{display:block;font:700 18px Manrope}
+.single-preview-fake-button{margin-top:24px;background:#1a3b29;color:white;border-radius:9px;padding:14px;text-align:center;font-size:12px;font-weight:700}
+.single-preview-fake-button svg{vertical-align:middle;margin-left:8px}
+.single-preview>footer,.single-public>footer{max-width:1080px;margin:auto;padding:25px 0;border-top:1px solid #26352c;color:#829087;font-size:11px;text-align:center}
+.single-public-card{width:min(520px,100%);margin:65px auto 45px;padding:42px;background:#f4f7f2;color:#18241b;border-radius:18px}
+.single-public-avatar{overflow:hidden}.single-public-avatar img{width:100%;height:100%;object-fit:cover}
+.single-public-card>small{display:block;color:#7a897b;font-size:11px;margin-top:-3px}
+.single-public-bio{margin:20px 0 25px;white-space:pre-wrap}
+.single-public>footer a{color:#a8f36b;font-weight:700;margin-left:4px}
+@media(max-width:760px){.single-preview,.single-public{padding:0 16px}.single-preview-intro{margin-top:45px}.single-preview-grid{grid-template-columns:1fr;gap:18px}.single-preview-card{padding:27px;min-height:0}.single-public-card{margin:35px auto;padding:29px 24px}.single-preview>header,.single-public>header{height:66px}}
