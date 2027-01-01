@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowUpRight, ShieldAlert, ExternalLink, Info, Users, Coins,
 import "./projeto.css";
 
 const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
+// Substituir pelo ficheiro oficial quando as fotografias forem fornecidas.
+const PROJECT_HERO_IMAGE = "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1600&q=85";
 
 const equipment = [
   ["T3", "560", "13", "390", "16"],
@@ -87,12 +89,12 @@ export default function ProjetoPage() {
         <h1>Conhece o modelo.<br/><em>Analisa os números.</em></h1>
         <p>Uma explicação organizada do plano TIMI descrito no material que nos foi fornecido: equipamentos, rendimentos anunciados, comissões, progressão de equipa e benefícios.</p>
         <div className="project-hero-image">
-          <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1600&q=85" alt="Bicicleta em ambiente urbano" />
+          <img src={PROJECT_HERO_IMAGE} alt="Bicicleta em ambiente urbano" />
           <span>Mobilidade · Imagem ilustrativa, não representa um ativo TIMI verificado</span>
         </div>
       </section>
 
-      <section className="project-disclosure">
+      <nav className="project-quick-nav" aria-label="Atalhos do plano"><a href="#equipment">Equipamentos</a><a href="#commissions">Comissões</a><a href="#team">Equipa e prémios</a><a href="#risks">Riscos e dúvidas</a></nav>\n\n      <section className="project-overview"><div><span className="project-eyebrow">RESUMO RÁPIDO</span><h2>O que vais encontrar <em>nesta página.</em></h2><p>Primeiro percebe a estrutura. Depois consulta os valores e as condições detalhadas.</p></div><div className="project-overview-grid"><article><Bike/><b>Equipamentos</b><span>Montantes e rendimentos anunciados.</span></article><article><Coins/><b>Comissões</b><span>Convites diretos e segundo nível.</span></article><article><Users/><b>Equipa</b><span>Níveis, prémios e exemplos Elite.</span></article></div></section>\n\n      <section className="project-disclosure">
         <ShieldAlert size={25}/>
         <div><strong>Leitura importante antes de considerar qualquer participação</strong><p>Os valores abaixo são transcritos do material atribuído à TIMI. Não foram auditados nem comprovam pagamentos, receitas operacionais, solvabilidade ou capacidade de reembolso. As taxas anunciadas são muito elevadas. Não são rendimentos garantidos. Podes perder parte ou a totalidade do capital. Não invistas dinheiro de que precises e não recrutres outras pessoas sem lhes explicares estes riscos.</p></div>
       </section>
