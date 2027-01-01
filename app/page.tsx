@@ -1,88 +1,105 @@
 import Link from "next/link";
-import { ArrowUpRight, Play, ShieldAlert } from "lucide-react";
+import { ArrowUpRight, Bike, CarFront, Users, ShieldAlert } from "lucide-react";
 import "./timi-funnel.css";
 
 const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
 
-// Substituir pelas fotografias e pelo vídeo oficiais quando forem enviados.
+// Imagens temporárias. Substituir pelas fotografias oficiais TIMI.
 const MEDIA = {
-  hero: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=2000&q=90",
-  videoCover: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1600&q=85",
+  hero: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=2200&q=90",
+  bikes: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1200&q=85",
+  electric: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85",
 };
 
-function RegisterButton({ className = "" }: { className?: string }) {
+function JoinLink({ className = "" }: { className?: string }) {
   return (
-    <a className={`timi-register ${className}`} href={REGISTER_URL} target="_blank" rel="noreferrer">
-      Inscrever-me agora <ArrowUpRight size={19} />
+    <a className={`timi-v2-cta ${className}`} href={REGISTER_URL} target="_blank" rel="noreferrer">
+      Quero fazer parte <ArrowUpRight size={18} strokeWidth={2.2} />
     </a>
   );
 }
 
 export default function Home() {
   return (
-    <main className="timi-sales">
-      <header className="sales-header">
-        <Link href="/" className="sales-logo">TIMI<span>®</span></Link>
-        <RegisterButton className="sales-header-cta" />
+    <main className="timi-v2">
+      <header className="timi-v2-header">
+        <Link href="/" className="timi-v2-logo" aria-label="TIMI página inicial">TIMI<span>®</span></Link>
+        <JoinLink className="timi-v2-header-cta" />
       </header>
 
-      <section className="sales-hero">
-        <img className="sales-hero-image" src={MEDIA.hero} alt="Mobilidade urbana, imagem ilustrativa" />
-        <div className="sales-hero-overlay" />
-        <div className="sales-hero-content">
-          <span className="sales-eyebrow">TIMI · MOBILIDADE PARTILHADA</span>
-          <h1>O futuro da mobilidade<br /><em>também pode começar contigo.</em></h1>
-          <p>Descobre a TIMI e junta-te a uma nova visão da mobilidade partilhada.</p>
-          <RegisterButton />
-          <span className="sales-hero-note">O teu próximo passo começa aqui.</span>
+      <section className="timi-v2-hero">
+        <div className="timi-v2-hero-photo">
+          <img src={MEDIA.hero} alt="Mobilidade urbana, fotografia ilustrativa" />
+          <div className="timi-v2-photo-shade" />
+          <span className="timi-v2-photo-tag">MOBILIDADE PARTILHADA · IMAGEM ILUSTRATIVA</span>
         </div>
-        <span className="sales-image-caption">IMAGEM ILUSTRATIVA</span>
+        <div className="timi-v2-hero-copy">
+          <span className="timi-v2-kicker"><i /> UMA NOVA FORMA DE PARTICIPAR</span>
+          <h1>A mobilidade<br />está a mudar.<br /><em>Faz parte.</em></h1>
+          <p>Conhece a TIMI e participa num projeto ligado ao futuro da mobilidade partilhada.</p>
+          <JoinLink />
+          <div className="timi-v2-hero-foot"><span>Registo direto na plataforma TIMI</span><span className="timi-v2-line" /></div>
+        </div>
+        <div className="timi-v2-hero-index"><b>01</b><span>O FUTURO MOVE-SE</span></div>
       </section>
 
-      <section className="sales-intro">
-        <span className="sales-eyebrow">FAZ PARTE DA TIMI</span>
-        <h2>Uma oportunidade para<br /><em>participar e partilhar.</em></h2>
-        <p>A TIMI apresenta um projeto ligado à mobilidade partilhada e uma comunidade de participantes.</p>
-        <div className="sales-highlights">
-          <article><span>01</span><div><b>Mobilidade</b><p>Um projeto associado a bicicletas e veículos elétricos partilhados.</p></div></article>
-          <article><span>02</span><div><b>Participação</b><p>Possibilidade de conhecer as modalidades de participação disponibilizadas pela plataforma.</p></div></article>
-          <article><span>03</span><div><b>Comunidade</b><p>Uma rede onde podes partilhar a plataforma com outras pessoas.</p></div></article>
-        </div>
-        <RegisterButton />
-      </section>
-
-      <section className="sales-video">
-        <div className="sales-video-copy">
-          <span className="sales-eyebrow">CONHECE A TIMI</span>
-          <h2>Vê o projeto.<br /><em>Junta-te à comunidade.</em></h2>
-          <p>Em breve, poderás ver aqui o vídeo oficial de apresentação.</p>
-        </div>
-        <div className="sales-video-frame">
-          <img src={MEDIA.videoCover} alt="Mobilidade urbana, imagem ilustrativa" />
-          <div className="sales-video-overlay" />
-          <div className="sales-video-label"><span><Play size={16} /></span><b>Vídeo oficial TIMI</b><small>A adicionar</small></div>
-          <span className="sales-image-caption">IMAGEM ILUSTRATIVA</span>
+      <section className="timi-v2-intro">
+        <div className="timi-v2-intro-label"><span>01 / A VISÃO</span><i /></div>
+        <div className="timi-v2-intro-content">
+          <h2>Mais do que mobilidade.<br /><em>Uma oportunidade para fazer parte.</em></h2>
+          <p>A TIMI está ligada a soluções de mobilidade partilhada, aproximando pessoas de novas formas de utilização e participação.</p>
         </div>
       </section>
 
-      <section className="sales-final">
-        <span className="sales-eyebrow">O TEU PRÓXIMO PASSO</span>
-        <h2>Estás pronto para<br /><em>conhecer a TIMI?</em></h2>
-        <p>Cria a tua conta diretamente na plataforma TIMI.</p>
-        <RegisterButton />
-        <small>O registo é efetuado no site da plataforma TIMI.</small>
+      <section className="timi-v2-world">
+        <article className="timi-v2-world-card timi-v2-world-bike">
+          <img src={MEDIA.bikes} alt="Bicicleta, fotografia ilustrativa" />
+          <div className="timi-v2-world-overlay" />
+          <div className="timi-v2-world-copy"><span>01 — MOBILIDADE URBANA</span><h3>Uma cidade<br />em movimento.</h3><p>Bicicletas partilhadas e novas possibilidades de deslocação.</p></div>
+          <Bike className="timi-v2-world-icon" size={30} />
+        </article>
+        <article className="timi-v2-world-card timi-v2-world-electric">
+          <img src={MEDIA.electric} alt="Veículo de duas rodas, fotografia ilustrativa" />
+          <div className="timi-v2-world-overlay" />
+          <div className="timi-v2-world-copy"><span>02 — NOVAS SOLUÇÕES</span><h3>Mobilidade<br />mais flexível.</h3><p>Um projeto que também contempla veículos elétricos partilhados.</p></div>
+          <CarFront className="timi-v2-world-icon" size={30} />
+        </article>
       </section>
 
-      <footer className="sales-footer">
-        <div className="sales-footer-top">
-          <Link href="/" className="sales-logo">TIMI<span>®</span></Link>
-          <div><Link href="/termos">Termos</Link><Link href="/privacidade">Privacidade</Link><Link href="/projeto">Documentação</Link></div>
+      <section className="timi-v2-participate">
+        <div className="timi-v2-participate-mark"><Users size={27} /></div>
+        <div className="timi-v2-participate-copy">
+          <span>FAZ PARTE DA COMUNIDADE TIMI</span>
+          <h2>Descobre a plataforma.<br /><em>Começa a tua participação.</em></h2>
+          <p>Cria a tua conta diretamente na plataforma e consulta as modalidades de participação disponíveis.</p>
         </div>
-        <p><ShieldAlert size={14} /> A participação pode envolver risco financeiro. Rendimentos, quando apresentados pela plataforma, não são garantidos. Consulta e compreende os contratos e condições oficiais antes de tomares qualquer decisão.</p>
+        <JoinLink />
+      </section>
+
+      <section className="timi-v2-film">
+        <div className="timi-v2-film-heading"><span>03 / CONHECE A TIMI</span><h2>Vê o projeto<br /><em>em movimento.</em></h2></div>
+        <div className="timi-v2-film-placeholder">
+          <div className="timi-v2-film-grid" />
+          <div className="timi-v2-film-center"><span>TIMI</span><b>APRESENTAÇÃO OFICIAL</b><small>VÍDEO A ADICIONAR</small></div>
+          <span className="timi-v2-film-corner">FILME  /  001</span>
+        </div>
+      </section>
+
+      <section className="timi-v2-last">
+        <span>O PRÓXIMO PASSO É TEU</span>
+        <h2>Faz parte<br />do movimento.</h2>
+        <p>Inscreve-te na plataforma TIMI e dá o primeiro passo.</p>
+        <JoinLink />
+        <small>O botão abre diretamente a página de registo TIMI.</small>
+      </section>
+
+      <footer className="timi-v2-footer">
+        <div className="timi-v2-footer-top"><Link href="/" className="timi-v2-logo">TIMI<span>®</span></Link><nav><Link href="/projeto">Documentação</Link><Link href="/termos">Termos</Link><Link href="/privacidade">Privacidade</Link></nav></div>
+        <p><ShieldAlert size={14} /> A participação pode envolver risco financeiro. Rendimentos ou resultados apresentados pela plataforma não são garantidos. Consulta os documentos e as condições oficiais antes de tomares qualquer decisão.</p>
         <span>Apresentação independente · TIMI</span>
       </footer>
 
-      <div className="sales-mobile-cta"><RegisterButton /></div>
+      <div className="timi-v2-mobile-bar"><JoinLink /></div>
     </main>
   );
 }
