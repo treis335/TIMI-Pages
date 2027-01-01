@@ -1,5 +1,6 @@
-type AuthUser = { id: string; email?: string; email_confirmed_at?: string | null };
+import { randomUUID } from "node:crypto";
 
+type AuthUser = { id: string; user_metadata?: Record<string, unknown> };
 const PROFILE_SELECT = "id,order_id,slug,name,bio,whatsapp,city,photo_url,website_theme,website_layout,headline,about_title,about_text,cta_label,contact_text,active,expires_at,owner_user_id";
 
 function serviceConfig() {
@@ -13,12 +14,7 @@ async function rest(path: string, init: RequestInit = {}) {
   const { url, key } = serviceConfig();
   const response = await fetch(`${url}/rest/v1/${path}`, {
     ...init,
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-      ...(init.headers || {}),
-    },
+    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...(init.headers || {}) },
     cache: "no-store",
     signal: AbortSignal.timeout(8000),
   });
@@ -26,86 +22,45 @@ async function rest(path: string, init: RequestInit = {}) {
   return response.status === 204 ? [] : response.json();
 }
 
-export async function getOrClaimProfile(user: AuthUser) {
-  const email = user.email?.trim().toLowerCase();
-  if (!email || !user.email_confirmed_at) return null;
-
-  const ownedQuery = new URLSearchParams({
-    select: PROFILE_SELECT,
-    owner_user_id: `eq.${user.id}`,
-    limit: "1",
-  });
-  const owned = await rest(`timi_profiles?${ownedQuery}`) as Record<string, unknown>[];
-  if (owned[0]) return owned[0];
-
-  const claimQuery = new URLSearchParams({
-    select: `${PROFILE_SELECT},timi_orders!inner(email,status)`,
-    "timi_orders.email": `eq.${email}`,
-    "timi_orders.status": "eq.active",
-    active: "eq.true",
-    expires_at: `gt.${new Date().toISOString()}`,
-    limit: "2",
-  });
-  const candidates = await rest(`timi_profiles?${claimQuery}`) as Record<string, unknown>[];
-  if (candidates.length !== 1) return null;
-
-  const candidate = candidates[0];
-  const existingOwner = candidate.owner_user_id;
-  if (existingOwner && existingOwner !== user.id) return null;
-
-  if (!existingOwner) {
-    const updateQuery = new URLSearchParams({
-      id: `eq.${String(candidate.id)}`,
-      owner_user_id: "is.null",
-      select: PROFILE_SELECT,
-    });
-    const updated = await rest(`timi_profiles?${updateQuery}`, {
-      method: "PATCH",
-      headers: { Prefer: "return=representation" },
-      body: JSON.stringify({ owner_user_id: user.id }),
-    }) as Record<string, unknown>[];
-    if (updated[0]) return updated[0];
-
-    const retryQuery = new URLSearchParams({
-      select: PROFILE_SELECT,
-      id: `eq.${String(candidate.id)}`,
-      owner_user_id: `eq.${user.id}`,
-      limit: "1",
-    });
-    const retry = await rest(`timi_profiles?${retryQuery}`) as Record<string, unknown>[];
-    return retry[0] || null;
-  }
-
-  return candidate;
+function makeSlug(value: string) {
+  const base = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "pagina";
+  return `${base}-${randomUUID().replace(/-/g, "").slice(0, 8)}`;
 }
 
-export async function getReferralStats(orderId: string) {
-  const rewardQuery = new URLSearchParams({
-    select: "amount_cents,status,level",
-    referrer_order_id: `eq.${orderId}`,
-    limit: "500",
-  });
-  const rewards = await rest(`timi_referral_rewards?${rewardQuery}`) as { amount_cents: number; status: string; level: number }[];
+export async function getOrClaimProfile(user: AuthUser) {
+  const query = new URLSearchParams({ select: PROFILE_SELECT, owner_user_id: `eq.${user.id}`, limit: "1" });
+  const rows = await rest(`timi_profiles?${query}`) as Record<string, unknown>[];
+  return rows[0] || null;
+}
 
-  const referralQuery = new URLSearchParams({
-    select: "id,status",
-    referred_by_order_id: `eq.${orderId}`,
-    limit: "500",
-  });
-  const referrals = await rest(`timi_orders?${referralQuery}`) as { id: string; status: string }[];
+export async function ensureRepresentativeProfile(user: AuthUser, requestedName?: string) {
+  const existing = await getOrClaimProfile(user);
+  if (existing) return existing;
 
-  const sum = (status: string, level?: number) => rewards
-    .filter((reward) => reward.status === status && (level === undefined || reward.level === level))
-    .reduce((total, reward) => total + Number(reward.amount_cents || 0), 0);
-
-  return {
-    directReferrals: referrals.length,
-    pendingCents: sum("pending"),
-    availableCents: sum("available"),
-    paidCents: sum("paid"),
-    level1PendingCents: sum("pending", 1),
-    level1AvailableCents: sum("available", 1),
-    level2PendingCents: sum("pending", 2),
-    level2AvailableCents: sum("available", 2),
+  const metadataName = typeof user.user_metadata?.name === "string" ? user.user_metadata.name : "";
+  const name = (requestedName || metadataName || "A minha página").trim().slice(0, 80) || "A minha página";
+  const payload = {
+    order_id: null, owner_user_id: user.id, slug: makeSlug(name), name,
+    bio: "", whatsapp: "", city: null, photo_url: null, active: true,
+    expires_at: "2099-12-31T23:59:59.000Z",
+    website_theme: "signature", website_layout: "split",
+    headline: "APRESENTAÇÃO PESSOAL", about_title: "Um pouco sobre mim",
+    about_text: "Partilho aqui a minha apresentação e a melhor forma de entrares em contacto comigo.",
+    cta_label: "Fala comigo", contact_text: "Se quiseres saber mais, envia-me uma mensagem.",
   };
+
+  try {
+    const rows = await rest("timi_profiles?select=" + PROFILE_SELECT, {
+      method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(payload),
+    }) as Record<string, unknown>[];
+    if (rows[0]) return rows[0];
+  } catch {
+    const raced = await getOrClaimProfile(user);
+    if (raced) return raced;
+    throw new Error("Não foi possível criar a tua página. Tenta novamente.");
+  }
+  const raced = await getOrClaimProfile(user);
+  if (raced) return raced;
+  throw new Error("Não foi possível criar a tua página. Tenta novamente.");
 }

@@ -26,10 +26,10 @@ async function readLimited(request: Request, maxBytes: number) {
 }
 
 export async function POST(request: Request) {
-  if (process.env.TIMI_LEADS_ENABLED !== "true") return json({ error: "O formulário de contactos ainda não está disponível." }, 503);
+  if (process.env.TIMI_LEADS_ENABLED !== "true") return json({ error: "O formulário de contacto está temporariamente indisponível." }, 410);
   const base = process.env.TIMI_SUPABASE_URL?.replace(/\/$/, "");
   const key = process.env.TIMI_SUPABASE_SERVICE_ROLE_KEY;
-  const secret = process.env.TIMI_RATE_LIMIT_SECRET;
+  const secret = process.env.TIMI_RATE_LIMIT_SECRET || key;
   if (!base || !key || !secret || secret.length < 32) return json({ error: "O formulário ainda não está configurado." }, 503);
   if (request.headers.get("origin") !== new URL(request.url).origin) return json({ error: "Pedido não autorizado." }, 403);
   if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) return json({ error: "Formato inválido." }, 415);
