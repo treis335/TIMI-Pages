@@ -9,8 +9,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "TIMI — Descobre a oportunidade",
-  description: "Conhece a proposta TIMI, explora o projeto e consulta a informação antes de decidir.",
+  title: "TIMI — Mobilidade em movimento",
+  description: "Descobre a TIMI e o seu projeto de mobilidade partilhada. Vê a apresentação e conhece o projeto.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
