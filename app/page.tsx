@@ -102,10 +102,6 @@ export default function Home() {
       <footer className="timi-footer">
         <div className="timi-footer-top">
           <Link href="/" className="timi-logo">TIMI<span>®</span></Link>
-          <nav>
-            <Link href="/projeto">Sobre o projeto</Link>
-            <Link href="/informacao">Informação</Link>
-          </nav>
         </div>
         <p className="timi-footer-disclosure">Página de apresentação independente. Não é o site oficial da TIMI nem representa a empresa. Consulta sempre a informação e as condições oficiais antes de qualquer adesão.</p>
         <small>© {new Date().getFullYear()} · Apresentação da TIMI</small>
