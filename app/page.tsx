@@ -50,6 +50,10 @@ export default function Home() {
             allowFullScreen
           />
         </div>
+        <div className="timi-video-action">
+          <span>JÁ CONHECES O PROJETO?</span>
+          <JoinLink />
+        </div>
       </section>
 
       <section className="timi-how">
