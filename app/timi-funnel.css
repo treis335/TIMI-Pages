@@ -794,3 +794,102 @@
 @media(prefers-reduced-motion:reduce){
   .timi-testimonial-tile,.timi-testimonial-tile img,.timi-video-placeholder{transition:none!important}
 }
+
+
+/* Ajustes finais: rodape desktop, testemunhos compactos e hero mobile */
+@media(min-width:761px){
+  .timi-testimonials{
+    padding:82px 0 88px;
+  }
+  .timi-testimonials-heading{
+    margin-bottom:30px;
+  }
+  .timi-testimonial-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    max-width:980px;
+    margin:0 auto;
+  }
+  .timi-testimonial-tile{
+    grid-template-columns:118px minmax(0,1fr);
+    min-height:176px;
+    max-height:190px;
+  }
+  .timi-testimonial-tile .timi-testimonial-person{
+    min-height:176px;
+    max-height:190px;
+  }
+  .timi-testimonial-tile .timi-testimonial-person>div{
+    left:11px;
+    bottom:12px;
+  }
+  .timi-testimonial-tile .timi-testimonial-person strong{
+    font-size:12px;
+  }
+  .timi-testimonial-tile .timi-testimonial-person span{
+    font-size:9px;
+  }
+  .timi-testimonial-tile blockquote{
+    padding:18px 20px;
+    font-size:12px;
+    line-height:1.65;
+  }
+  .timi-testimonial-tile blockquote:before{
+    font-size:34px;
+    margin-bottom:5px;
+  }
+  .timi-footer{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    column-gap:48px;
+    row-gap:15px;
+    padding:34px 0 30px;
+  }
+  .timi-footer-top{
+    grid-column:1 / -1;
+    padding:0 0 22px;
+    border-bottom:1px solid #c2ff7230;
+  }
+  .timi-footer-top .timi-logo{
+    font-size:27px;
+  }
+  .timi-footer-disclosure{
+    max-width:760px;
+    margin:0!important;
+    color:#89988b;
+    font-size:10px!important;
+    line-height:1.8;
+  }
+  .timi-footer>small{
+    justify-self:end;
+    align-self:center;
+    color:#788679;
+    font-size:9px;
+    white-space:nowrap;
+  }
+}
+@media(max-width:760px){
+  .timi-hero{
+    min-height:min(760px,max(640px,calc(100svh - 70px)));
+  }
+  .timi-hero-content{
+    padding:245px 0 54px;
+  }
+  .timi-hero-image{
+    background-position:62% 20%;
+  }
+  .timi-hero:before{
+    background:
+      linear-gradient(180deg,#05080608 0%,#0508061c 25%,#0508069c 52%,#050806ed 76%,#050806 100%),
+      linear-gradient(90deg,#05080635 0%,transparent 85%);
+  }
+  .timi-hero h1{
+    margin-top:18px;
+    margin-bottom:15px;
+    font-size:clamp(43px,11vw,62px);
+  }
+  .timi-hero-note{
+    margin-top:15px!important;
+  }
+}
