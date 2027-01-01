@@ -85,6 +85,28 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="timi-testimonials" aria-labelledby="timi-testimonials-title">
+        <div className="timi-testimonials-heading">
+          <span>EXPERIÊNCIAS TIMI</span>
+          <h2>Histórias que dão <em>rosto</em> ao projeto.</h2>
+          <p>Conhece a experiência de quem já está a explorar este universo.</p>
+        </div>
+        <article className="timi-testimonial-card">
+          <div className="timi-testimonial-person">
+            <img src="/timi-testimonial.svg" alt="Retrato ilustrativo de uma pessoa" />
+            <div>
+              <strong>Nome a substituir</strong>
+              <span>Participante TIMI</span>
+            </div>
+          </div>
+          <div className="timi-testimonial-quote">
+            <span className="timi-quote-mark">“</span>
+            <blockquote>Estou a conhecer melhor o projeto e a descobrir como funciona. Gosto de poder explorar tudo ao meu ritmo.</blockquote>
+            <span className="timi-testimonial-placeholder">TESTEMUNHO DE EXEMPLO · SUBSTITUIR ANTES DE PUBLICAR</span>
+          </div>
+        </article>
+      </section>
+
       <section className="timi-final">
         <span>O PRÓXIMO PASSO É TEU</span>
         <h2>O futuro está em movimento.<br /><em>Vem descobri-lo.</em></h2>
