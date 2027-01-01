@@ -55,3 +55,42 @@
 .funnel-revenue-grid b{font:700 10px Manrope;color:#e5eee7}
 .funnel-revenue-grid small{font-size:9px;line-height:1.5;color:#91a096}
 @media(max-width:680px){.funnel-revenue-grid{grid-template-columns:1fr 1fr}.funnel-revenue-grid span{padding:10px}}
+
+
+/* Visual storytelling: video and project information */
+.funnel-bike{position:relative;overflow:hidden;border-radius:12px}
+.funnel-bike img{width:100%;height:100%;max-height:265px;object-fit:cover;opacity:.82;filter:saturate(.75)}
+.funnel-bike-overlay{position:absolute;left:18px;bottom:18px;color:#d6ffb5;font:800 10px Manrope;letter-spacing:1.4px;text-shadow:0 2px 12px #000}
+.funnel-bike-overlay span{display:block;margin-top:7px;color:#fff;font:500 12px 'DM Sans';letter-spacing:0}
+.funnel-video-section{width:min(1080px,calc(100% - 56px));margin:0 auto;padding:85px 0 35px;display:grid;grid-template-columns:.7fr 1.3fr;gap:55px;align-items:center}
+.funnel-video-copy h2,.funnel-image-story h2,.funnel-project-teaser h2{font:800 clamp(32px,3.8vw,46px)/1.12 Manrope;letter-spacing:-2px;margin:17px 0}
+.funnel-video-copy h2 em,.funnel-image-story h2 em{font-style:normal;color:var(--tf-green)}
+.funnel-video-copy p,.funnel-project-teaser p{color:var(--tf-muted);font-size:12px;line-height:1.8}
+.funnel-video-window{height:330px;position:relative;overflow:hidden;border:1px solid #ffffff24;border-radius:15px;background:#101914}
+.funnel-video-window>img,.funnel-image-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.funnel-video-shade{position:absolute;inset:0;background:linear-gradient(90deg,#050b09b8,#050b0950),linear-gradient(0deg,#050b09b0,transparent 70%)}
+.funnel-video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.funnel-video-placeholder>span{width:64px;height:64px;display:grid;place-items:center;border:1px solid #caff9c99;border-radius:50%;background:#b4f47720;color:var(--tf-green);box-shadow:0 0 45px #b4f47735}
+.funnel-video-placeholder b{font:700 16px Manrope}.funnel-video-placeholder small{color:#c0cdc4;font-size:10px}
+.funnel-video-corner{position:absolute;top:17px;left:18px;color:#e3f2e7;font-size:8px;font-weight:800;letter-spacing:1.4px}
+.funnel-image-story{width:min(1080px,calc(100% - 56px));margin:0 auto;padding:45px 0 85px}
+.funnel-image-story-heading{margin-bottom:25px}
+.funnel-image-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:14px;height:340px}
+.funnel-image-grid figure{position:relative;overflow:hidden;margin:0;border-radius:12px;background:#101914}
+.funnel-image-grid figure:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#050b09c9)}
+.funnel-image-grid figcaption{position:absolute;z-index:1;left:20px;bottom:17px;font:700 13px Manrope;color:#fff}
+.funnel-image-grid figure:first-child img{object-position:center 55%}
+.funnel-image-note{margin:12px 0 0;color:#77867b;font-size:9px}
+.funnel-project-teaser{width:min(1080px,calc(100% - 56px));margin:15px auto 80px;padding:35px 38px;display:flex;align-items:center;justify-content:space-between;gap:30px;border:1px solid #b4f47735;border-radius:14px;background:linear-gradient(110deg,#142219,#101713)}
+.funnel-project-teaser>div{max-width:620px}.funnel-project-teaser h2{font-size:30px;margin:12px 0}.funnel-project-teaser p{margin:0}
+@media(max-width:680px){
+.funnel-video-section{width:calc(100% - 36px);padding:65px 0 20px;grid-template-columns:1fr;gap:20px}
+.funnel-video-copy h2,.funnel-image-story h2{font-size:34px}
+.funnel-video-window{height:235px}
+.funnel-image-story{width:calc(100% - 36px);padding:35px 0 65px}
+.funnel-image-grid{height:auto;grid-template-columns:1fr 1fr;gap:9px}
+.funnel-image-grid figure{height:210px}
+.funnel-image-grid figcaption{left:11px;bottom:12px;font-size:10px}
+.funnel-project-teaser{width:calc(100% - 36px);margin:0 auto 60px;padding:24px;align-items:flex-start;flex-direction:column;gap:20px}
+.funnel-project-teaser h2{font-size:28px}
+}
