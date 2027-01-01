@@ -99,9 +99,9 @@ export default function Home() {
         <div className="funnel-feature-mark"><Wallet size={28} /></div>
         <div className="funnel-feature-copy">
           <span className="funnel-section-label">PARTICIPAÇÃO E POTENCIAL DE RENDIMENTO</span>
-          <h2>Faz o teu dinheiro participar numa atividade real.</h2>
-          <p>O modelo TIMI inclui modalidades de participação ligadas a equipamentos e receitas apresentadas na plataforma. É uma possibilidade de rendimento que deve ser avaliada com base nos resultados reais, nas condições contratuais e nos riscos envolvidos.</p>
-          <JoinButton className="funnel-cta-light">Consultar a plataforma TIMI</JoinButton>
+          <h2>Conhece as modalidades de participação associadas aos equipamentos.</h2>
+          <p>Na interface da plataforma surgem rubricas como rendimento diário, dividendos de equipamentos e benefícios de tarefas de equipa. A existência destas rubricas não garante pagamentos: os critérios, a origem das receitas, os valores e a elegibilidade têm de ser confirmados nos termos oficiais.</p>
+          <div className="funnel-revenue-grid"><span><b>Rendimento diário</b><small>Valores e condições a confirmar</small></span><span><b>Dividendos de equipamentos</b><small>Conforme regras do programa</small></span><span><b>Tarefas de equipa</b><small>Benefícios sujeitos a critérios</small></span><span><b>Recomendação</b><small>Incentivos segundo o plano oficial</small></span></div><JoinButton className="funnel-cta-light">Consultar a plataforma TIMI</JoinButton>
         </div>
         <div className="funnel-feature-aside"><ShieldCheck size={20} /><span>Sem promessas de ganhos. Consulta as condições oficiais e avalia os riscos antes de investir.</span></div>
       </section>
