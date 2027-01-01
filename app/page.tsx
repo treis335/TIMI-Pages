@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   ArrowRight, ArrowUpRight, Bike, Check, ChevronDown, CircleHelp,
-  Coins, ShieldCheck, Sparkles, Users, Wallet, Zap, Play, Image as ImageIcon
+  Coins, ShieldCheck, Sparkles, Users, Wallet, Zap, Play
 } from "lucide-react";
 import "./timi-funnel.css";
 
@@ -45,7 +45,7 @@ export default function Home() {
         <nav aria-label="Navegação principal">
           <a href="#oportunidade">A oportunidade</a>
           <a href="#como-funciona">Como funciona</a>
-          <a href="#perguntas">Perguntas frequentes</a>
+          <Link href="/projeto">O projeto</Link>
           <JoinButton className="funnel-nav-cta">Aderir à TIMI</JoinButton>
         </nav>
       </header>
