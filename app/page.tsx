@@ -38,7 +38,7 @@ export default function Home() {
             <div className="px-6 py-6">
               <p className="text-center text-[9px] font-bold tracking-[.18em] text-[#71816f]">O TEU REPRESENTANTE</p>
               <div className="mt-3 flex items-center justify-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-full bg-[#dcebd5] font-bold text-[#477441]">MC</div><div><b className="block text-sm">Mariana Costa</b><small className="text-xs text-[#778477]">Parceira TIMI · Exemplo ilustrativo</small></div></div>
-              <div className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#159b39] px-4 py-3 text-sm font-bold text-white"><MessageCircle size={16}/> Pedir informações</div>
+              <a href="https://timikfu.com/#/pages/login/registerView?code=da8l64" target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#159b39] px-4 py-3 text-sm font-bold text-white"><ArrowRight size={16}/> Quero aderir à TIMI</a>
             </div>
           </div>
           <p className="py-3 text-center text-[10px] tracking-[.14em] text-[#8d9b90]">UM MODELO · PERSONALIZADO COM OS TEUS DADOS</p>
