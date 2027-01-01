@@ -112,19 +112,29 @@ export default function Home() {
 
       <section className="timi-video-testimonials" aria-labelledby="timi-video-testimonials-title">
         <div className="timi-testimonials-heading">
-          <span>EM PRIMEIRA PESSOA</span>
-          <h2>Testemunhos em <em>vídeo.</em></h2>
-          <p>Em breve, três experiências partilhadas em vídeo.</p>
+          <span>CONHECE MELHOR A TIMI</span>
+          <h2 id="timi-video-testimonials-title">Vídeos para descobrir <em>o projeto.</em></h2>
+          <p>Conteúdos diferentes para ficares a conhecer várias dimensões da TIMI.</p>
         </div>
         <div className="timi-video-testimonial-grid">
-          {[1, 2, 3].map((number) => (
-            <div className="timi-video-placeholder" key={number}>
-              <div className={`timi-video-placeholder-art timi-video-placeholder-art-${number}`}>
-                <span className="timi-video-play"><Play size={24} fill="currentColor" /></span>
-                <span className="timi-video-number">VÍDEO 0{number}</span>
+          {[
+            { title: "Vídeo de negócio", id: "uumqD1TLe64" },
+            { title: "Conteúdo misto", id: "tL32K_bqeyU" },
+            { title: "Sorteio presencial", id: "AXi8ye9-iDQ" },
+          ].map((video) => (
+            <article className="timi-video-placeholder" key={video.id}>
+              <div className="timi-video-embed">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                  title={video.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
               </div>
-              <div className="timi-video-placeholder-caption"><strong>Testemunho em vídeo</strong><span>Link a adicionar</span></div>
-            </div>
+              <div className="timi-video-placeholder-caption"><strong>{video.title}</strong><span>Vídeo TIMI</span></div>
+            </article>
           ))}
         </div>
       </section>
