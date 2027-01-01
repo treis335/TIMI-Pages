@@ -26,6 +26,7 @@ async function getProfile(slug: string): Promise<Profile | null> {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const TIMI_REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
   const { slug } = await params;
   const profile = await getProfile(slug);
   return profile
@@ -53,7 +54,8 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
         <div className="timi-sales-public-logo">TIMI</div>
         <span className="timi-sales-public-kicker">MOBILIDADE · PARCERIA</span>
         <h1>Mobilidade elétrica.<br/><em>Uma nova oportunidade.</em></h1>
-        <p>Descobre os equipamentos TIMI, conhece o modelo de parceria e esclarece todas as tuas dúvidas com o teu representante.</p>
+        <p>Descobre os equipamentos TIMI, conhece o modelo de parceria e, se fizer sentido para ti, dá o próximo passo diretamente no registo oficial.</p>
+        <a className="timi-sales-register" href={TIMI_REGISTER_URL} target="_blank" rel="noreferrer">Quero aderir à TIMI <ArrowRight size={17}/></a>
         <div className="timi-sales-public-features">
           <div><Bike size={22}/><b>Bicicletas elétricas</b><span>Soluções de mobilidade</span></div>
           <div><Users size={22}/><b>Modelo de parceria</b><span>Informação e acompanhamento</span></div>
@@ -67,6 +69,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
           <div><small>O TEU REPRESENTANTE</small><h2>{profile.name}</h2>{profile.city && <span>{profile.city}</span>}</div>
           {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Falar comigo <ArrowRight size={16}/></a>}
         </div>
+        <a className="timi-sales-register timi-sales-register-bottom" href={TIMI_REGISTER_URL} target="_blank" rel="noreferrer">Fazer inscrição oficial na TIMI <ArrowRight size={17}/></a>
         <p className="timi-sales-public-disclaimer">A informação sobre preços, rendimentos, recompensas e condições depende da documentação oficial e das regras em vigor. Não existem rendimentos garantidos. Confirma sempre todos os detalhes antes de tomares uma decisão.</p>
       </section>
       <footer className="timi-sales-public-footer">Página criada com TIMI Pages · Ferramenta independente.</footer>
