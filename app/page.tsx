@@ -70,23 +70,17 @@ export default function Home() {
           <p>Uma forma simples de descobrires o que a TIMI tem para apresentar.</p>
         </div>
         <div className="timi-steps">
-          <article>
-            <span className="timi-step-icon"><Play size={23} /></span>
-            <small>01</small>
-            <h3>Vê a apresentação</h3>
-            <p>Conhece a ideia e percebe como funciona o conceito de mobilidade partilhada.</p>
+          <article className="timi-step-card">
+            <div className="timi-step-top"><span className="timi-step-icon"><Play size={22} /></span><span className="timi-step-number">01 <i>/ 03</i></span></div>
+            <div className="timi-step-copy"><h3>Vê a apresentação</h3><p>Conhece a ideia e percebe como funciona o conceito de mobilidade partilhada.</p></div>
           </article>
-          <article>
-            <span className="timi-step-icon"><Bike size={25} /></span>
-            <small>02</small>
-            <h3>Explora o projeto</h3>
-            <p>Descobre a proposta da TIMI, as bicicletas e a informação disponível na plataforma.</p>
+          <article className="timi-step-card">
+            <div className="timi-step-top"><span className="timi-step-icon"><Bike size={24} /></span><span className="timi-step-number">02 <i>/ 03</i></span></div>
+            <div className="timi-step-copy"><h3>Explora o projeto</h3><p>Descobre a proposta da TIMI, as bicicletas e a informação disponível na plataforma.</p></div>
           </article>
-          <article>
-            <span className="timi-step-icon"><ArrowUpRight size={25} /></span>
-            <small>03</small>
-            <h3>Conhece as condições</h3>
-            <p>Consulta as opções, os custos e as regras diretamente na plataforma TIMI.</p>
+          <article className="timi-step-card">
+            <div className="timi-step-top"><span className="timi-step-icon"><ArrowUpRight size={23} /></span><span className="timi-step-number">03 <i>/ 03</i></span></div>
+            <div className="timi-step-copy"><h3>Conhece as condições</h3><p>Consulta as opções, os custos e as regras diretamente na plataforma TIMI.</p></div>
           </article>
         </div>
       </section>
