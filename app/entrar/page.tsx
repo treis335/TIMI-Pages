@@ -15,7 +15,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       {status && messages[status] && <div className="account-alert">{messages[status]}</div>}
       <LoginForm defaultMode={defaultMode}/>
       <small>O número de telemóvel funciona apenas como nome de acesso. Não é verificado nem usado para confirmar a tua identidade. A recuperação é feita manualmente pela administração. Os contactos de suporte serão publicados antes da abertura comercial.</small>
-      <Link href="/demo" className="account-demo-link">Queres ver como fica? <span>Pré-visualiza a tua página.</span></Link>
+      <Link href="/preview" className="account-demo-link">Queres ver como fica? <span>Pré-visualiza a tua página.</span></Link>
     </section>
   </main>;
 }
