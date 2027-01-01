@@ -1,37 +1,43 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Check, Globe2, LayoutTemplate, Smartphone, UserRound, ChevronDown } from "lucide-react";
-
-const benefits = [
-  { icon: LayoutTemplate, title: "Um modelo simples", text: "Uma landing page pessoal, com apresentação, fotografia e formas de contacto." },
-  { icon: UserRound, title: "Tu controlas o conteúdo", text: "Edita a tua informação quando quiseres. A plataforma não valida nem certifica o que publicas." },
-  { icon: Smartphone, title: "Feita para qualquer ecrã", text: "Uma experiência responsiva em telemóveis, tablets e computadores." },
-  { icon: Globe2, title: "Um link para partilhar", text: "Partilha a tua página por WhatsApp, redes sociais, email ou QR Code." },
-];
-
-function Brand() {
-  return <a className="brand" href="#top" aria-label="TIMI Pages início"><span className="brand-mark">t<span>.</span></span><span>TIMI <b>Pages</b></span></a>;
-}
+import { ArrowRight, Check } from "lucide-react";
 
 export default function Home() {
-  return <main id="top">
-    <a className="skip-link" href="#conteudo">Saltar para conteúdo</a>
-    <nav className="nav wrap"><Brand/><div className="nav-links"><a href="#como-funciona">Como funciona</a><a href="#modelos">Modelos</a><a href="#duvidas">Ajuda</a></div><Link className="nav-login" href="/entrar">Entrar <ArrowRight size={14}/></Link><Link className="nav-cta" href="/demo">Ver os dois modelos <ArrowRight size={16}/></Link></nav>
-    <section className="hero wrap" id="conteudo">
-      <div className="hero-copy"><div className="eyebrow"><span className="pulse"/> A TUA PRESENÇA DIGITAL</div><h1>Cria a tua landing page.<br/><em>Num link que é só teu.</em></h1>
-        <p className="hero-text">A TIMI Pages é uma ferramenta independente para criares, personalizares e alojares uma landing page pessoal. Tu controlas os conteúdos; a plataforma disponibiliza a tecnologia.</p>
-        <div className="hero-actions"><Link className="button button-primary" href="/entrar?mode=register">Criar a minha conta <ArrowRight size={18}/></Link><Link className="text-link" href="/demo">Ver os dois modelos <ArrowRight size={15}/></Link></div>
-        <div className="hero-proof"><span><Check size={15}/> Sem SMS nem Google</span><span><Check size={15}/> Editável a qualquer momento</span><span><Check size={15}/> Adaptada a telemóvel</span></div><p className="hero-account-link">Já tens conta? <Link href="/entrar">Entrar na tua área <ArrowRight size={13}/></Link></p>
-      </div>
-      <div className="visual-stage" id="modelos" aria-label="Pré-visualização de landing page pessoal"><div className="orb orb-one"/><div className="orb orb-two"/><div className="browser-card"><div className="browser-top"><div className="dots"><i/><i/><i/></div><span>timi-pages.pt/p/o-teu-nome</span><span className="browser-lock">●</span></div><div className="profile-cover"><div className="cover-glow"/></div><div className="profile-content"><div className="avatar">A</div><div className="profile-tag">LANDING PAGE PESSOAL</div><h3>Olá, sou Alex.</h3><p>Bem-vindo à minha página.</p><div className="profile-divider"/><div className="profile-feature"><span className="feature-icon"><UserRound size={17}/></span><div><b>A minha apresentação</b><small>O que quero partilhar contigo</small></div><ArrowRight size={16}/></div><div className="profile-feature"><span className="feature-icon"><Globe2 size={17}/></span><div><b>Fala comigo</b><small>Contacto num só lugar</small></div><ArrowRight size={16}/></div><div className="profile-button">Entrar em contacto <ArrowRight size={15}/></div><small className="demo-note">MODELO DE DEMONSTRAÇÃO · DADOS DE EXEMPLO</small></div></div><div className="float-note"><span className="float-check"><Check size={15}/></span><div><b>O teu espaço online</b><small>Um endereço fácil de partilhar.</small></div></div><Link className="button button-primary model-button" href="/preview">Experimentar o modelo <ArrowRight size={17}/></Link></div>
-      <Link className="scroll-cue" href="#vantagens"><ArrowDown size={15}/> DESCOBRE COMO FUNCIONA</Link>
-    </section>
-    <section className="funnel-strip"><div className="wrap funnel-strip-inner"><span>1. CRIA A TUA CONTA</span><ArrowRight/><span>2. PERSONALIZA A PÁGINA</span><ArrowRight/><span>3. PUBLICA E PARTILHA</span></div></section>
-    <section className="section wrap" id="vantagens"><div className="section-heading"><div className="eyebrow">A FERRAMENTA, SEM COMPLICAÇÕES</div><h2>Uma página simples.<br/><em>Com a tua identidade.</em></h2><p>Sem construtores complexos, sem configurações técnicas e sem depender de terceiros para alterar os teus conteúdos.</p></div><div className="benefit-grid">{benefits.map(({icon:Icon,title,text})=><article className="benefit-card" key={title}><div className="icon-box"><Icon size={21}/></div><h3>{title}</h3><p>{text}</p></article>)}</div></section>
-    <section className="how-section" id="como-funciona"><div className="wrap how-layout"><div><div className="eyebrow">TRÊS PASSOS</div><h2>Da conta criada<br/><em>à página publicada.</em></h2><p className="muted">A TIMI Pages não aprova contas, não associa representantes e não valida os dados ou a atividade TIMI. É uma ferramenta externa para criares e gerires a tua página.</p><Link className="text-link" href="/demo">Ver os dois modelos <ArrowRight size={16}/></Link></div><div className="steps"><div className="step"><span className="step-number">01</span><div><h3>Cria a tua conta</h3><p>Entra com o número de telemóvel e uma palavra-passe.</p></div><Check className="step-check" size={18}/></div><div className="step"><span className="step-number">02</span><div><h3>Personaliza a página</h3><p>Adiciona o teu nome, apresentação, fotografia e contacto.</p></div><Check className="step-check" size={18}/></div><div className="step"><span className="step-number">03</span><div><h3>Publica e partilha</h3><p>Guarda as alterações e envia o teu link a quem quiseres.</p></div><Check className="step-check" size={18}/></div></div></div></section>
-    <section className="conditions-section wrap"><div className="conditions-copy"><div className="eyebrow">SERVIÇO INDEPENDENTE</div><h2>Uma ferramenta.<br/><em>Sem confusões.</em></h2><p>A TIMI Pages não é um canal oficial da TIMI e não valida a condição de representante, contactos, informações comerciais, elegibilidade ou resultados. Cada utilizador é responsável pelos conteúdos que publica e pelas autorizações necessárias.</p></div><div className="conditions-card"><div className="conditions-card-mark"><Check size={18}/></div><h3>O que a plataforma faz</h3><ul><li><Check size={16}/> Cria e aloja landing pages</li><li><Check size={16}/> Guarda os conteúdos da tua página</li><li><Check size={16}/> Formulário de contacto opcional, quando ativado</li><li><Check size={16}/> Disponibiliza um link público</li></ul><p>Não existe validação factual ou aprovação manual de representantes.</p><Link className="button button-primary button-wide" href="/entrar?mode=register">Criar conta <ArrowRight size={18}/></Link></div></section>
-    <section className="faq-section" id="duvidas"><div className="wrap faq-layout"><div><div className="eyebrow">AJUDA</div><h2>As respostas.<br/><em>Sem rodeios.</em></h2></div><div className="faq-list"><details><summary>Preciso de receber um SMS? <ChevronDown size={18}/></summary><p>Não. O número de telemóvel é usado apenas como nome de acesso. Não enviamos SMS nem códigos.</p></details><details><summary>A TIMI Pages valida os meus dados? <ChevronDown size={18}/></summary><p>Não. A plataforma não verifica identidade, condição de representante, informação comercial ou elegibilidade.</p></details><details><summary>Posso editar a minha página? <ChevronDown size={18}/></summary><p>Sim. Depois de entrares na tua conta, podes alterar os textos, fotografia e contactos.</p></details><details><summary>Quantos modelos existem? <ChevronDown size={18}/></summary><p>Existem apenas dois modelos no produto: a landing page institucional da TIMI Pages e a landing page pessoal para representantes TIMI.</p></details><details><summary>Esqueci-me da palavra-passe. E agora? <ChevronDown size={18}/></summary><p>A recuperação será tratada manualmente pela administração. Os contactos de suporte serão publicados antes da abertura comercial.</p></details></div></div></section>
-    <section className="last-cta"><div className="wrap last-cta-inner"><div><div className="eyebrow">COMEÇA AGORA</div><h2>A tua página.<br/><em>Ao teu ritmo.</em></h2><p>Cria a conta, personaliza o modelo e partilha o teu endereço.</p></div><div className="last-cta-actions"><Link className="button button-primary" href="/entrar?mode=register">Criar conta <ArrowRight size={18}/></Link><Link className="text-link" href="/demo">Ver os dois modelos</Link></div></div></section>
-    <footer className="footer"><div className="wrap footer-inner"><Brand/><span>Uma presença digital mais simples.</span><div className="footer-legal"><Link href="/privacidade">Privacidade</Link><Link href="/termos">Condições</Link></div><small>© {new Date().getFullYear()} TIMI Pages · Serviço independente.</small></div></footer>
-    <div className="mobile-sticky-cta"><Link href="/entrar?mode=register">Criar conta <ArrowRight size={17}/></Link></div>
-  </main>;
+  return (
+    <main className="min-h-screen bg-[#080d0c] text-[#f2f6f3]">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+        <Link href="/" className="text-xl font-semibold tracking-tight">TIMI <span className="text-[#a8f36b]">Pages</span></Link>
+        <Link href="/entrar" className="text-sm text-[#c4d1c7] hover:text-white">Entrar <ArrowRight className="ml-1 inline" size={14}/></Link>
+      </header>
+
+      <section className="mx-auto grid min-h-[78vh] w-full max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1fr_0.85fr]">
+        <div>
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#344238] px-3 py-2 text-xs tracking-wide text-[#a8f36b]"><span className="h-2 w-2 rounded-full bg-[#a8f36b]"/> UM MODELO. UM LINK. SIMPLES.</div>
+          <h1 className="max-w-2xl text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">A tua página TIMI.<br/><span className="text-[#a8f36b]">Pronta a partilhar.</span></h1>
+          <p className="mt-7 max-w-xl text-lg leading-8 text-[#aebbb2]">Cria uma página pessoal para te apresentares e partilhares os teus contactos. Nós tratamos da página e do alojamento.</p>
+          <div className="mt-9 flex flex-wrap items-center gap-5">
+            <Link href="/entrar?mode=register" className="inline-flex items-center gap-3 rounded-xl bg-[#a8f36b] px-6 py-4 font-semibold text-[#101710]">Criar a minha página <ArrowRight size={18}/></Link>
+            <Link href="/preview" className="text-sm text-[#c4d1c7] underline decoration-[#526356] underline-offset-4">Ver exemplo</Link>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#91a097]"><span><Check className="mr-2 inline text-[#a8f36b]" size={15}/>Um único modelo</span><span><Check className="mr-2 inline text-[#a8f36b]" size={15}/>Feito para telemóvel</span><span><Check className="mr-2 inline text-[#a8f36b]" size={15}/>Editável</span></div>
+        </div>
+
+        <div className="mx-auto w-full max-w-sm rounded-[2rem] border border-[#344238] bg-[#111a14] p-3 shadow-2xl shadow-black/40">
+          <div className="rounded-[1.5rem] bg-[#e9eee8] px-6 py-8 text-[#172019]">
+            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#cbd8c8] text-2xl font-semibold">A</div>
+            <p className="text-center text-[10px] font-semibold tracking-[0.2em] text-[#667568]">A MINHA PÁGINA</p>
+            <h2 className="mt-3 text-center text-3xl font-semibold">Olá, sou Alex.</h2>
+            <p className="mt-3 text-center text-sm leading-6 text-[#5b685d]">Este é o meu espaço para me apresentar e partilhar a minha atividade.</p>
+            <div className="mt-7 border-t border-[#d1d9d0] pt-5"><p className="text-xs font-semibold tracking-wide text-[#647166]">SOBRE MIM</p><p className="mt-2 text-sm leading-6 text-[#37443a]">Conhece um pouco mais sobre mim e entra em contacto.</p></div>
+            <div className="mt-6 rounded-xl bg-[#18251b] px-4 py-3 text-center text-sm font-semibold text-white">Entrar em contacto <ArrowRight className="ml-2 inline" size={15}/></div>
+          </div>
+          <p className="py-3 text-center text-[10px] tracking-[0.18em] text-[#8d9b90]">UM MODELO · A TUA INFORMAÇÃO</p>
+        </div>
+      </section>
+
+      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-[#26352c] px-6 py-6 text-xs text-[#829087]">
+        <span>© {new Date().getFullYear()} TIMI Pages · Serviço independente.</span>
+        <div className="flex gap-5"><Link href="/privacidade">Privacidade</Link><Link href="/termos">Condições</Link></div>
+      </footer>
+    </main>
+  );
 }
