@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Bike, MessageCircle, Users } from "lucide-react";
 
 export const dynamic = "force-dynamic";
+const TIMI_REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
+
 type Profile = {
   name: string; slug: string; headline: string | null; bio: string; whatsapp: string;
   city: string | null; photo_url: string | null; expires_at: string; active: boolean;
@@ -26,7 +28,6 @@ async function getProfile(slug: string): Promise<Profile | null> {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const TIMI_REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
   const { slug } = await params;
   const profile = await getProfile(slug);
   return profile
@@ -38,9 +39,9 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
   const { slug } = await params;
   const profile = await getProfile(slug);
   if (!profile) notFound();
-  const phone = profile.whatsapp.replace(/\D/g, "");
+  const phone = profile.whatsapp.replace(/\\D/g, "");
   const whatsappUrl = phone.length >= 8 ? `https://wa.me/${phone}` : null;
-  const initials = profile.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+  const initials = profile.name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   let photo: string | null = null;
   try {
     const parsed = profile.photo_url ? new URL(profile.photo_url) : null;
