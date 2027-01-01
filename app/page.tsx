@@ -7,7 +7,7 @@ const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64
 function JoinLink({ className = "" }: { className?: string }) {
   return (
     <a className={`timi-cta ${className}`} href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
-      Quero conhecer a TIMI <ArrowUpRight size={19} strokeWidth={2.3} />
+      Registar gratuitamente <ArrowUpRight size={19} strokeWidth={2.3} />
     </a>
   );
 }
@@ -30,7 +30,7 @@ export default function Home() {
             <JoinLink />
             <a className="timi-watch-link" href="#video"><Play size={16} fill="currentColor" /> Ver apresentação</a>
           </div>
-          <span className="timi-hero-note">Conhece o projeto. Explora a informação. Decide ao teu ritmo.</span>
+          <span className="timi-hero-note">Registo gratuito · Conhece o projeto e decide ao teu ritmo.</span>
         </div>
         <span className="timi-image-note">TIMI · MOBILIDADE PARTILHADA</span>
       </section>
@@ -49,7 +49,7 @@ export default function Home() {
         </div>
         <div className="timi-video-frame">
           <iframe
-            src="https://www.youtube-nocookie.com/embed/--sCm6fQ2_A"
+            src="https://www.youtube-nocookie.com/embed/--sCm6fQ2_A?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3"
             title="Vídeo de apresentação da TIMI"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -126,7 +126,7 @@ export default function Home() {
             <article className="timi-video-placeholder" key={video.id}>
               <div className="timi-video-embed">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
                   title={video.title}
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -143,9 +143,9 @@ export default function Home() {
       <section className="timi-final">
         <span>O PRÓXIMO PASSO É TEU</span>
         <h2>O futuro está em movimento.<br /><em>Vem descobri-lo.</em></h2>
-        <p>Entra na plataforma TIMI e conhece todos os detalhes do projeto.</p>
+        <p>O registo é gratuito. Entra na plataforma TIMI e conhece todos os detalhes do projeto.</p>
         <JoinLink />
-        <small>O registo é efetuado diretamente na plataforma TIMI.</small>
+        <small>Registo gratuito, diretamente na plataforma TIMI.</small>
       </section>
 
       <footer className="timi-footer">
