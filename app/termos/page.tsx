@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const sections = [
-  ["1. O serviço", "TIMI Pages é uma ferramenta independente para criar, personalizar, publicar e alojar landing pages. Disponibiliza dois modelos: a página institucional da própria plataforma e a página pessoal destinada a representantes TIMI."],
+  ["1. O serviço", "TIMI Pages é uma ferramenta independente para criar, personalizar, publicar e alojar landing pages. Disponibiliza um único modelo de página pessoal, com estrutura igual para todos e conteúdos editáveis pelo utilizador."],
   ["2. Independência e limites", "TIMI Pages não é o site oficial da TIMI, não atua em nome da TIMI e não valida identidades, condição de representante, elegibilidade, contactos, vendas, comissões, rendimentos ou qualquer atividade TIMI. A criação de uma conta ou publicação de uma página não constitui aprovação ou certificação por parte da TIMI."],
   ["3. Conta e acesso", "A conta é criada com nome, número de telemóvel e palavra-passe. O número é utilizado como identificador de acesso, não é verificado por SMS e não serve para confirmar identidade. Não existe envio de emails ou SMS pela plataforma. A recuperação de acesso será feita por processo manual de suporte, cujos contactos serão publicados antes do lançamento."],
   ["4. Conteúdos publicados", "O utilizador é responsável pela exatidão, legitimidade e atualização dos conteúdos que publica, bem como por obter as autorizações necessárias para utilizar fotografias, marcas, logótipos, textos e contactos. Não deve publicar informação enganosa, ilícita, confidencial ou pertencente a terceiros sem autorização."],
