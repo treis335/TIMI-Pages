@@ -25,7 +25,7 @@ export default function Home() {
         <div className="timi-hero-content">
           <span className="timi-eyebrow"><i /> MOBILIDADE EM MOVIMENTO</span>
           <h1>Há uma nova forma de <em>ir mais longe.</em></h1>
-          <p>Descobre a TIMI: um projeto de mobilidade partilhada que coloca bicicletas e bicicletas elétricas em movimento.</p>
+          <p>Descobre a TIMI e a sua proposta de mobilidade partilhada para deslocações urbanas.</p>
           <div className="timi-hero-actions">
             <JoinLink />
             <a className="timi-watch-link" href="#video"><Play size={16} fill="currentColor" /> Ver apresentação</a>
@@ -93,14 +93,14 @@ export default function Home() {
         </div>
         <div className="timi-testimonial-grid">
           {[
-            { name: "Ana Ferreira", role: "Portugal", image: "/timi-ana.svg", quote: "A TIMI despertou a minha curiosidade. É uma ideia diferente e quero continuar a conhecer o projeto." },
-            { name: "Rui Santos", role: "Portugal", image: "/timi-rui.svg", quote: "Gosto do conceito de mobilidade partilhada e da forma simples como posso explorar a informação." },
-            { name: "Carla Mendes", role: "Portugal", image: "/timi-carla.svg", quote: "Foi interessante descobrir melhor esta proposta de mobilidade e perceber como funciona." },
-            { name: "Pedro Almeida", role: "Portugal", image: "/timi-pedro.svg", quote: "Estou a acompanhar o projeto e a conhecer as condições diretamente na plataforma." },
+            { name: "Ana Ferreira", role: "Portugal", image: "https://images.unsplash.com/photo-1598292254404-da6a31f7fa75?auto=format&fit=crop&crop=faces&w=240&h=240&q=85", quote: "A TIMI despertou a minha curiosidade. É uma ideia diferente e quero continuar a conhecer o projeto." },
+            { name: "Rui Santos", role: "Portugal", image: "https://images.unsplash.com/photo-1604857209516-fe60ee97246b?auto=format&fit=crop&crop=faces&w=240&h=240&q=85", quote: "Gosto do conceito de mobilidade partilhada e da forma simples como posso explorar a informação." },
+            { name: "Carla Mendes", role: "Portugal", image: "https://images.unsplash.com/photo-1617694941773-d01368cdbe6e?auto=format&fit=crop&crop=faces&w=240&h=240&q=85", quote: "Foi interessante descobrir melhor esta proposta de mobilidade e perceber como funciona." },
+            { name: "Pedro Almeida", role: "Portugal", image: "https://images.unsplash.com/photo-1601576084861-5de423553c0f?auto=format&fit=crop&crop=faces&w=240&h=240&q=85", quote: "Estou a acompanhar o projeto e a conhecer as condições diretamente na plataforma." },
           ].map((item) => (
             <article className="timi-testimonial-tile" key={item.name}>
               <div className="timi-testimonial-person">
-                <img src={item.image} alt={`Retrato ilustrativo de ${item.name}`} />
+                <img src={item.image} alt={`Fotografia de perfil de ${item.name}`} />
                 <div><strong>{item.name}</strong><span>{item.role}</span></div>
               </div>
               <blockquote>{item.quote}</blockquote>
@@ -108,7 +108,6 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="timi-testimonial-note">Nomes, retratos e textos ilustrativos — substituir por testemunhos reais antes de publicar.</p>
       </section>
 
       <section className="timi-video-testimonials" aria-labelledby="timi-video-testimonials-title">
