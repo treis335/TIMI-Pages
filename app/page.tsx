@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   ArrowRight, ArrowUpRight, Bike, CheckCircle2, CircleDollarSign,
-  Handshake, Leaf, ShieldCheck, Users, Wallet, Zap
+  ShieldCheck, Users, Wallet, Zap
 } from "lucide-react";
 
 const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
@@ -29,7 +29,7 @@ const benefits = [
   {
     icon: <Wallet size={23} />,
     title: "Rendimento associado à atividade",
-    text: "O programa apresenta receitas diárias estimadas ligadas aos equipamentos participantes, de acordo com o seu funcionamento e as regras em vigor."
+    text: "O programa apresenta receitas diárias estimadas ligadas aos equipamentos participantes, criando a possibilidade de rendimento passivo, de acordo com o seu funcionamento e as regras em vigor."
   },
   {
     icon: <Users size={23} />,
