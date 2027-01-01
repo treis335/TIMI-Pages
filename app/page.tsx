@@ -1,103 +1,86 @@
 import Link from "next/link";
-import { ArrowUpRight, Bike, CarFront, House, Sparkles, ShieldAlert } from "lucide-react";
+import { ArrowUpRight, Bike, CircleDollarSign, Globe2, ShieldAlert } from "lucide-react";
 import "./timi-funnel.css";
 
 const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
 
-// Imagens temporárias. Substituir pelas fotografias oficiais TIMI.
-const MEDIA = {
-  hero: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=2200&q=90",
-  bikes: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1200&q=85",
-  electric: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85",
-};
-
 function JoinLink({ className = "" }: { className?: string }) {
   return (
-    <a className={`timi-v2-cta ${className}`} href={REGISTER_URL} target="_blank" rel="noreferrer">
-      Quero começar hoje <ArrowUpRight size={18} strokeWidth={2.2} />
+    <a className={`timi-cta ${className}`} href={REGISTER_URL} target="_blank" rel="noreferrer">
+      Quero fazer parte <ArrowUpRight size={19} strokeWidth={2.3} />
     </a>
   );
 }
 
 export default function Home() {
   return (
-    <main className="timi-v2">
-      <header className="timi-v2-header">
-        <Link href="/" className="timi-v2-logo" aria-label="TIMI página inicial">TIMI<span>®</span></Link>
-        <JoinLink className="timi-v2-header-cta" />
+    <main className="timi-page">
+      <header className="timi-header">
+        <Link href="/" className="timi-logo" aria-label="TIMI página inicial">TIMI<span>®</span></Link>
+        <JoinLink className="timi-header-cta" />
       </header>
 
-      <section className="timi-v2-hero timi-v2-hero-opportunity">
-        <div className="timi-v2-hero-photo">
-          <img src={MEDIA.hero} alt="Mobilidade urbana, fotografia ilustrativa" />
-          <div className="timi-v2-photo-shade" />
-          <span className="timi-v2-photo-tag">MOBILIDADE PARTILHADA · IMAGEM ILUSTRATIVA</span>
-        </div>
-        <div className="timi-v2-hero-copy">
-          <span className="timi-v2-kicker"><i /> UMA OPORTUNIDADE PARA TI</span>
-          <h1>Queres ganhar<br />um extra?<br /><em>Começa hoje.</em></h1>
-          <p>Descobre a oportunidade TIMI: desenvolve o teu próprio negócio, cria uma atividade que pode gerar rendimento extra e faz parte de um projeto de mobilidade em crescimento.</p>
+      <section className="timi-hero">
+        <div className="timi-hero-image" role="img" aria-label="Bicicleta numa cidade, imagem ilustrativa" />
+        <div className="timi-hero-content">
+          <span className="timi-eyebrow"><i /> UMA OPORTUNIDADE PARA FAZER PARTE</span>
+          <h1>E se o teu dinheiro pudesse pôr o mundo <em>em movimento?</em></h1>
+          <p>Junta-te à TIMI e participa num projeto internacional de bicicletas elétricas partilhadas.</p>
+          <p className="timi-hero-detail">As bicicletas são disponibilizadas para aluguer e podes participar nos rendimentos gerados, de acordo com as condições do programa.</p>
           <JoinLink />
-          <div className="timi-v2-hero-foot"><span>Registo direto · Entra e conhece a plataforma</span><span className="timi-v2-line" /></div>
+          <span className="timi-hero-note">Dá o primeiro passo. Descobre a oportunidade TIMI.</span>
         </div>
-        <div className="timi-v2-hero-index"><b>01</b><span>A TUA PRÓXIMA OPORTUNIDADE</span></div>
+        <span className="timi-image-note">MOBILIDADE ELÉTRICA · IMAGEM ILUSTRATIVA</span>
       </section>
 
-      <section className="timi-v2-opportunity-strip">
-        <div><Sparkles size={20} /><span><b>Rendimento extra</b><small>Explora uma nova fonte de rendimento.</small></span></div>
-        <div><House size={20} /><span><b>Possibilidade de trabalhar a partir de casa</b><small>Desenvolve a tua atividade com flexibilidade.</small></span></div>
-        <div><ArrowUpRight size={20} /><span><b>Negócio próprio</b><small>Constrói algo teu, ao teu ritmo.</small></span></div>
-      </section>
-
-      <section className="timi-v2-intro">
-        <div className="timi-v2-intro-label"><span>02 / A OPORTUNIDADE</span><i /></div>
-        <div className="timi-v2-intro-content">
-          <h2>Mais do que participar.<br /><em>É criar o teu próprio caminho.</em></h2>
-          <p>A TIMI junta um projeto de mobilidade partilhada a uma oportunidade para desenvolveres a tua própria atividade. Podes dar a conhecer a plataforma, construir a tua rede e procurar gerar rendimento extra.</p>
-          <JoinLink />
+      <section className="timi-how">
+        <div className="timi-section-heading">
+          <span>UMA IDEIA SIMPLES</span>
+          <h2>Faz parte do movimento.</h2>
+        </div>
+        <div className="timi-steps">
+          <article>
+            <span className="timi-step-icon"><CircleDollarSign size={25} /></span>
+            <small>01</small>
+            <h3>Participa no projeto</h3>
+            <p>Junta-te à iniciativa TIMI através do programa de participação.</p>
+          </article>
+          <article>
+            <span className="timi-step-icon"><Bike size={25} /></span>
+            <small>02</small>
+            <h3>Bicicletas em aluguer</h3>
+            <p>As bicicletas elétricas são disponibilizadas para utilização e aluguer.</p>
+          </article>
+          <article>
+            <span className="timi-step-icon"><Globe2 size={25} /></span>
+            <small>03</small>
+            <h3>Participa nos rendimentos</h3>
+            <p>Podes receber uma parte dos rendimentos dos alugueres, segundo as regras do programa.</p>
+          </article>
         </div>
       </section>
 
-      <section className="timi-v2-world">
-        <article className="timi-v2-world-card timi-v2-world-bike">
-          <img src={MEDIA.bikes} alt="Bicicleta, fotografia ilustrativa" />
-          <div className="timi-v2-world-overlay" />
-          <div className="timi-v2-world-copy"><span>01 — MOBILIDADE URBANA</span><h3>Uma cidade<br />em movimento.</h3><p>Bicicletas partilhadas e novas possibilidades de deslocação.</p></div>
-          <Bike className="timi-v2-world-icon" size={30} />
-        </article>
-        <article className="timi-v2-world-card timi-v2-world-electric">
-          <img src={MEDIA.electric} alt="Veículo de duas rodas, fotografia ilustrativa" />
-          <div className="timi-v2-world-overlay" />
-          <div className="timi-v2-world-copy"><span>02 — NOVAS SOLUÇÕES</span><h3>Mobilidade<br />mais flexível.</h3><p>Um projeto que também contempla veículos elétricos partilhados.</p></div>
-          <CarFront className="timi-v2-world-icon" size={30} />
-        </article>
-      </section>
-
-      <section className="timi-v2-participate">
-        <div className="timi-v2-participate-mark"><Sparkles size={27} /></div>
-        <div className="timi-v2-participate-copy">
-          <span>A TUA OPORTUNIDADE COMEÇA COM UM PASSO</span>
-          <h2>Queres fazer mais<br /><em>com o teu tempo?</em></h2>
-          <p>Conhece a TIMI, cria a tua conta e descobre como podes desenvolver esta oportunidade de negócio.</p>
-        </div>
+      <section className="timi-final">
+        <span>O TEU PRÓXIMO PASSO COMEÇA AQUI</span>
+        <h2>Não fiques a ver o mundo passar.<br /><em>Faz parte do movimento.</em></h2>
+        <p>Cria a tua conta e descobre a oportunidade TIMI.</p>
         <JoinLink />
       </section>
 
-      <section className="timi-v2-last">
-        <span>ESTÁS À ESPERA DE QUÊ?</span>
-        <h2>O próximo passo<br />pode ser teu.</h2>
-        <p>Regista-te diretamente na TIMI e descobre a oportunidade por dentro.</p>
-        <JoinLink />
-        <small>O botão abre diretamente a página de registo TIMI.</small>
-      </section>
-
-      <footer className="timi-v2-footer">
-        <div className="timi-v2-footer-top"><Link href="/" className="timi-v2-logo">TIMI<span>®</span></Link><nav><Link href="/projeto">Documentação</Link><Link href="/termos">Termos</Link><Link href="/privacidade">Privacidade</Link></nav></div>
-        <p><ShieldAlert size={14} /> A participação pode envolver risco financeiro. A possibilidade de rendimento depende da atividade desenvolvida e das condições aplicáveis; não existem ganhos garantidos. Consulta a documentação e as condições oficiais antes de tomares qualquer decisão.</p>
-        <span>Apresentação independente · TIMI</span>
+      <footer className="timi-footer">
+        <div className="timi-footer-top">
+          <Link href="/" className="timi-logo">TIMI<span>®</span></Link>
+          <nav>
+            <Link href="/projeto">Documentação</Link>
+            <Link href="/termos">Termos</Link>
+            <Link href="/privacidade">Privacidade</Link>
+          </nav>
+        </div>
+        <p><ShieldAlert size={14} /> A participação pode envolver risco financeiro. Os rendimentos não são garantidos e dependem da atividade e das condições aplicáveis. Consulta a documentação e as condições oficiais antes de tomares uma decisão.</p>
+        <small>Apresentação independente · TIMI</small>
       </footer>
 
-      <div className="timi-v2-mobile-bar"><JoinLink /></div>
+      <div className="timi-mobile-cta"><JoinLink /></div>
     </main>
   );
 }
