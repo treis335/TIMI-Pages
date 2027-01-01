@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Bike, MessageCircle, Users } from "lucide-react";
 
 export default function PreviewClient() {
+  const TIMI_REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -43,7 +44,8 @@ export default function PreviewClient() {
               <div className="timi-sales-hero-copy">
                 <small>CONHECE A PROPOSTA TIMI</small>
                 <h2>Mobilidade elétrica.<br/><em>Uma nova oportunidade.</em></h2>
-                <p>Descobre os equipamentos TIMI, conhece o modelo de parceria e esclarece todas as tuas dúvidas com o teu representante.</p>
+                <p>Descobre os equipamentos TIMI, conhece o modelo de parceria e, se fizer sentido para ti, dá o próximo passo diretamente no registo oficial.</p>
+                <a className="timi-sales-register" href={TIMI_REGISTER_URL} target="_blank" rel="noreferrer">Quero aderir à TIMI <ArrowRight size={17}/></a>
               </div>
               <div className="timi-sales-feature-grid">
                 <div><Bike size={21}/><b>Bicicletas elétricas</b><span>Soluções de mobilidade</span></div>
@@ -58,6 +60,7 @@ export default function PreviewClient() {
                 <div><small>O TEU REPRESENTANTE</small><h3>{displayName}</h3>{city && <span>{city}</span>}</div>
                 {phone.length >= 8 && <a href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Falar comigo</a>}
               </section>
+              <a className="timi-sales-register timi-sales-register-bottom" href={TIMI_REGISTER_URL} target="_blank" rel="noreferrer">Fazer inscrição oficial na TIMI <ArrowRight size={17}/></a>
               <p className="timi-sales-disclaimer">A informação sobre preços, rendimentos, recompensas e condições depende da documentação oficial e das regras em vigor. Não existem rendimentos garantidos. Confirma sempre todos os detalhes antes de tomares uma decisão.</p>
             </div>
           </article>
