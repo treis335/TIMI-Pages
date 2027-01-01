@@ -1,182 +1,181 @@
+"use client";
+
 import Link from "next/link";
-import type { ReactNode } from "react";
 import {
-  ArrowRight, ArrowUpRight, Bike, CheckCircle2, CircleDollarSign,
-  ShieldCheck, Users, Wallet, Zap
+  ArrowRight, ArrowUpRight, Bike, Check, ChevronDown, CircleHelp,
+  Clock3, Coins, Gift, ShieldCheck, Sparkles, Users, Wallet, Zap
 } from "lucide-react";
+import "./timi-funnel.css";
 
 const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
 
-function JoinButton({ children, secondary = false }: { children: ReactNode; secondary?: boolean }) {
+function JoinButton({ children = "Quero conhecer a TIMI", className = "" }: { children?: React.ReactNode; className?: string }) {
   return (
-    <a
-      href={REGISTER_URL}
-      target="_blank"
-      rel="noreferrer"
-      className={secondary ? "timi-join timi-join-secondary" : "timi-join"}
-    >
+    <a className={`funnel-cta ${className}`} href={REGISTER_URL} target="_blank" rel="noreferrer">
       {children}<ArrowUpRight size={18} />
     </a>
   );
 }
 
-const benefits = [
-  {
-    icon: <Bike size={23} />,
-    title: "Participação em equipamentos",
-    text: "Conhece os equipamentos de mobilidade elétrica e as modalidades de participação disponibilizadas na plataforma TIMI."
-  },
-  {
-    icon: <Wallet size={23} />,
-    title: "Rendimento associado à atividade",
-    text: "O programa apresenta receitas diárias estimadas ligadas aos equipamentos participantes, criando a possibilidade de rendimento passivo, de acordo com o seu funcionamento e as regras em vigor."
-  },
-  {
-    icon: <Users size={23} />,
-    title: "Recomendações e equipa",
-    text: "Partilha a oportunidade, convida novos participantes e consulta as regras de comissões e incentivos da rede."
-  },
-  {
-    icon: <Zap size={23} />,
-    title: "Acompanhamento na plataforma",
-    text: "Consulta registos de equipamentos, atividade, receitas, equipa e movimentos diretamente na tua conta."
-  }
+const pillars = [
+  { icon: Bike, number: "01", title: "Mobilidade elétrica", text: "Uma área em transformação, com equipamentos e soluções de mobilidade que estão no centro da proposta TIMI." },
+  { icon: Coins, number: "02", title: "Participação e rendimento", text: "O programa apresenta modalidades de participação associadas a equipamentos e receitas. Consulta sempre os valores, prazos e condições em vigor." },
+  { icon: Users, number: "03", title: "Recomendação e equipa", text: "Partilha a oportunidade com outras pessoas. O plano prevê benefícios e comissões de recomendação, sujeitos às respetivas regras." }
+];
+
+const steps = [
+  ["Cria a tua conta", "Faz o registo na plataforma oficial TIMI através do convite."],
+  ["Conhece as modalidades", "Analisa os equipamentos, montantes, regras, custos e condições antes de escolher."],
+  ["Acompanha a tua atividade", "Consulta na plataforma os movimentos, resultados e informação da tua participação."]
+];
+
+const faqs = [
+  ["O que é a TIMI?", "A TIMI apresenta uma proposta ligada à mobilidade elétrica, com equipamentos e um programa de participação e recomendação. Consulta a informação oficial para conhecer a entidade responsável, os produtos e os termos aplicáveis."],
+  ["Como posso começar?", "O primeiro passo é criar uma conta através do registo oficial. Depois, consulta as modalidades disponíveis e toda a documentação antes de tomares qualquer decisão."],
+  ["É possível obter rendimento passivo?", "A plataforma apresenta receitas e benefícios associados à participação em equipamentos e ao programa de recomendação. Os resultados não são garantidos e dependem das condições, atividade, custos e regras em vigor."],
+  ["Tenho de investir logo após o registo?", "Não tomes qualquer decisão financeira sem primeiro conheceres as opções, os valores mínimos, os custos, os riscos e as condições de saída. O registo não deve ser confundido com uma decisão de investimento."],
+  ["Como funcionam as recomendações?", "O programa prevê comissões e incentivos por recomendação, de acordo com níveis e critérios definidos no plano oficial. Confirma os requisitos e a forma de cálculo na documentação atual."],
+  ["Onde consulto as condições oficiais?", "Na plataforma TIMI, antes de qualquer depósito ou aquisição. Confirma também a identidade da entidade contratante, os termos, as regras de levantamento e os riscos."]
 ];
 
 export default function Home() {
   return (
-    <main className="timi-site">
-      <header className="timi-header">
-        <Link href="/" className="timi-logo">TIMI<span>.</span></Link>
+    <main className="timi-funnel">
+      <header className="funnel-nav">
+        <Link href="/" className="funnel-brand">TIMI<span>®</span></Link>
         <nav aria-label="Navegação principal">
           <a href="#oportunidade">A oportunidade</a>
-          <a href="#funcionamento">Como funciona</a>
-          <JoinButton>Inscrever-me</JoinButton>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#perguntas">Perguntas frequentes</a>
+          <JoinButton className="funnel-nav-cta">Aderir à TIMI</JoinButton>
         </nav>
       </header>
 
-      <section className="timi-hero">
-        <div className="timi-hero-glow" />
-        <div className="timi-hero-copy">
-          <span className="timi-eyebrow"><span /> MOBILIDADE ELÉTRICA · OPORTUNIDADE TIMI</span>
-          <h1>Entra na nova mobilidade.<br /><em>Participa na oportunidade.</em></h1>
-          <p className="timi-hero-lead">
-            A TIMI combina equipamentos de mobilidade elétrica com um modelo de participação
-            que permite acompanhar receitas associadas aos equipamentos e benefícios por
-            recomendação, de acordo com as regras do programa.
-          </p>
-          <div className="timi-hero-actions">
-            <JoinButton>Quero fazer parte da TIMI</JoinButton>
-            <a className="timi-text-link" href="#oportunidade">Descobrir a oportunidade <ArrowRight size={17} /></a>
+      <section className="funnel-hero">
+        <div className="funnel-hero-grid">
+          <div className="funnel-hero-copy">
+            <div className="funnel-kicker"><span /> UMA NOVA FORMA DE PARTICIPAR</div>
+            <h1>A mobilidade está a mudar. <em>A tua próxima oportunidade também pode.</em></h1>
+            <p className="funnel-hero-lead">Descobre a proposta TIMI: mobilidade elétrica, participação em equipamentos e um programa de recomendação — reunidos numa única plataforma.</p>
+            <div className="funnel-hero-actions">
+              <JoinButton>Quero descobrir a TIMI</JoinButton>
+              <a className="funnel-link" href="#oportunidade">Explorar a oportunidade <ArrowRight size={17} /></a>
+            </div>
+            <div className="funnel-points">
+              <span><Check size={15} /> Conhece o modelo</span>
+              <span><Check size={15} /> Analisa as condições</span>
+              <span><Check size={15} /> Decide com informação</span>
+            </div>
           </div>
-          <div className="timi-proofline">
-            <span><CheckCircle2 size={16} /> Equipamentos e atividade</span>
-            <span><CheckCircle2 size={16} /> Programa de recomendações</span>
-            <span><CheckCircle2 size={16} /> Acompanhamento na plataforma</span>
-          </div>
-        </div>
-
-        <div className="timi-hero-art" aria-label="Mobilidade elétrica TIMI">
-          <div className="timi-art-orbit orbit-one" />
-          <div className="timi-art-orbit orbit-two" />
-          <div className="timi-art-label"><span className="timi-live-dot" /> A MOBILIDADE ESTÁ A MUDAR</div>
-          <div className="timi-bike-visual">
-            <Bike size={210} strokeWidth={1} />
-            <span>MOVE WITH TIMI</span>
-          </div>
-          <div className="timi-art-bottom">
-            <div><small>UM MODELO</small><b>Mobilidade + participação</b></div>
-            <Zap size={24} />
+          <div className="funnel-hero-visual">
+            <div className="funnel-visual-glow" />
+            <div className="funnel-visual-ring ring-a" />
+            <div className="funnel-visual-ring ring-b" />
+            <div className="funnel-visual-card">
+              <div className="funnel-visual-top"><span>THE NEXT MOVE</span><span className="funnel-live"><i /> TIMI</span></div>
+              <div className="funnel-bike"><Bike size={190} strokeWidth={1.05} /></div>
+              <div className="funnel-visual-caption"><div><small>UM ECOSSISTEMA</small><b>Mobilidade. Participação. Comunidade.</b></div><Zap size={25} /></div>
+            </div>
+            <div className="funnel-float-card"><Sparkles size={17} /><span><b>Uma oportunidade para explorar</b><small>Conhece primeiro. Decide depois.</small></span></div>
           </div>
         </div>
+        <a href="#oportunidade" className="funnel-scroll">DESCOBRE A PROPOSTA <span>↓</span></a>
       </section>
 
-      <section className="timi-statement">
-        <p>Não se trata apenas de acompanhar uma nova forma de mobilidade.</p>
-        <h2>É também uma oportunidade para <em>participares no seu crescimento.</em></h2>
-      </section>
-
-      <section id="oportunidade" className="timi-section">
-        <div className="timi-section-heading">
-          <span className="timi-eyebrow">A OPORTUNIDADE TIMI</span>
-          <h2>Várias formas de participar.<br /><em>Uma só plataforma.</em></h2>
-          <p>Descobre os principais elementos do modelo TIMI e percebe como se relacionam antes de tomares uma decisão.</p>
-        </div>
-        <div className="timi-benefit-grid">
-          {benefits.map((benefit, index) => (
-            <article className="timi-benefit-card" key={benefit.title}>
-              <div className="timi-benefit-icon">{benefit.icon}</div>
-              <small>0{index + 1}</small>
-              <h3>{benefit.title}</h3>
-              <p>{benefit.text}</p>
+      <section className="funnel-intro" id="oportunidade">
+        <div className="funnel-section-label">PORQUÊ CONHECER A TIMI?</div>
+        <h2>Mais do que mobilidade.<br /><em>Uma oportunidade de participação.</em></h2>
+        <p>A proposta TIMI combina uma área de atividade concreta com mecanismos de participação e recomendação. Percebe cada componente e avalia se faz sentido para os teus objetivos.</p>
+        <div className="funnel-pillar-grid">
+          {pillars.map(({ icon: Icon, number, title, text }) => (
+            <article className="funnel-pillar" key={number}>
+              <div className="funnel-pillar-top"><span className="funnel-icon"><Icon size={22} /></span><small>{number}</small></div>
+              <h3>{title}</h3><p>{text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="timi-opportunity-band">
-        <div className="timi-band-icon"><CircleDollarSign size={28} /></div>
-        <div>
-          <span className="timi-eyebrow">RENDIMENTO E PARTICIPAÇÃO</span>
-          <h2>Uma possibilidade de rendimento que pode continuar ao longo do tempo.</h2>
-          <p>
-            A plataforma apresenta receitas diárias estimadas e registos de rendimento
-            associados aos equipamentos participantes. A atividade, os valores efetivos,
-            os períodos de funcionamento, os encargos e as condições de levantamento
-            dependem sempre das regras e dos resultados reais do programa.
-          </p>
+      <section className="funnel-feature-band">
+        <div className="funnel-feature-mark"><Wallet size={28} /></div>
+        <div className="funnel-feature-copy">
+          <span className="funnel-section-label">PARTICIPAÇÃO E POTENCIAL DE RENDIMENTO</span>
+          <h2>Faz o teu dinheiro participar numa atividade real.</h2>
+          <p>O modelo TIMI inclui modalidades de participação ligadas a equipamentos e receitas apresentadas na plataforma. É uma possibilidade de rendimento que deve ser avaliada com base nos resultados reais, nas condições contratuais e nos riscos envolvidos.</p>
+          <JoinButton className="funnel-cta-light">Consultar a plataforma TIMI</JoinButton>
         </div>
-        <div className="timi-band-note">
-          <ShieldCheck size={20} />
-          <span>Consulta as condições atuais antes de investir. Os rendimentos não são garantidos.</span>
+        <div className="funnel-feature-aside"><ShieldCheck size={20} /><span>Sem promessas de ganhos. Consulta as condições oficiais e avalia os riscos antes de investir.</span></div>
+      </section>
+
+      <section className="funnel-network">
+        <div className="funnel-network-art">
+          <div className="funnel-network-orbit" />
+          <div className="funnel-network-center"><Users size={30} /><b>A tua rede</b><small>PARTILHA A OPORTUNIDADE</small></div>
+          <div className="funnel-network-node node-one"><span>01</span><b>Recomenda</b></div>
+          <div className="funnel-network-node node-two"><span>02</span><b>Desenvolve</b></div>
+          <div className="funnel-network-node node-three"><span>03</span><b>Acompanha</b></div>
+        </div>
+        <div className="funnel-network-copy">
+          <span className="funnel-section-label">CRESCE ATRAVÉS DA RECOMENDAÇÃO</span>
+          <h2>Não precisas de guardar a oportunidade só para ti.</h2>
+          <p>A TIMI disponibiliza um programa de recomendação com incentivos e comissões associados à atividade da rede. Os critérios, níveis, percentagens e condições de pagamento são os definidos no plano oficial em vigor.</p>
+          <JoinButton>Quero conhecer o programa</JoinButton>
         </div>
       </section>
 
-      <section id="funcionamento" className="timi-section timi-how">
-        <div className="timi-section-heading">
-          <span className="timi-eyebrow">COMEÇA COM INFORMAÇÃO</span>
-          <h2>Como entrar na TIMI.</h2>
-          <p>O percurso começa no registo oficial. A partir daí, consulta as opções disponíveis e decide como pretendes participar.</p>
+      <section className="funnel-how" id="como-funciona">
+        <div className="funnel-how-heading">
+          <span className="funnel-section-label">SIMPLES PARA COMEÇAR</span>
+          <h2>O teu primeiro passo<br /><em>é conhecer.</em></h2>
+          <p>Não avances às cegas. Segue estes passos e toma uma decisão informada.</p>
         </div>
-        <div className="timi-steps">
-          <article><b>01</b><div><h3>Faz o registo</h3><p>Cria a tua conta através da plataforma oficial TIMI.</p></div></article>
-          <article><b>02</b><div><h3>Conhece as opções</h3><p>Consulta equipamentos, valores, regras de participação e condições aplicáveis.</p></div></article>
-          <article><b>03</b><div><h3>Acompanha a atividade</h3><p>Usa a plataforma para consultar os registos, os resultados e a tua rede de recomendações.</p></div></article>
-        </div>
-      </section>
-
-      <section className="timi-network">
-        <div className="timi-network-visual">
-          <div className="network-node node-main"><Users size={25} /><b>A tua rede</b></div>
-          <div className="network-line line-a" /><div className="network-line line-b" />
-          <div className="network-node node-left"><span>01</span><b>Convite</b></div>
-          <div className="network-node node-right"><span>02</span><b>Equipa</b></div>
-        </div>
-        <div className="timi-network-copy">
-          <span className="timi-eyebrow">CRESCE EM COMUNIDADE</span>
-          <h2>Partilha a oportunidade.<br /><em>Constrói a tua rede.</em></h2>
-          <p>O programa inclui incentivos e comissões de recomendação em vários níveis. A elegibilidade, os níveis, os cálculos e os pagamentos seguem exclusivamente o plano de compensação oficial em vigor.</p>
-          <a href="#inscricao" className="timi-text-link">Quero conhecer o programa <ArrowRight size={17} /></a>
+        <div className="funnel-steps">
+          {steps.map(([title, text], index) => (
+            <article className="funnel-step" key={title}>
+              <span className="funnel-step-number">0{index + 1}</span>
+              <div><h3>{title}</h3><p>{text}</p></div>
+              {index === 0 ? <ArrowUpRight size={20} /> : <Check size={19} />}
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="timi-final-cta" id="inscricao">
-        <div className="timi-final-glow" />
-        <span className="timi-eyebrow">O PRÓXIMO PASSO É TEU</span>
-        <h2>Descobre o que a TIMI<br /><em>pode representar para ti.</em></h2>
-        <p>Faz o teu registo oficial, consulta toda a informação disponível e avalia a oportunidade com clareza.</p>
-        <JoinButton>Inscrição oficial TIMI</JoinButton>
-        <small>O registo é feito diretamente na plataforma oficial.</small>
+      <section className="funnel-objections">
+        <div><CircleHelp size={25} /><span className="funnel-section-label">ANTES DE DECIDIR</span></div>
+        <h2>Uma boa oportunidade começa com <em>boas perguntas.</em></h2>
+        <p>Confirma quem é a entidade responsável, como funciona a participação, de onde vêm as receitas, que custos existem, como são feitos os levantamentos e o que acontece em diferentes cenários.</p>
+        <div className="funnel-checklist">
+          <span><Check size={16} /> Identidade e documentação da entidade</span>
+          <span><Check size={16} /> Regras, custos e prazos</span>
+          <span><Check size={16} /> Riscos e condições de levantamento</span>
+        </div>
       </section>
 
-      <footer className="timi-footer">
-        <Link href="/" className="timi-logo">TIMI<span>.</span></Link>
-        <span>Apresentação independente da oportunidade TIMI.</span>
-        <div><Link href="/termos">Termos e condições</Link><Link href="/privacidade">Privacidade</Link></div>
+      <section className="funnel-faq" id="perguntas">
+        <div className="funnel-faq-heading"><span className="funnel-section-label">TENS DÚVIDAS?</span><h2>Respostas antes<br /><em>de avançares.</em></h2><p>Informação clara para avaliares a proposta com calma.</p></div>
+        <div className="funnel-faq-list">
+          {faqs.map(([question, answer]) => (
+            <details key={question}><summary>{question}<ChevronDown size={18} /></summary><p>{answer}</p></details>
+          ))}
+        </div>
+      </section>
+
+      <section className="funnel-final">
+        <div className="funnel-final-glow" />
+        <span className="funnel-section-label">A TUA PRÓXIMA ETAPA</span>
+        <h2>Descobre a TIMI.<br /><em>Avalia a oportunidade.</em></h2>
+        <p>Cria a tua conta na plataforma oficial, consulta as modalidades disponíveis e decide com toda a informação.</p>
+        <JoinButton>Quero inscrever-me na TIMI</JoinButton>
+        <small><ShieldCheck size={14} /> Registo efetuado diretamente na plataforma oficial TIMI.</small>
+      </section>
+
+      <footer className="funnel-footer">
+        <div className="funnel-footer-main"><Link href="/" className="funnel-brand">TIMI<span>®</span></Link><p>Mobilidade, participação e comunidade.</p></div>
+        <div className="funnel-footer-links"><Link href="/termos">Termos e condições</Link><Link href="/privacidade">Privacidade</Link><a href={REGISTER_URL} target="_blank" rel="noreferrer">Plataforma oficial</a></div>
+        <div className="funnel-disclaimer">A participação pode envolver risco de perda de capital. Qualquer rendimento é variável e não garantido. As receitas e estimativas apresentadas pela plataforma não constituem promessa de retorno. Confirma a entidade responsável, a documentação contratual, os custos, os riscos, as regras de funcionamento e as condições de levantamento antes de efetuares qualquer investimento. Esta página é uma apresentação independente e não constitui aconselhamento financeiro.</div>
       </footer>
-      <div className="timi-legal-note">
-        A participação envolve risco financeiro. Receitas apresentadas na plataforma podem ser estimativas e não constituem promessa ou garantia de rendimento. Os resultados podem variar e dependem, entre outros fatores, da atividade dos equipamentos, das regras do programa, de custos, taxas e condições de levantamento. Antes de investir, confirma a identidade da entidade responsável, a documentação contratual, os riscos e todas as condições oficiais. Esta página é informativa e não constitui aconselhamento financeiro.
-      </div>
+
+      <div className="funnel-mobile-cta"><JoinButton>Inscrever-me na TIMI</JoinButton></div>
     </main>
   );
 }
