@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import "../projeto/projeto.css";
 
 export const metadata = {
   title: "Informação legal | Página independente sobre a TIMI",
