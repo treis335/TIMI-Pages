@@ -1,138 +1,52 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-.timi-funnel{--tf-bg:#080d0c;--tf-panel:#101816;--tf-panel2:#14201a;--tf-text:#f2f6f3;--tf-muted:#a1afa5;--tf-green:#b4f477;--tf-line:rgba(222,245,230,.12);min-height:100vh;overflow:hidden;background:var(--tf-bg);color:var(--tf-text);font-family:'DM Sans',sans-serif}
-.timi-funnel *{box-sizing:border-box}.timi-funnel a{color:inherit;text-decoration:none}.timi-funnel h1,.timi-funnel h2,.timi-funnel h3,.timi-funnel p{margin-top:0}
-.funnel-nav{height:82px;width:min(1180px,calc(100% - 56px));margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--tf-line);position:relative;z-index:5}
-.funnel-brand{font:800 25px Manrope,sans-serif;letter-spacing:-1.5px}.funnel-brand span{color:var(--tf-green);font-size:11px;vertical-align:top;margin-left:3px}
-.funnel-nav nav{display:flex;align-items:center;gap:30px;color:#bdc9c0;font-size:12px}.funnel-nav nav>a:not(.funnel-cta):hover,.funnel-link:hover{color:var(--tf-green)}
-.funnel-cta{min-height:54px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:9px;background:var(--tf-green);color:#10170e!important;font-size:13px;font-weight:800;box-shadow:0 12px 35px #b4f47720;transition:transform .2s,background .2s;white-space:nowrap}
-.funnel-cta:hover{transform:translateY(-2px);background:#ceffa0}.funnel-nav .funnel-cta{min-height:43px;padding:0 16px;font-size:11px}
-.funnel-hero{position:relative;width:min(1180px,calc(100% - 56px));min-height:690px;margin:auto;padding:80px 0 90px}
-.funnel-hero-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:65px;min-height:500px}
-.funnel-kicker,.funnel-section-label{display:flex;align-items:center;gap:9px;color:var(--tf-green);font-size:10px;font-weight:800;letter-spacing:1.7px}
-.funnel-kicker>span{width:7px;height:7px;border-radius:50%;background:var(--tf-green);box-shadow:0 0 14px var(--tf-green)}
-.funnel-hero h1{max-width:680px;margin:27px 0 23px;font:800 clamp(47px,5.5vw,73px)/1.045 Manrope,sans-serif;letter-spacing:-4.6px}
-.funnel-hero h1 em,.funnel-intro h2 em,.funnel-feature-copy h2 em,.funnel-network-copy h2 em,.funnel-how h2 em,.funnel-objections h2 em,.funnel-faq h2 em,.funnel-final h2 em{font-style:normal;color:var(--tf-green)}
-.funnel-hero-lead{max-width:570px;color:#b1beb5;font-size:16px;line-height:1.85}
-.funnel-hero-actions{display:flex;align-items:center;gap:25px;margin-top:31px}.funnel-link{display:inline-flex;align-items:center;gap:8px;color:#d4ded7;font-size:12px;font-weight:700}
-.funnel-points{display:flex;flex-wrap:wrap;gap:18px;margin-top:37px;color:#aab8af;font-size:10px}.funnel-points span{display:flex;align-items:center;gap:6px}.funnel-points svg{color:var(--tf-green)}
-.funnel-hero-visual{height:500px;position:relative;display:grid;place-items:center}.funnel-visual-glow{position:absolute;width:380px;height:380px;border-radius:50%;background:#a7ee6c1a;filter:blur(75px)}
-.funnel-visual-ring{position:absolute;border:1px solid #b4f4771b;border-radius:50%}.ring-a{width:440px;height:440px}.ring-b{width:530px;height:530px;border-color:#b4f4770c}
-.funnel-visual-card{position:relative;z-index:1;width:min(430px,90%);min-height:385px;padding:23px;border:1px solid #ffffff20;border-radius:19px;background:linear-gradient(145deg,#17251c,#0d1511 75%);box-shadow:0 35px 100px #0009;transform:rotate(1.5deg)}
-.funnel-visual-top{display:flex;justify-content:space-between;color:#91a398;font-size:9px;font-weight:800;letter-spacing:1.3px}.funnel-live{display:flex;align-items:center;gap:7px;color:var(--tf-green)}.funnel-live i{width:6px;height:6px;border-radius:50%;background:var(--tf-green)}
-.funnel-bike{height:265px;display:grid;place-items:center;color:#c1f58e;filter:drop-shadow(0 10px 28px #a8f36b33)}.funnel-bike svg{width: min(250px,75%);height:auto}
-.funnel-visual-caption{display:flex;align-items:center;justify-content:space-between;padding-top:18px;border-top:1px solid var(--tf-line);color:var(--tf-green)}.funnel-visual-caption small,.funnel-visual-caption b{display:block}.funnel-visual-caption small{font-size:8px;letter-spacing:1.4px;color:#84958a}.funnel-visual-caption b{font:700 13px Manrope;margin-top:5px;color:#eaf2eb}
-.funnel-float-card{position:absolute;z-index:2;right:-5px;bottom:40px;display:flex;align-items:center;gap:11px;padding:14px 17px;border:1px solid #ffffff1b;border-radius:12px;background:#17231c;box-shadow:0 18px 45px #0008}.funnel-float-card>svg{color:var(--tf-green)}.funnel-float-card b,.funnel-float-card small{display:block}.funnel-float-card b{font-size:10px}.funnel-float-card small{margin-top:4px;color:#9aa99e;font-size:9px}
-.funnel-scroll{position:absolute;bottom:28px;left:0;display:flex;align-items:center;gap:12px;color:#809087;font-size:9px;font-weight:700;letter-spacing:1.5px}.funnel-scroll span{color:var(--tf-green);font-size:17px}
-.funnel-intro{padding:115px max(28px,calc((100% - 1080px)/2)) 125px;background:#0d1511;border-top:1px solid var(--tf-line);border-bottom:1px solid var(--tf-line)}
-.funnel-intro h2,.funnel-feature-copy h2,.funnel-network-copy h2,.funnel-how h2,.funnel-objections h2,.funnel-faq h2,.funnel-final h2{font:800 clamp(36px,4.4vw,55px)/1.12 Manrope;letter-spacing:-2.7px;margin:22px 0 17px}
-.funnel-intro>p{max-width:650px;color:var(--tf-muted);font-size:14px;line-height:1.85}
-.funnel-pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:47px}
-.funnel-pillar{min-height:235px;padding:25px 24px;border:1px solid var(--tf-line);border-radius:13px;background:linear-gradient(145deg,#142019,#101713)}
-.funnel-pillar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.funnel-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:11px;background:#b4f47716;color:var(--tf-green)}.funnel-pillar-top>small{font:700 11px Manrope;color:#728278}
-.funnel-pillar h3{font:700 17px Manrope;margin:0 0 11px}.funnel-pillar p{font-size:12px;line-height:1.75;color:var(--tf-muted);margin:0}
-.funnel-feature-band{display:grid;grid-template-columns:65px 1fr 220px;align-items:center;gap:25px;width:min(1080px,calc(100% - 56px));margin:100px auto;padding:42px;border:1px solid #b4f47740;border-radius:16px;background:radial-gradient(ellipse at 10% 0%,#b4f47716,transparent 55%),#111b15}
-.funnel-feature-mark{width:58px;height:58px;display:grid;place-items:center;border-radius:15px;background:#b4f47718;color:var(--tf-green)}
-.funnel-feature-copy h2{font-size:35px;max-width:620px;margin:13px 0}.funnel-feature-copy>p{max-width:650px;color:#aab8af;font-size:12px;line-height:1.8}.funnel-cta-light{margin-top:9px;min-height:47px;font-size:11px}
-.funnel-feature-aside{display:flex;align-items:flex-start;gap:10px;padding-left:22px;border-left:1px solid var(--tf-line);color:#aab8af;font-size:10px;line-height:1.7}.funnel-feature-aside svg{flex:none;color:var(--tf-green)}
-.funnel-network{width:min(1080px,calc(100% - 56px));margin:0 auto;padding:35px 0 110px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.funnel-network-art{height:390px;position:relative;display:grid;place-items:center}.funnel-network-orbit{position:absolute;width:310px;height:310px;border:1px solid #b4f47729;border-radius:50%;box-shadow:0 0 0 38px #b4f47708,0 0 0 78px #b4f47705}
-.funnel-network-center{position:relative;z-index:2;width:155px;height:155px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid #b4f47765;background:#14231a;color:var(--tf-green);box-shadow:0 0 65px #b4f47718}.funnel-network-center b{color:#f0f5f0;font:700 14px Manrope}.funnel-network-center small{font-size:7px;letter-spacing:1px;color:#9eafa3}
-.funnel-network-node{position:absolute;z-index:3;display:grid;gap:4px;min-width:105px;padding:13px 15px;border:1px solid var(--tf-line);border-radius:10px;background:#131e17;box-shadow:0 12px 30px #0007}.funnel-network-node span{font-size:9px;color:var(--tf-green)}.funnel-network-node b{font-size:10px}.node-one{top:26px;left:50%;transform:translateX(-50%)}.node-two{bottom:42px;left:2px}.node-three{bottom:42px;right:2px}
-.funnel-network-copy h2{font-size:43px}.funnel-network-copy>p,.funnel-how-heading>p,.funnel-objections>p,.funnel-faq-heading>p,.funnel-final>p{color:var(--tf-muted);font-size:13px;line-height:1.85}.funnel-network-copy>.funnel-cta{margin-top:13px}
-.funnel-how{padding:105px max(28px,calc((100% - 1080px)/2));background:#0d1511;border-top:1px solid var(--tf-line);border-bottom:1px solid var(--tf-line);display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:center}
-.funnel-how h2{font-size:46px}.funnel-steps{border-top:1px solid var(--tf-line)}.funnel-step{display:flex;align-items:center;gap:22px;padding:24px 0;border-bottom:1px solid var(--tf-line)}.funnel-step-number{font:700 13px Manrope;color:var(--tf-green)}.funnel-step>div{flex:1}.funnel-step h3{font:700 15px Manrope;margin:0 0 6px}.funnel-step p{margin:0;color:var(--tf-muted);font-size:11px;line-height:1.65}.funnel-step>svg{color:var(--tf-green)}
-.funnel-objections{width:min(900px,calc(100% - 56px));margin:auto;padding:100px 0;text-align:center}.funnel-objections>div:first-child{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--tf-green)}.funnel-objections h2{font-size:43px}.funnel-objections>p{max-width:700px;margin:0 auto}.funnel-checklist{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:28px;color:#c1cec4;font-size:10px}.funnel-checklist span{display:flex;align-items:center;gap:7px}.funnel-checklist svg{color:var(--tf-green)}
-.funnel-faq{padding:105px max(28px,calc((100% - 1080px)/2));background:#0d1511;border-top:1px solid var(--tf-line);display:grid;grid-template-columns:.75fr 1.25fr;gap:85px}.funnel-faq h2{font-size:43px}.funnel-faq-list{border-top:1px solid var(--tf-line)}.funnel-faq-list details{padding:20px 0;border-bottom:1px solid var(--tf-line)}.funnel-faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;list-style:none;font:600 13px Manrope}.funnel-faq-list summary::-webkit-details-marker{display:none}.funnel-faq-list summary svg{flex:none;color:var(--tf-green);transition:transform .2s}.funnel-faq-list details[open] summary svg{transform:rotate(180deg)}.funnel-faq-list details p{margin:13px 30px 0 0;color:var(--tf-muted);font-size:11px;line-height:1.8}
-.funnel-final{position:relative;overflow:hidden;padding:105px 24px 110px;text-align:center;background:radial-gradient(ellipse at 50% 100%,#b4f47718,transparent 58%),#0a100d;border-top:1px solid var(--tf-line)}.funnel-final-glow{position:absolute;width:400px;height:200px;left:50%;top:30px;transform:translateX(-50%);background:#b4f47713;filter:blur(80px)}.funnel-final>*:not(.funnel-final-glow){position:relative}.funnel-final h2{font-size:56px}.funnel-final>p{max-width:530px;margin:0 auto 25px}.funnel-final>small{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:17px;color:#829187;font-size:9px}.funnel-final>small svg{color:var(--tf-green)}
-.funnel-footer{padding:30px max(28px,calc((100% - 1080px)/2)) 24px;border-top:1px solid var(--tf-line);background:#070b09}.funnel-footer-main{display:flex;align-items:center;justify-content:space-between}.funnel-footer-main p{margin:0;color:#849188;font-size:10px}.funnel-footer-links{display:flex;gap:22px;margin:24px 0;color:#aab7ad;font-size:10px}.funnel-footer-links a:hover{color:var(--tf-green)}.funnel-disclaimer{padding-top:17px;border-top:1px solid var(--tf-line);color:#748178;font-size:9px;line-height:1.8}
-.funnel-mobile-cta{display:none}
-@media(max-width:900px){.funnel-nav nav{gap:17px}.funnel-nav nav>a:not(.funnel-cta){display:none}.funnel-hero-grid{gap:25px}.funnel-hero h1{font-size:58px}.funnel-feature-band{grid-template-columns:55px 1fr}.funnel-feature-aside{grid-column:2;border-left:0;padding:0}.funnel-network{gap:35px}.funnel-how,.funnel-faq{gap:45px}}
-@media(max-width:680px){.timi-funnel{padding-bottom:78px}.funnel-nav{width:calc(100% - 36px);height:68px}.funnel-brand{font-size:23px}.funnel-nav nav{gap:0}.funnel-nav .funnel-cta{min-height:41px;padding:0 13px;font-size:10px}.funnel-hero{width:calc(100% - 36px);padding:58px 0 66px;min-height:0}.funnel-hero-grid{grid-template-columns:1fr;gap:25px}.funnel-hero h1{font-size:clamp(43px,11.8vw,60px);letter-spacing:-3.2px;margin:22px 0 17px}.funnel-hero-lead{font-size:14px}.funnel-hero-actions{align-items:flex-start;flex-direction:column;gap:18px}.funnel-points{gap:12px;margin-top:25px;font-size:9px}.funnel-hero-visual{height:370px;margin-top:2px}.funnel-visual-card{min-height:300px;padding:17px}.funnel-bike{height:205px}.funnel-bike svg{width:180px}.ring-a{width:310px;height:310px}.ring-b{width:360px;height:360px}.funnel-float-card{right:0;bottom:0;padding:11px 12px}.funnel-scroll{display:none}.funnel-intro{padding:76px 20px}.funnel-intro h2,.funnel-feature-copy h2,.funnel-network-copy h2,.funnel-how h2,.funnel-objections h2,.funnel-faq h2{font-size:36px;letter-spacing:-1.8px}.funnel-pillar-grid{grid-template-columns:1fr;gap:10px;margin-top:30px}.funnel-pillar{min-height:0;padding:22px}.funnel-pillar-top{margin-bottom:18px}.funnel-feature-band{width:calc(100% - 36px);margin:65px auto;padding:23px;grid-template-columns:1fr;gap:15px}.funnel-feature-mark{width:48px;height:48px}.funnel-feature-copy h2{font-size:32px}.funnel-feature-aside{grid-column:auto}.funnel-network{width:calc(100% - 36px);padding:20px 0 75px;grid-template-columns:1fr;gap:15px}.funnel-network-art{height:310px;order:2}.funnel-network-orbit{width:240px;height:240px}.funnel-network-center{width:130px;height:130px}.node-one{top:8px}.node-two,.node-three{bottom:10px}.funnel-network-copy{order:1}.funnel-network-copy h2{font-size:36px}.funnel-how{padding:75px 20px;grid-template-columns:1fr;gap:30px}.funnel-how h2{font-size:38px}.funnel-step{gap:15px;padding:20px 0}.funnel-objections{width:calc(100% - 36px);padding:75px 0}.funnel-objections h2{font-size:34px}.funnel-checklist{align-items:flex-start;flex-direction:column;gap:12px;width:max-content;max-width:100%;margin:24px auto 0;text-align:left}.funnel-faq{padding:75px 20px;grid-template-columns:1fr;gap:25px}.funnel-faq h2{font-size:37px}.funnel-faq-list summary{font-size:12px}.funnel-final{padding:78px 20px 80px}.funnel-final h2{font-size:43px;letter-spacing:-2px}.funnel-final>small{line-height:1.6}.funnel-footer{padding:25px 20px 20px}.funnel-footer-main{align-items:flex-start;flex-direction:column;gap:8px}.funnel-footer-links{gap:15px;flex-wrap:wrap}.funnel-mobile-cta{display:block;position:fixed;z-index:30;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:7px;border:1px solid #ffffff24;border-radius:13px;background:#101914ed;backdrop-filter:blur(16px);box-shadow:0 10px 35px #0009}.funnel-mobile-cta .funnel-cta{width:100%;min-height:49px}.funnel-nav .funnel-cta{display:none}}
-@media(prefers-reduced-motion:reduce){.timi-funnel *{scroll-behavior:auto!important;transition:none!important}}
 
-.funnel-revenue-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0 8px}
-.funnel-revenue-grid span{display:grid;gap:5px;padding:12px;border:1px solid var(--tf-line);border-radius:8px;background:#0b130e}
-.funnel-revenue-grid b{font:700 10px Manrope;color:#e5eee7}
-.funnel-revenue-grid small{font-size:9px;line-height:1.5;color:#91a096}
-@media(max-width:680px){.funnel-revenue-grid{grid-template-columns:1fr 1fr}.funnel-revenue-grid span{padding:10px}}
-
-
-/* Visual storytelling: video and project information */
-.funnel-bike{position:relative;overflow:hidden;border-radius:12px}
-.funnel-bike img{width:100%;height:100%;max-height:265px;object-fit:cover;opacity:.82;filter:saturate(.75)}
-.funnel-bike-overlay{position:absolute;left:18px;bottom:18px;color:#d6ffb5;font:800 10px Manrope;letter-spacing:1.4px;text-shadow:0 2px 12px #000}
-.funnel-bike-overlay span{display:block;margin-top:7px;color:#fff;font:500 12px 'DM Sans';letter-spacing:0}
-.funnel-video-section{width:min(1080px,calc(100% - 56px));margin:0 auto;padding:85px 0 35px;display:grid;grid-template-columns:.7fr 1.3fr;gap:55px;align-items:center}
-.funnel-video-copy h2,.funnel-image-story h2,.funnel-project-teaser h2{font:800 clamp(32px,3.8vw,46px)/1.12 Manrope;letter-spacing:-2px;margin:17px 0}
-.funnel-video-copy h2 em,.funnel-image-story h2 em{font-style:normal;color:var(--tf-green)}
-.funnel-video-copy p,.funnel-project-teaser p{color:var(--tf-muted);font-size:12px;line-height:1.8}
-.funnel-video-window{height:330px;position:relative;overflow:hidden;border:1px solid #ffffff24;border-radius:15px;background:#101914}
-.funnel-video-window>img,.funnel-image-grid img{width:100%;height:100%;object-fit:cover;display:block}
-.funnel-video-shade{position:absolute;inset:0;background:linear-gradient(90deg,#050b09b8,#050b0950),linear-gradient(0deg,#050b09b0,transparent 70%)}
-.funnel-video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
-.funnel-video-placeholder>span{width:64px;height:64px;display:grid;place-items:center;border:1px solid #caff9c99;border-radius:50%;background:#b4f47720;color:var(--tf-green);box-shadow:0 0 45px #b4f47735}
-.funnel-video-placeholder b{font:700 16px Manrope}.funnel-video-placeholder small{color:#c0cdc4;font-size:10px}
-.funnel-video-corner{position:absolute;top:17px;left:18px;color:#e3f2e7;font-size:8px;font-weight:800;letter-spacing:1.4px}
-.funnel-image-story{width:min(1080px,calc(100% - 56px));margin:0 auto;padding:45px 0 85px}
-.funnel-image-story-heading{margin-bottom:25px}
-.funnel-image-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:14px;height:340px}
-.funnel-image-grid figure{position:relative;overflow:hidden;margin:0;border-radius:12px;background:#101914}
-.funnel-image-grid figure:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#050b09c9)}
-.funnel-image-grid figcaption{position:absolute;z-index:1;left:20px;bottom:17px;font:700 13px Manrope;color:#fff}
-.funnel-image-grid figure:first-child img{object-position:center 55%}
-.funnel-image-note{margin:12px 0 0;color:#77867b;font-size:9px}
-.funnel-project-teaser{width:min(1080px,calc(100% - 56px));margin:15px auto 80px;padding:35px 38px;display:flex;align-items:center;justify-content:space-between;gap:30px;border:1px solid #b4f47735;border-radius:14px;background:linear-gradient(110deg,#142219,#101713)}
-.funnel-project-teaser>div{max-width:620px}.funnel-project-teaser h2{font-size:30px;margin:12px 0}.funnel-project-teaser p{margin:0}
-@media(max-width:680px){
-.funnel-video-section{width:calc(100% - 36px);padding:65px 0 20px;grid-template-columns:1fr;gap:20px}
-.funnel-video-copy h2,.funnel-image-story h2{font-size:34px}
-.funnel-video-window{height:235px}
-.funnel-image-story{width:calc(100% - 36px);padding:35px 0 65px}
-.funnel-image-grid{height:auto;grid-template-columns:1fr 1fr;gap:9px}
-.funnel-image-grid figure{height:210px}
-.funnel-image-grid figcaption{left:11px;bottom:12px;font-size:10px}
-.funnel-project-teaser{width:calc(100% - 36px);margin:0 auto 60px;padding:24px;align-items:flex-start;flex-direction:column;gap:20px}
-.funnel-project-teaser h2{font-size:28px}
-}
-
-
-/* Visual refresh: clearer hierarchy, image-led sections and compact mobile layout */
-.funnel-hero{min-height:0;padding:72px 0 75px}
-.funnel-hero-grid{min-height:520px;grid-template-columns:1fr 1fr;gap:55px}
-.funnel-hero h1{font-size:clamp(43px,5vw,68px);letter-spacing:-3.8px;max-width:620px}
-.funnel-hero-lead{font-size:15px;max-width:520px}
-.funnel-hero-visual{height:490px}
-.funnel-hero-photo{position:relative;width:100%;height:430px;overflow:hidden;border-radius:22px;border:1px solid #ffffff24;box-shadow:0 35px 100px #0008;transform:rotate(1deg)}
-.funnel-hero-photo:after,.funnel-feature-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#07100bd9)}
-.funnel-hero-photo img,.funnel-feature-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.funnel-hero-photo>span,.funnel-feature-photo>span{position:absolute;z-index:1;bottom:16px;left:17px;color:#e4eee6;font-size:8px;font-weight:800;letter-spacing:1.2px}
-.funnel-hero-stamp{position:absolute;z-index:2;left:-24px;bottom:20px;display:flex;align-items:center;gap:12px;padding:17px 20px;border:1px solid #ffffff20;border-radius:12px;background:#111b15;box-shadow:0 15px 40px #0008}
-.funnel-hero-stamp>svg{color:var(--tf-green)}.funnel-hero-stamp b,.funnel-hero-stamp small{display:block}.funnel-hero-stamp b{font:700 12px Manrope}.funnel-hero-stamp small{margin-top:4px;color:var(--tf-muted);font-size:9px}
-.funnel-video-section{width:min(1180px,calc(100% - 56px));margin:35px auto 95px;display:grid;grid-template-columns:.65fr 1.35fr;gap:45px;align-items:center}
-.funnel-video-copy h2{margin:18px 0;font:800 clamp(34px,4vw,48px)/1.08 Manrope;letter-spacing:-2.5px}.funnel-video-copy h2 em{font-style:normal;color:var(--tf-green)}.funnel-video-copy p{color:var(--tf-muted);font-size:12px;line-height:1.9}
-.funnel-video-window{height:350px;position:relative;overflow:hidden;border-radius:17px;border:1px solid #ffffff20;background:#111b15}
-.funnel-video-window>img{width:100%;height:100%;object-fit:cover;display:block;opacity:.65}.funnel-video-shade{position:absolute;inset:0;background:linear-gradient(100deg,#07100b88,#07100b35)}
-.funnel-video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}.funnel-video-placeholder>span{padding:9px 13px;border:1px solid #b4f47770;border-radius:30px;color:var(--tf-green);font-size:8px;font-weight:800;letter-spacing:1.4px;background:#08110dbb}.funnel-video-placeholder b{font:800 26px Manrope}.funnel-video-placeholder small{color:#d1ddd4;font-size:10px}.funnel-video-corner{position:absolute;right:17px;bottom:15px;color:#ffffffa8;font-size:8px;letter-spacing:1.2px}
-.funnel-intro{padding-top:75px;padding-bottom:95px}.funnel-intro>p{max-width:620px}
-.funnel-pillar{min-height:215px;padding:26px;border-radius:14px;background:linear-gradient(145deg,#121d16,#0d1511);border:1px solid var(--tf-line)}
-.funnel-pillar h3{font-size:17px}.funnel-pillar p{font-size:11px;line-height:1.8}
-.funnel-feature-band{grid-template-columns:.9fr 1.1fr;align-items:center;gap:50px;padding:70px max(28px,calc((100% - 1180px)/2))}
-.funnel-feature-photo{height:360px;position:relative;overflow:hidden;border-radius:17px;border:1px solid #ffffff20}
-.funnel-feature-copy h2{max-width:600px;font-size:clamp(32px,3.8vw,45px);line-height:1.12;letter-spacing:-2px}
-.funnel-feature-copy>p{font-size:12px;line-height:1.9}
-.funnel-cta-light{margin-top:18px}
-.funnel-how{padding-top:95px;padding-bottom:95px}
-.funnel-network{padding-top:85px;padding-bottom:85px}
-.funnel-faq{padding-top:90px;padding-bottom:95px}
-.funnel-risk{width:min(1080px,calc(100% - 56px));margin:0 auto 70px;padding:23px;display:grid;grid-template-columns:28px 1fr;gap:14px;border:1px solid #e8ad5d55;border-radius:13px;background:#241b13}
-.funnel-risk>svg{color:#f2bd79}.funnel-risk b{font:800 12px Manrope;color:#ffe0b6}.funnel-risk p{margin:7px 0 0;color:#d4c0a8;font-size:10px;line-height:1.85}
-.funnel-final{padding-top:85px;padding-bottom:90px}.funnel-final h2{font-size:clamp(40px,5vw,60px)}
-.funnel-footer{padding-bottom:90px}
+.timi-sales{--sales-bg:#080d0b;--sales-panel:#101914;--sales-text:#f3f7f3;--sales-muted:#a8b5ac;--sales-accent:#b8f477;--sales-line:rgba(230,245,234,.13);min-height:100vh;background:var(--sales-bg);color:var(--sales-text);font-family:'DM Sans',sans-serif;overflow:hidden;padding-bottom:0}
+.timi-sales *{box-sizing:border-box}.timi-sales a{color:inherit;text-decoration:none}.timi-sales h1,.timi-sales h2,.timi-sales p{margin-top:0}
+.sales-header{height:76px;width:min(1240px,calc(100% - 64px));margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+.sales-logo{font:800 27px Manrope,sans-serif;letter-spacing:-1.7px}.sales-logo span{color:var(--sales-accent);font-size:11px;vertical-align:top;margin-left:3px}
+.timi-register{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:58px;padding:0 27px;border-radius:8px;background:var(--sales-accent);color:#10170e!important;font-size:14px;font-weight:800;box-shadow:0 12px 35px #b8f47724;transition:transform .2s,background .2s;white-space:nowrap}
+.timi-register:hover{transform:translateY(-2px);background:#d0ff9d}
+.sales-header-cta{min-height:44px;padding:0 18px;font-size:12px}
+.sales-hero{min-height:690px;position:relative;display:flex;align-items:center;isolation:isolate}
+.sales-hero-image,.sales-hero-overlay{position:absolute;inset:0;width:100%;height:100%}.sales-hero-image{z-index:-2;object-fit:cover;object-position:center 55%}.sales-hero-overlay{z-index:-1;background:linear-gradient(90deg,rgba(5,11,8,.96) 0%,rgba(5,11,8,.82) 43%,rgba(5,11,8,.2) 100%),linear-gradient(0deg,#080d0b 0%,transparent 24%)}
+.sales-hero-content{width:min(1240px,calc(100% - 64px));margin:0 auto;padding:85px 0 110px}
+.sales-eyebrow{display:block;color:var(--sales-accent);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.sales-hero h1,.sales-intro h2,.sales-video h2,.sales-final h2{font:800 clamp(43px,6.1vw,78px)/1.04 Manrope,sans-serif;letter-spacing:-4px;margin:27px 0 22px}
+.sales-hero h1 em,.sales-intro h2 em,.sales-video h2 em,.sales-final h2 em{font-style:normal;color:var(--sales-accent)}
+.sales-hero-content>p{max-width:510px;margin-bottom:32px;color:#d0d9d2;font-size:17px;line-height:1.75}
+.sales-hero-note{display:block;margin-top:18px;color:#b6c1b9;font-size:11px}
+.sales-image-caption{position:absolute;right:24px;bottom:20px;color:#ffffffa8;font-size:8px;letter-spacing:1.3px}
+.sales-intro{padding:105px 24px 115px;text-align:center;background:linear-gradient(180deg,#0b120e,#101a13)}
+.sales-intro h2,.sales-video h2,.sales-final h2{font-size:clamp(36px,4.5vw,56px);letter-spacing:-2.8px;margin:18px 0}
+.sales-intro>p,.sales-video-copy>p,.sales-final>p{max-width:570px;margin:0 auto;color:var(--sales-muted);font-size:14px;line-height:1.8}
+.sales-highlights{width:min(900px,100%);margin:52px auto 38px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.sales-highlights article{display:flex;gap:16px;min-height:142px;padding:23px;border:1px solid var(--sales-line);border-radius:11px;background:#ffffff05}
+.sales-highlights article>span{color:var(--sales-accent);font:800 12px Manrope}
+.sales-highlights b{font:700 16px Manrope}.sales-highlights p{margin:9px 0 0;color:var(--sales-muted);font-size:11px;line-height:1.75}
+.sales-video{width:min(1120px,calc(100% - 64px));margin:0 auto;padding:105px 0;display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:70px}
+.sales-video h2{font-size:clamp(34px,4vw,49px)}
+.sales-video-frame{height:350px;position:relative;overflow:hidden;border:1px solid var(--sales-line);border-radius:13px;background:#111a14}
+.sales-video-frame>img{width:100%;height:100%;object-fit:cover;display:block}
+.sales-video-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#050b09a8,#050b0920),linear-gradient(0deg,#050b0999,transparent 65%)}
+.sales-video-label{position:absolute;left:28px;bottom:28px;display:grid;grid-template-columns:42px 1fr;align-items:center;column-gap:13px}
+.sales-video-label>span{grid-row:span 2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sales-accent);color:#10170e}
+.sales-video-label b{font:700 14px Manrope}.sales-video-label small{margin-top:4px;color:#c2cec5;font-size:10px}
+.sales-final{padding:105px 24px 112px;text-align:center;border-top:1px solid var(--sales-line);background:radial-gradient(ellipse at 50% 100%,#b8f4771c,transparent 62%),#0c130f}
+.sales-final>p{margin-bottom:28px}.sales-final>small{display:block;margin-top:17px;color:#8f9d93;font-size:10px}
+.sales-footer{width:min(1120px,calc(100% - 64px));margin:auto;padding:28px 0 32px}
+.sales-footer-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--sales-line)}
+.sales-footer-top>div{display:flex;gap:24px}.sales-footer-top>div a{color:#aab7ae;font-size:11px}.sales-footer-top>div a:hover{color:var(--sales-accent)}
+.sales-footer>p{display:flex;align-items:flex-start;gap:9px;margin:18px 0 12px;color:#89968d;font-size:10px;line-height:1.8}.sales-footer>p svg{flex:none;margin-top:2px;color:var(--sales-accent)}
+.sales-footer>span{color:#647269;font-size:9px}
+.sales-mobile-cta{display:none}
 @media(max-width:760px){
-.funnel-nav{width:calc(100% - 36px);height:68px}.funnel-nav nav{gap:0}.funnel-nav nav>a:not(.funnel-cta){display:none}.funnel-nav .funnel-cta{min-height:40px;padding:0 13px}
-.funnel-hero{width:calc(100% - 36px);padding:48px 0 55px}.funnel-hero-grid{grid-template-columns:1fr;gap:32px;min-height:0}.funnel-hero h1{font-size:clamp(42px,11vw,57px);letter-spacing:-2.9px;margin:20px 0}.funnel-hero-lead{font-size:13px}.funnel-hero-actions{gap:16px;flex-wrap:wrap}.funnel-points{gap:10px 15px;margin-top:24px}.funnel-hero-visual{height:330px;margin:0 4px 0 13px}.funnel-hero-photo{height:300px;border-radius:15px}.funnel-hero-stamp{left:-13px;bottom:0;padding:12px 14px}.funnel-scroll{display:none}
-.funnel-video-section{width:calc(100% - 36px);margin:35px auto 60px;grid-template-columns:1fr;gap:20px}.funnel-video-copy h2{font-size:36px}.funnel-video-window{height:220px;border-radius:13px}.funnel-video-placeholder b{font-size:21px}
-.funnel-intro{padding:58px 18px 65px}.funnel-intro h2{font-size:37px;letter-spacing:-2px}.funnel-pillar-grid{grid-template-columns:1fr;gap:10px}.funnel-pillar{min-height:0;padding:21px}.funnel-feature-band{grid-template-columns:1fr;gap:25px;padding:55px 18px}.funnel-feature-photo{height:220px}.funnel-feature-copy h2{font-size:34px}.funnel-how{padding:65px 18px}.funnel-network{grid-template-columns:1fr;padding:60px 18px;gap:35px}.funnel-network-art{min-height:270px;transform:scale(.88)}.funnel-network-copy h2{font-size:34px}
-.funnel-faq{grid-template-columns:1fr;padding:65px 18px;gap:25px}.funnel-faq-heading h2{font-size:37px}.funnel-risk{width:calc(100% - 36px);margin-bottom:45px;padding:17px;grid-template-columns:22px 1fr}.funnel-risk p{font-size:10px}.funnel-final{padding:65px 18px}.funnel-final h2{font-size:42px;letter-spacing:-2px}.funnel-footer{padding:28px 18px 100px}.funnel-footer-links{flex-wrap:wrap;gap:13px 18px}.funnel-footer-main{margin-bottom:18px}
+ .sales-header{width:calc(100% - 36px);height:68px}.sales-logo{font-size:24px}.sales-header-cta{min-height:42px;padding:0 13px;font-size:10px}
+ .sales-hero{min-height:650px;align-items:flex-end}.sales-hero-image{object-position:58% center}.sales-hero-overlay{background:linear-gradient(0deg,#080d0b 0%,rgba(5,11,8,.91) 28%,rgba(5,11,8,.35) 100%)}
+ .sales-hero-content{width:calc(100% - 40px);padding:80px 0 85px}.sales-hero h1{font-size:clamp(42px,11vw,58px);letter-spacing:-2.8px;margin:20px 0}.sales-hero-content>p{font-size:14px;line-height:1.7}
+ .timi-register{min-height:55px;width:100%;font-size:13px}.sales-intro{padding:76px 20px 80px}.sales-intro h2,.sales-video h2,.sales-final h2{font-size:39px;letter-spacing:-2px}.sales-intro>p,.sales-video-copy>p,.sales-final>p{font-size:12px}
+ .sales-highlights{grid-template-columns:1fr;gap:9px;margin:33px auto 28px}.sales-highlights article{min-height:0;padding:17px}.sales-highlights p{font-size:11px}
+ .sales-video{width:calc(100% - 40px);padding:75px 0;grid-template-columns:1fr;gap:25px}.sales-video-frame{height:245px}
+ .sales-final{padding:78px 20px 86px}.sales-footer{width:calc(100% - 40px);padding-bottom:95px}.sales-footer-top{align-items:flex-start;gap:18px;flex-direction:column}.sales-footer-top>div{gap:18px;flex-wrap:wrap}
+ .sales-mobile-cta{position:fixed;z-index:20;bottom:0;left:0;right:0;display:block;padding:11px 18px calc(11px + env(safe-area-inset-bottom));background:#080d0bf2;border-top:1px solid var(--sales-line);backdrop-filter:blur(14px)}.sales-mobile-cta .timi-register{min-height:49px}
 }
-@media(max-width:390px){.funnel-hero h1{font-size:39px}.funnel-hero-actions .funnel-cta{width:100%}.funnel-hero-actions .funnel-link{padding:8px 0}.funnel-video-window{height:190px}}
+@media(prefers-reduced-motion:reduce){.timi-sales *{scroll-behavior:auto!important;transition:none!important}}
