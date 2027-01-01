@@ -89,7 +89,7 @@ export default function Home() {
         <div className="timi-testimonials-heading">
           <span>EXPERIÊNCIAS TIMI</span>
           <h2>Histórias que dão <em>rosto</em> ao projeto.</h2>
-          <p>Conhece diferentes perspetivas sobre a experiência TIMI.</p>
+          <p>Conheça diferentes pontos de vista sobre a experiência TIMI.</p>
         </div>
         <div className="timi-testimonial-grid">
           {[
@@ -104,7 +104,7 @@ export default function Home() {
                 <div><strong>{item.name}</strong><span>{item.role}</span></div>
               </div>
               <blockquote>{item.quote}</blockquote>
-              <span className="timi-testimonial-placeholder">TESTEMUNHO DE EXEMPLO</span>
+              <span className="timi-testimonial-placeholder">DEPOIMENTO ILUSTRATIVO</span>
             </article>
           ))}
         </div>
