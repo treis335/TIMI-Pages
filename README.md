@@ -1,7 +1,5 @@
 # TIMI Pages
 
-> **Para contexto comercial atual:** antes de alterar a landing page ou a comunicação da oportunidade TIMI, lê [`docs/TIMI-BUSINESS-CONTEXT.md`](docs/TIMI-BUSINESS-CONTEXT.md). Esse documento reúne o modelo de negócio descrito pelo responsável, o funil aprovado, a direção visual, os limites de comunicação e as regras para futuras IAs. Este README mantém também notas técnicas e de produto do construtor original.
-
 Ferramenta independente para construir páginas de apresentação e venda da proposta TIMI, personalizadas com os dados de cada representante.
 
 ## Experiência pretendida
