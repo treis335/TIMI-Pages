@@ -36,7 +36,7 @@ export default function Home() {
         <div className="timi-v2-hero-copy">
           <span className="timi-v2-kicker"><i /> UMA NOVA FORMA DE PARTICIPAR</span>
           <h1>A mobilidade<br />está a mudar.<br /><em>Faz parte.</em></h1>
-          <p>Conhece a TIMI e participa num projeto ligado ao futuro da mobilidade partilhada.</p>
+          <p>Queres ganhar um extra, criar o teu próprio negócio ou trabalhar a partir de casa? Descobre uma nova oportunidade com a TIMI.</p>
           <JoinLink />
           <div className="timi-v2-hero-foot"><span>Registo direto na plataforma TIMI</span><span className="timi-v2-line" /></div>
         </div>
@@ -46,8 +46,8 @@ export default function Home() {
       <section className="timi-v2-intro">
         <div className="timi-v2-intro-label"><span>01 / A VISÃO</span><i /></div>
         <div className="timi-v2-intro-content">
-          <h2>Mais do que mobilidade.<br /><em>Uma oportunidade para fazer parte.</em></h2>
-          <p>A TIMI está ligada a soluções de mobilidade partilhada, aproximando pessoas de novas formas de utilização e participação.</p>
+          <h2>Uma oportunidade<br /><em>para criares o teu caminho.</em></h2>
+          <p>Para além de fazeres parte de um projeto de mobilidade, podes desenvolver a tua própria atividade, recomendar a plataforma e criar uma oportunidade de rendimento extra.</p>
         </div>
       </section>
 
@@ -70,8 +70,8 @@ export default function Home() {
         <div className="timi-v2-participate-mark"><Users size={27} /></div>
         <div className="timi-v2-participate-copy">
           <span>FAZ PARTE DA COMUNIDADE TIMI</span>
-          <h2>Descobre a plataforma.<br /><em>Começa a tua participação.</em></h2>
-          <p>Cria a tua conta diretamente na plataforma e consulta as modalidades de participação disponíveis.</p>
+          <h2>Queres fazer algo teu?<br /><em>Começa com a TIMI.</em></h2>
+          <p>Dá o primeiro passo para desenvolveres o teu próprio negócio, procurares um rendimento extra e explorares a possibilidade de trabalhar a partir de casa.</p>
         </div>
         <JoinLink />
       </section>
@@ -88,7 +88,7 @@ export default function Home() {
       <section className="timi-v2-last">
         <span>O PRÓXIMO PASSO É TEU</span>
         <h2>Faz parte<br />do movimento.</h2>
-        <p>Inscreve-te na plataforma TIMI e dá o primeiro passo.</p>
+        <p>Cria a tua conta e descobre como podes fazer parte.</p>
         <JoinLink />
         <small>O botão abre diretamente a página de registo TIMI.</small>
       </section>
