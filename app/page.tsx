@@ -102,7 +102,7 @@ export default function Home() {
         </div>
         <div className="funnel-image-grid">
           <figure className="funnel-image-large"><img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1200&q=85" alt="Bicicleta junto a uma paisagem urbana" /><figcaption>Mobilidade elétrica</figcaption></figure>
-          <figure><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85" alt="Pessoa a pedalar ao ar livre" /><figcaption>Mobilidade no dia a dia</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=85" alt="Bicicleta em ambiente urbano" /><figcaption>Mobilidade no dia a dia</figcaption></figure>
         </div>
         <p className="funnel-image-note">Imagens ilustrativas. Não representam necessariamente equipamentos, instalações ou ativos da TIMI.</p>
       </section>
