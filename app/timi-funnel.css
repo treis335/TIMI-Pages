@@ -133,3 +133,61 @@
  .timi-section-heading>p{font-size:11px;line-height:1.6;margin:-14px 0 25px}
  .timi-final>.timi-cta{width:100%}
 }
+
+
+/* Cartões de etapas — grelha consistente em desktop e mobile */
+.timi-how{width:min(1160px,calc(100% - 80px));padding:96px 0 108px}
+.timi-section-heading{max-width:760px;margin-bottom:38px}
+.timi-section-heading h2{margin-bottom:15px;max-width:720px}
+.timi-section-heading>p{margin:0;max-width:560px;font-size:14px;line-height:1.7}
+.timi-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:0}
+.timi-steps article,.timi-steps article+article{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  min-width:0;min-height:265px;padding:25px 25px 27px;
+  border:1px solid #ffffff17;border-radius:3px;
+  background:linear-gradient(145deg,#17221a 0%,#101812 58%,#0d140f 100%);
+  overflow:hidden;transition:border-color .25s,transform .25s,background .25s;
+}
+.timi-steps article:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,var(--green),transparent 80%);opacity:.65}
+.timi-steps article:hover{border-color:#b8f47765;transform:translateY(-4px);background:linear-gradient(145deg,#1b2a1e 0%,#111b14 65%,#0d140f 100%)}
+.timi-step-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.timi-steps .timi-step-icon{width:52px;height:52px;display:grid;place-items:center;margin:0;border:1px solid #b8f47730;border-radius:2px;background:#b8f47712;color:var(--green);flex:none}
+.timi-step-number{color:var(--green);font:800 12px Manrope,sans-serif;letter-spacing:1px}
+.timi-step-number i{font-style:normal;color:#718174;font-size:9px;font-weight:600}
+.timi-step-copy{padding-top:38px}
+.timi-steps .timi-step-copy h3{margin:0 0 11px;font:800 clamp(18px,1.7vw,21px)/1.2 Manrope,sans-serif;letter-spacing:-.45px}
+.timi-steps .timi-step-copy p{max-width:34ch;margin:0;color:#aab7ac;font-size:13px;line-height:1.75;overflow-wrap:break-word}
+@media(min-width:761px) and (max-width:1050px){
+ .timi-how{width:calc(100% - 56px)}
+ .timi-steps{gap:12px}
+ .timi-steps article,.timi-steps article+article{padding:21px 19px 23px;min-height:255px}
+ .timi-steps .timi-step-copy h3{font-size:18px}
+ .timi-steps .timi-step-copy p{font-size:12px}
+}
+@media(max-width:760px){
+ .timi-how{width:calc(100% - 36px);padding:70px 0 76px}
+ .timi-section-heading{margin-bottom:25px}
+ .timi-section-heading h2{font-size:clamp(32px,8.5vw,41px);line-height:1.08;letter-spacing:-1.8px;margin:12px 0}
+ .timi-section-heading>p{font-size:12px;line-height:1.65}
+ .timi-steps{grid-template-columns:minmax(0,1fr);gap:11px}
+ .timi-steps article,.timi-steps article+article{
+   min-height:0;display:grid;grid-template-columns:54px minmax(0,1fr);align-items:start;
+   gap:15px;padding:17px 17px 18px;border:1px solid #ffffff18;border-radius:3px;
+ }
+ .timi-steps article:before{width:2px}
+ .timi-step-top{display:contents}
+ .timi-steps .timi-step-icon{grid-column:1;grid-row:1;width:48px;height:48px;margin:0}
+ .timi-step-number{grid-column:1;grid-row:2;text-align:center;font-size:10px;white-space:nowrap;margin-top:-3px}
+ .timi-step-number i{font-size:8px}
+ .timi-step-copy{grid-column:2;grid-row:1 / span 2;padding:2px 0 0;min-width:0}
+ .timi-steps .timi-step-copy h3{font-size:17px;line-height:1.25;letter-spacing:-.3px;margin:0 0 7px}
+ .timi-steps .timi-step-copy p{font-size:12px;line-height:1.6;max-width:none}
+ .timi-steps article:hover{transform:none}
+}
+@media(max-width:380px){
+ .timi-how{width:calc(100% - 28px)}
+ .timi-steps article,.timi-steps article+article{grid-template-columns:46px minmax(0,1fr);gap:12px;padding:14px}
+ .timi-steps .timi-step-icon{width:42px;height:42px}
+ .timi-steps .timi-step-copy h3{font-size:16px}
+ .timi-steps .timi-step-copy p{font-size:11px}
+}
