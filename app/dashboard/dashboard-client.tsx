@@ -1,6 +1,6 @@
 "use client";
 
-import { type ChangeEvent, useEffect, useState } from "react";
+import { type ChangeEvent, type FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { Copy, ExternalLink, ImagePlus, LoaderCircle, LogOut, Save } from "lucide-react";
 
@@ -40,7 +40,7 @@ export default function DashboardClient() {
     setProfile((current) => current ? { ...current, [key]: value } : current);
   }
 
-  async function save(event: React.FormEvent<HTMLFormElement>) {
+  async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!profile) return;
     setSaving(true); setError(""); setNotice("");
