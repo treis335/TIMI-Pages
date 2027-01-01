@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Bike, CheckCircle2, ChevronDown, MessageCircle, ShieldCheck, Users, Zap } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowRight, Bike, CheckCircle2, MessageCircle, ShieldCheck, Users, Zap } from "lucide-react";
 
 const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
 
-function RegisterButton({ children }: { children: React.ReactNode }) {
+function RegisterButton({ children }: { children: ReactNode }) {
   return (
     <a href={REGISTER_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#159b39] px-6 py-4 font-bold text-white shadow-lg shadow-green-950/20 transition hover:bg-[#117f30]">
       {children}<ArrowRight size={18}/>
