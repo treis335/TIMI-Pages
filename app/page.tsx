@@ -89,22 +89,45 @@ export default function Home() {
         <div className="timi-testimonials-heading">
           <span>EXPERIÊNCIAS TIMI</span>
           <h2>Histórias que dão <em>rosto</em> ao projeto.</h2>
-          <p>Conhece a experiência de quem já está a explorar este universo.</p>
+          <p>Conhece diferentes perspetivas sobre a experiência TIMI.</p>
         </div>
-        <article className="timi-testimonial-card">
-          <div className="timi-testimonial-person">
-            <img src="/timi-testimonial.svg" alt="Retrato ilustrativo de uma pessoa" />
-            <div>
-              <strong>Nome a substituir</strong>
-              <span>Participante TIMI</span>
+        <div className="timi-testimonial-grid">
+          {[
+            { name: "Ana Ferreira", role: "Portugal", image: "/timi-ana.svg", quote: "A TIMI despertou a minha curiosidade. É uma ideia diferente e quero continuar a conhecer o projeto." },
+            { name: "Rui Santos", role: "Portugal", image: "/timi-rui.svg", quote: "Gosto do conceito de mobilidade partilhada e da forma simples como posso explorar a informação." },
+            { name: "Carla Mendes", role: "Portugal", image: "/timi-carla.svg", quote: "Foi interessante descobrir melhor esta proposta de mobilidade e perceber como funciona." },
+            { name: "Pedro Almeida", role: "Portugal", image: "/timi-pedro.svg", quote: "Estou a acompanhar o projeto e a conhecer as condições diretamente na plataforma." },
+          ].map((item) => (
+            <article className="timi-testimonial-tile" key={item.name}>
+              <div className="timi-testimonial-person">
+                <img src={item.image} alt={`Retrato ilustrativo de ${item.name}`} />
+                <div><strong>{item.name}</strong><span>{item.role}</span></div>
+              </div>
+              <blockquote>{item.quote}</blockquote>
+              <span className="timi-testimonial-placeholder">TESTEMUNHO DE EXEMPLO</span>
+            </article>
+          ))}
+        </div>
+        <p className="timi-testimonial-note">Nomes, retratos e textos ilustrativos — substituir por testemunhos reais antes de publicar.</p>
+      </section>
+
+      <section className="timi-video-testimonials" aria-labelledby="timi-video-testimonials-title">
+        <div className="timi-testimonials-heading">
+          <span>EM PRIMEIRA PESSOA</span>
+          <h2>Testemunhos em <em>vídeo.</em></h2>
+          <p>Em breve, três experiências partilhadas em vídeo.</p>
+        </div>
+        <div className="timi-video-testimonial-grid">
+          {[1, 2, 3].map((number) => (
+            <div className="timi-video-placeholder" key={number}>
+              <div className={`timi-video-placeholder-art timi-video-placeholder-art-${number}`}>
+                <span className="timi-video-play"><Play size={24} fill="currentColor" /></span>
+                <span className="timi-video-number">VÍDEO 0{number}</span>
+              </div>
+              <div className="timi-video-placeholder-caption"><strong>Testemunho em vídeo</strong><span>Link a adicionar</span></div>
             </div>
-          </div>
-          <div className="timi-testimonial-quote">
-            <span className="timi-quote-mark">“</span>
-            <blockquote>Estou a conhecer melhor o projeto e a descobrir como funciona. Gosto de poder explorar tudo ao meu ritmo.</blockquote>
-            <span className="timi-testimonial-placeholder">TESTEMUNHO DE EXEMPLO · SUBSTITUIR ANTES DE PUBLICAR</span>
-          </div>
-        </article>
+          ))}
+        </div>
       </section>
 
       <section className="timi-final">
