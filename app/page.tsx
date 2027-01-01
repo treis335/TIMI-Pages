@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Bike, CarFront, Users, ShieldAlert } from "lucide-react";
+import { ArrowUpRight, Bike, CarFront, House, Sparkles, ShieldAlert } from "lucide-react";
 import "./timi-funnel.css";
 
 const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
@@ -14,7 +14,7 @@ const MEDIA = {
 function JoinLink({ className = "" }: { className?: string }) {
   return (
     <a className={`timi-v2-cta ${className}`} href={REGISTER_URL} target="_blank" rel="noreferrer">
-      Quero fazer parte <ArrowUpRight size={18} strokeWidth={2.2} />
+      Quero começar hoje <ArrowUpRight size={18} strokeWidth={2.2} />
     </a>
   );
 }
@@ -27,27 +27,34 @@ export default function Home() {
         <JoinLink className="timi-v2-header-cta" />
       </header>
 
-      <section className="timi-v2-hero">
+      <section className="timi-v2-hero timi-v2-hero-opportunity">
         <div className="timi-v2-hero-photo">
           <img src={MEDIA.hero} alt="Mobilidade urbana, fotografia ilustrativa" />
           <div className="timi-v2-photo-shade" />
           <span className="timi-v2-photo-tag">MOBILIDADE PARTILHADA · IMAGEM ILUSTRATIVA</span>
         </div>
         <div className="timi-v2-hero-copy">
-          <span className="timi-v2-kicker"><i /> UMA NOVA FORMA DE PARTICIPAR</span>
-          <h1>A mobilidade<br />está a mudar.<br /><em>Faz parte.</em></h1>
-          <p>Queres ganhar um extra, criar o teu próprio negócio ou trabalhar a partir de casa? Descobre uma nova oportunidade com a TIMI.</p>
+          <span className="timi-v2-kicker"><i /> UMA OPORTUNIDADE PARA TI</span>
+          <h1>Queres ganhar<br />um extra?<br /><em>Começa hoje.</em></h1>
+          <p>Descobre a oportunidade TIMI: desenvolve o teu próprio negócio, cria uma atividade que pode gerar rendimento extra e faz parte de um projeto de mobilidade em crescimento.</p>
           <JoinLink />
-          <div className="timi-v2-hero-foot"><span>Registo direto na plataforma TIMI</span><span className="timi-v2-line" /></div>
+          <div className="timi-v2-hero-foot"><span>Registo direto · Entra e conhece a plataforma</span><span className="timi-v2-line" /></div>
         </div>
-        <div className="timi-v2-hero-index"><b>01</b><span>O FUTURO MOVE-SE</span></div>
+        <div className="timi-v2-hero-index"><b>01</b><span>A TUA PRÓXIMA OPORTUNIDADE</span></div>
+      </section>
+
+      <section className="timi-v2-opportunity-strip">
+        <div><Sparkles size={20} /><span><b>Rendimento extra</b><small>Explora uma nova fonte de rendimento.</small></span></div>
+        <div><House size={20} /><span><b>Possibilidade de trabalhar a partir de casa</b><small>Desenvolve a tua atividade com flexibilidade.</small></span></div>
+        <div><ArrowUpRight size={20} /><span><b>Negócio próprio</b><small>Constrói algo teu, ao teu ritmo.</small></span></div>
       </section>
 
       <section className="timi-v2-intro">
-        <div className="timi-v2-intro-label"><span>01 / A VISÃO</span><i /></div>
+        <div className="timi-v2-intro-label"><span>02 / A OPORTUNIDADE</span><i /></div>
         <div className="timi-v2-intro-content">
-          <h2>Uma oportunidade<br /><em>para criares o teu caminho.</em></h2>
-          <p>Para além de fazeres parte de um projeto de mobilidade, podes desenvolver a tua própria atividade, recomendar a plataforma e criar uma oportunidade de rendimento extra.</p>
+          <h2>Mais do que participar.<br /><em>É criar o teu próprio caminho.</em></h2>
+          <p>A TIMI junta um projeto de mobilidade partilhada a uma oportunidade para desenvolveres a tua própria atividade. Podes dar a conhecer a plataforma, construir a tua rede e procurar gerar rendimento extra.</p>
+          <JoinLink />
         </div>
       </section>
 
@@ -67,35 +74,26 @@ export default function Home() {
       </section>
 
       <section className="timi-v2-participate">
-        <div className="timi-v2-participate-mark"><Users size={27} /></div>
+        <div className="timi-v2-participate-mark"><Sparkles size={27} /></div>
         <div className="timi-v2-participate-copy">
-          <span>FAZ PARTE DA COMUNIDADE TIMI</span>
-          <h2>Queres fazer algo teu?<br /><em>Começa com a TIMI.</em></h2>
-          <p>Dá o primeiro passo para desenvolveres o teu próprio negócio, procurares um rendimento extra e explorares a possibilidade de trabalhar a partir de casa.</p>
+          <span>A TUA OPORTUNIDADE COMEÇA COM UM PASSO</span>
+          <h2>Queres fazer mais<br /><em>com o teu tempo?</em></h2>
+          <p>Conhece a TIMI, cria a tua conta e descobre como podes desenvolver esta oportunidade de negócio.</p>
         </div>
         <JoinLink />
       </section>
 
-      <section className="timi-v2-film">
-        <div className="timi-v2-film-heading"><span>03 / CONHECE A TIMI</span><h2>Vê o projeto<br /><em>em movimento.</em></h2></div>
-        <div className="timi-v2-film-placeholder">
-          <div className="timi-v2-film-grid" />
-          <div className="timi-v2-film-center"><span>TIMI</span><b>APRESENTAÇÃO OFICIAL</b><small>VÍDEO A ADICIONAR</small></div>
-          <span className="timi-v2-film-corner">FILME  /  001</span>
-        </div>
-      </section>
-
       <section className="timi-v2-last">
-        <span>O PRÓXIMO PASSO É TEU</span>
-        <h2>Faz parte<br />do movimento.</h2>
-        <p>Cria a tua conta e descobre como podes fazer parte.</p>
+        <span>ESTÁS À ESPERA DE QUÊ?</span>
+        <h2>O próximo passo<br />pode ser teu.</h2>
+        <p>Regista-te diretamente na TIMI e descobre a oportunidade por dentro.</p>
         <JoinLink />
         <small>O botão abre diretamente a página de registo TIMI.</small>
       </section>
 
       <footer className="timi-v2-footer">
         <div className="timi-v2-footer-top"><Link href="/" className="timi-v2-logo">TIMI<span>®</span></Link><nav><Link href="/projeto">Documentação</Link><Link href="/termos">Termos</Link><Link href="/privacidade">Privacidade</Link></nav></div>
-        <p><ShieldAlert size={14} /> A participação pode envolver risco financeiro. Rendimentos ou resultados apresentados pela plataforma não são garantidos. Consulta os documentos e as condições oficiais antes de tomares qualquer decisão.</p>
+        <p><ShieldAlert size={14} /> A participação pode envolver risco financeiro. A possibilidade de rendimento depende da atividade desenvolvida e das condições aplicáveis; não existem ganhos garantidos. Consulta a documentação e as condições oficiais antes de tomares qualquer decisão.</p>
         <span>Apresentação independente · TIMI</span>
       </footer>
 
