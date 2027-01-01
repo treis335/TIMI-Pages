@@ -1699,3 +1699,90 @@ input,select,textarea{font-size:16px}
 .single-public-bio{margin:20px 0 25px;white-space:pre-wrap}
 .single-public>footer a{color:#a8f36b;font-weight:700;margin-left:4px}
 @media(max-width:760px){.single-preview,.single-public{padding:0 16px}.single-preview-intro{margin-top:45px}.single-preview-grid{grid-template-columns:1fr;gap:18px}.single-preview-card{padding:27px;min-height:0}.single-public-card{margin:35px auto;padding:29px 24px}.single-preview>header,.single-public>header{height:66px}}
+
+
+/* TIMI Pages — no-login sales-page builder */
+.timi-builder{min-height:100vh;background:#080d0c;color:#f2f6f3;padding:0 24px;font-family:'DM Sans',sans-serif}
+.timi-builder-header{height:70px;width:min(1180px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26352c}
+.timi-builder-brand{display:flex;align-items:center;gap:8px;font:700 17px Manrope;color:#f2f6f3}.timi-builder-brand b{color:#a8f36b}
+.timi-builder-header>span{font-size:9px;letter-spacing:1.5px;color:#829087;font-weight:800}
+.timi-builder-intro{width:min(1180px,100%);margin:52px auto 28px}
+.timi-builder-intro>span{font-size:9px;letter-spacing:1.7px;color:#a8f36b;font-weight:800}
+.timi-builder-intro h1{font:800 clamp(38px,5vw,58px)/1.05 Manrope;letter-spacing:-2.5px;margin:14px 0}
+.timi-builder-intro h1 em{font-style:normal;color:#a8f36b}
+.timi-builder-intro p{max-width:570px;color:#9aa9a1;font-size:13px;line-height:1.8}
+.timi-builder-layout{width:min(1180px,100%);margin:0 auto 55px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;align-items:start}
+.timi-builder-form{position:sticky;top:18px;display:grid;gap:16px;padding:22px;border:1px solid #26352c;border-radius:15px;background:#101814}
+.timi-builder-form>div small{font-size:9px;letter-spacing:1.3px;color:#a8f36b;font-weight:800}
+.timi-builder-form h2{font:700 21px Manrope;margin:8px 0}
+.timi-builder-form>div p{font-size:11px;color:#829087;margin:0}
+.timi-builder-form label{display:grid;gap:7px;font-size:12px;color:#c4d1c7;font-weight:700}
+.timi-builder-form label span{display:inline;color:#829087;font-weight:400}
+.timi-builder-form input{width:100%;min-width:0;padding:13px;border:1px solid #344238;border-radius:9px;background:#080d0c;color:#f2f6f3;font:inherit}
+.timi-builder-hint{font-size:10px;line-height:1.6;color:#829087;margin:0}
+.timi-builder-next{display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border:0;border-radius:9px;background:#a8f36b;color:#101710;font-size:12px;font-weight:800;cursor:pointer}
+.timi-builder-preview-wrap{min-width:0}
+.timi-builder-preview-label{display:flex;justify-content:space-between;gap:12px;padding:0 4px 10px;color:#829087;font-size:9px;letter-spacing:1.2px;font-weight:800}
+.timi-sales-page{overflow:hidden;border-radius:16px;background:#f4f7f2;color:#18241b;box-shadow:0 25px 80px #0005}
+.timi-sales-hero{padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 90% 0%,#d3edc6 0%,transparent 42%),linear-gradient(135deg,#f1f8ed,#e9f2f9)}
+.timi-sales-hero>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.timi-sales-logo{font:900 24px Manrope;color:#159b39;letter-spacing:-1.5px}
+.timi-sales-pill{padding:7px 10px;border-radius:30px;background:#fff9;color:#5e7659;font-size:8px;letter-spacing:1px;font-weight:800}
+.timi-sales-hero-copy{max-width:640px;margin:45px auto 30px;text-align:center}
+.timi-sales-hero-copy>small,.timi-sales-content section>small{font-size:9px;letter-spacing:1.7px;color:#65815d;font-weight:800}
+.timi-sales-hero-copy h2{font:800 clamp(30px,4vw,49px)/1.08 Manrope;letter-spacing:-2px;margin:13px 0}
+.timi-sales-hero-copy h2 em{font-style:normal;color:#159b39}
+.timi-sales-hero-copy p{max-width:540px;margin:auto;color:#637264;font-size:13px;line-height:1.8}
+.timi-sales-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:auto}
+.timi-sales-feature-grid>div{display:grid;gap:7px;padding:16px;border:1px solid #dce8d8;border-radius:11px;background:#ffffffc9}
+.timi-sales-feature-grid svg{color:#159b39}
+.timi-sales-feature-grid b{font-size:12px}
+.timi-sales-feature-grid span{font-size:10px;color:#748174}
+.timi-sales-content{padding:clamp(22px,4vw,42px)}
+.timi-sales-content>section:first-child{max-width:650px;margin:0 auto;text-align:center}
+.timi-sales-content h3{font:800 24px/1.2 Manrope;margin:10px 0}
+.timi-sales-content>section:first-child p{font-size:12px;line-height:1.8;color:#657166}
+.timi-sales-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0}
+.timi-sales-steps>div{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #e0e7dc;border-radius:9px}
+.timi-sales-steps b{color:#159b39;font-size:11px}
+.timi-sales-steps span{font-size:10px;font-weight:700;line-height:1.4}
+.timi-sales-rep{display:flex;align-items:center;gap:13px;padding:17px;border-radius:12px;background:#eaf2e6}
+.timi-sales-avatar{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;background:#d2e6c8;color:#477441;font-weight:800}
+.timi-sales-rep>div:nth-child(2){min-width:0;flex:1}
+.timi-sales-rep>div:nth-child(2) small{display:block;color:#71816f;font-size:8px;letter-spacing:1px;font-weight:800}
+.timi-sales-rep h3{font-size:15px;margin:4px 0}
+.timi-sales-rep a{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 14px;border-radius:8px;background:#159b39;color:white;font-size:10px;font-weight:800;white-space:nowrap}
+.timi-sales-disclaimer{margin:18px 0 0;color:#7a877a;font-size:9px;line-height:1.7}
+.timi-builder-footer{width:min(1180px,100%);margin:auto;padding:20px 0 28px;border-top:1px solid #26352c;text-align:center;color:#829087;font-size:10px}
+.timi-sales-public{min-height:100vh;background:#f4f7f2;color:#18241b;font-family:'DM Sans',sans-serif}
+.timi-sales-public-header{height:68px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:#080d0c;color:#f2f6f3}
+.timi-sales-public-brand{font:700 16px Manrope}.timi-sales-public-brand b{color:#a8f36b}
+.timi-sales-public-header>span{font-size:8px;letter-spacing:1.5px;color:#829087}
+.timi-sales-public-hero{padding:48px 24px 38px;text-align:center;background:radial-gradient(ellipse at 90% 0%,#d3edc6 0%,transparent 42%),linear-gradient(135deg,#f1f8ed,#e9f2f9)}
+.timi-sales-public-logo{font:900 25px Manrope;color:#159b39}
+.timi-sales-public-kicker{display:block;margin-top:30px;font-size:9px;letter-spacing:1.7px;color:#65815d;font-weight:800}
+.timi-sales-public-hero h1{font:800 clamp(35px,6vw,58px)/1.06 Manrope;letter-spacing:-2.5px;margin:13px 0}
+.timi-sales-public-hero h1 em{font-style:normal;color:#159b39}
+.timi-sales-public-hero>p{max-width:580px;margin:0 auto;color:#637264;font-size:13px;line-height:1.8}
+.timi-sales-public-features{display:grid;grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;gap:12px;margin:28px auto 0}
+.timi-sales-public-features>div{display:grid;justify-items:center;gap:7px;padding:17px;border:1px solid #dce8d8;border-radius:11px;background:#ffffffc9}
+.timi-sales-public-features svg{color:#159b39}.timi-sales-public-features b{font-size:12px}.timi-sales-public-features span{font-size:10px;color:#748174}
+.timi-sales-public-body{width:min(760px,calc(100% - 32px));margin:0 auto;padding:38px 0}
+.timi-sales-public-body>div:first-child{text-align:center}
+.timi-sales-public-body>div:first-child>span{font-size:9px;letter-spacing:1.6px;color:#65815d;font-weight:800}
+.timi-sales-public-body h2{font:800 25px/1.2 Manrope;margin:10px 0}
+.timi-sales-public-body>div:first-child p{color:#657166;font-size:12px;line-height:1.8}
+.timi-sales-public-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:28px 0}
+.timi-sales-public-steps>div{display:flex;gap:9px;align-items:center;padding:13px;border:1px solid #e0e7dc;border-radius:9px}
+.timi-sales-public-steps b{color:#159b39;font-size:11px}.timi-sales-public-steps span{font-size:10px;font-weight:700;line-height:1.4}
+.timi-sales-public-rep{display:flex;align-items:center;gap:13px;padding:17px;border-radius:12px;background:#eaf2e6}
+.timi-sales-public-avatar{width:50px;height:50px;flex:none;overflow:hidden;display:grid;place-items:center;border-radius:50%;background:#d2e6c8;color:#477441;font-weight:800}
+.timi-sales-public-avatar img{width:100%;height:100%;object-fit:cover}
+.timi-sales-public-rep>div:nth-child(2){min-width:0;flex:1}
+.timi-sales-public-rep small{display:block;color:#71816f;font-size:8px;letter-spacing:1px;font-weight:800}
+.timi-sales-public-rep h2{font-size:16px;margin:4px 0}.timi-sales-public-rep>div:nth-child(2)>span{font-size:10px;color:#71816f}
+.timi-sales-public-rep a{display:flex;align-items:center;gap:7px;padding:12px;border-radius:8px;background:#159b39;color:white;font-size:10px;font-weight:800;white-space:nowrap}
+.timi-sales-public-disclaimer{margin:18px 0 0;color:#7a877a;font-size:9px;line-height:1.7}
+.timi-sales-public-footer{padding:20px 16px;background:#080d0c;text-align:center;color:#829087;font-size:10px}
+@media(max-width:760px){.timi-builder{padding:0 14px}.timi-builder-header{height:62px}.timi-builder-header>span{font-size:7px}.timi-builder-intro{margin:38px auto 22px}.timi-builder-layout{grid-template-columns:1fr;gap:14px}.timi-builder-form{position:relative;top:auto}.timi-builder-preview-wrap{grid-row:2}.timi-sales-hero{padding:23px 16px}.timi-sales-hero-copy{margin:30px auto 22px}.timi-sales-content{padding:23px 16px}.timi-sales-steps,.timi-sales-public-steps{grid-template-columns:1fr}.timi-sales-rep,.timi-sales-public-rep{flex-wrap:wrap}.timi-sales-rep a,.timi-sales-public-rep a{width:100%}.timi-sales-public-hero{padding:35px 17px 28px}.timi-sales-public-body{padding:30px 0}}
+@media(max-width:390px){.timi-builder-preview-label{font-size:7px}.timi-sales-feature-grid{grid-template-columns:1fr}.timi-sales-public-features{grid-template-columns:1fr 1fr}.timi-sales-public-features>div{padding:12px 8px}}
