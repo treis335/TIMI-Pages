@@ -592,3 +592,49 @@
   letter-spacing:1.2px;
   text-transform:uppercase;
 }
+
+
+/* Mobile: imagem de destaque maior e melhor integrada com o texto */
+@media(max-width:760px){
+  .timi-hero{
+    min-height:850px;
+    min-height:max(850px,calc(100svh - 70px));
+    align-items:flex-end;
+  }
+  .timi-hero-image{
+    background-size:cover;
+    background-position:64% 24%;
+  }
+  .timi-hero:before{
+    background:
+      linear-gradient(180deg,#05080612 0%,#05080620 34%,#050806a8 57%,#050806f2 78%,#050806 100%),
+      linear-gradient(90deg,#05080648 0%,transparent 80%);
+  }
+  .timi-hero-content{
+    padding:390px 0 76px;
+  }
+  .timi-hero h1{
+    max-width:11ch;
+    font-size:clamp(46px,11.8vw,66px);
+    line-height:1;
+    letter-spacing:-3.2px;
+    text-wrap:balance;
+  }
+  .timi-hero-content>p{
+    max-width:34ch;
+    font-size:14px;
+    line-height:1.65;
+  }
+  .timi-video-testimonial-grid{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+  .timi-video-placeholder-caption{
+    padding:15px 16px;
+  }
+}
+@media(min-width:761px){
+  .timi-video-testimonial-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
