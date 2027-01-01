@@ -1786,3 +1786,10 @@ input,select,textarea{font-size:16px}
 .timi-sales-public-footer{padding:20px 16px;background:#080d0c;text-align:center;color:#829087;font-size:10px}
 @media(max-width:760px){.timi-builder{padding:0 14px}.timi-builder-header{height:62px}.timi-builder-header>span{font-size:7px}.timi-builder-intro{margin:38px auto 22px}.timi-builder-layout{grid-template-columns:1fr;gap:14px}.timi-builder-form{position:relative;top:auto}.timi-builder-preview-wrap{grid-row:2}.timi-sales-hero{padding:23px 16px}.timi-sales-hero-copy{margin:30px auto 22px}.timi-sales-content{padding:23px 16px}.timi-sales-steps,.timi-sales-public-steps{grid-template-columns:1fr}.timi-sales-rep,.timi-sales-public-rep{flex-wrap:wrap}.timi-sales-rep a,.timi-sales-public-rep a{width:100%}.timi-sales-public-hero{padding:35px 17px 28px}.timi-sales-public-body{padding:30px 0}}
 @media(max-width:390px){.timi-builder-preview-label{font-size:7px}.timi-sales-feature-grid{grid-template-columns:1fr}.timi-sales-public-features{grid-template-columns:1fr 1fr}.timi-sales-public-features>div{padding:12px 8px}}
+
+/* Direct TIMI registration conversion */
+.timi-sales-register{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:24px auto 0;padding:15px 24px;border-radius:10px;background:#159b39;color:#fff;font-size:13px;font-weight:800;text-align:center;box-shadow:0 8px 22px #159b3930;transition:transform .18s,background .18s}
+.timi-sales-register:hover{background:#107d2e;transform:translateY(-1px)}
+.timi-sales-register-bottom{width:100%;margin:24px 0 0;background:#172d20;color:#fff;border:1px solid #b5d6a8}
+.timi-sales-register-bottom:hover{background:#21442e}
+@media(max-width:600px){.timi-sales-register{width:100%;padding:15px 16px}.timi-sales-register-bottom{margin-top:20px}}
