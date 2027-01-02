@@ -27,7 +27,7 @@ export default function TermsPage() {
       <p className="legal-lead">Condições preliminares para revisão. A versão contratual final e a identificação do prestador serão completadas antes de aceitar pagamentos ou abrir o serviço comercialmente.</p>
       {sections.map(([title,body])=><section key={title}><h2>{title}</h2><p>{body}</p></section>)}
       <p className="legal-warning">Pré-lançamento: estas condições não substituem a revisão jurídica nem constituem uma oferta comercial ativa.</p>
-      <Link href="/demo" className="text-link">Ver os dois modelos <span>↗</span></Link>
+      <div className="legal-related-links"><Link href="/privacidade" className="text-link">Política de privacidade <span>↗</span></Link><Link href="/cookies" className="text-link">Política de cookies <span>↗</span></Link></div>
     </article>
   </main>;
 }
