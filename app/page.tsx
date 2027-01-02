@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Bike, Globe2, Play, Sparkles } from "lucide-react";
 import "./timi-funnel.css";
+import ConsentVideo from "./components/consent-video";
 
 const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
 
@@ -52,14 +53,7 @@ export default function Home() {
           <p>Começa por conhecer melhor o projeto através desta apresentação.</p>
         </div>
         <div className="timi-video-frame">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/--sCm6fQ2_A?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3"
-            title="Vídeo de apresentação da TIMI"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
+          <ConsentVideo videoId="--sCm6fQ2_A" title="Vídeo de apresentação da TIMI" />
         </div>
       </section>
 
@@ -125,14 +119,7 @@ export default function Home() {
           ].map((video) => (
             <article className="timi-video-placeholder" key={video.id}>
               <div className="timi-video-embed">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`}
-                  title={video.title}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
+                <ConsentVideo videoId={video.id} title={video.title} />
               </div>
               <div className="timi-video-placeholder-caption"><strong>{video.title}</strong><span>Vídeo TIMI</span></div>
             </article>
