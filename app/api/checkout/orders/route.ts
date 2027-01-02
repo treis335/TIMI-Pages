@@ -9,7 +9,11 @@ export const runtime = "nodejs";
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const payload: unknown = await request.json();
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      return NextResponse.json({ message: "Pedido inválido." }, { status: 400 });
+    }
+    body = payload as Record<string, unknown>;
   } catch {
     return NextResponse.json({ message: "Pedido inválido." }, { status: 400 });
   }
