@@ -152,8 +152,14 @@ export default function Home() {
         <div className="timi-footer-top">
           <Link href="/" className="timi-logo">TIMI<span>®</span></Link>
         </div>
-        <p className="timi-footer-disclosure">Página de apresentação independente. Não é o site oficial da TIMI nem representa a empresa. Consulta sempre a informação e as condições oficiais antes de qualquer adesão.</p>
-        <small>© {new Date().getFullYear()} · Apresentação da TIMI</small>
+        <p className="timi-footer-disclosure">Apresentação independente. Não representa a TIMI. Consulta as condições oficiais antes de aderir.</p>
+        <nav className="timi-footer-links" aria-label="Informação legal">
+          <Link href="/informacao">Sobre esta página</Link>
+          <Link href="/privacidade">Privacidade</Link>
+          <Link href="/cookies">Cookies</Link>
+          <Link href="/termos">Termos</Link>
+        </nav>
+        <small>© {new Date().getFullYear()} · Apresentação independente</small>
       </footer>
 
     </main>
