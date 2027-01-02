@@ -1,7 +1,0 @@
-"use client";
-import {FormEvent,useState} from "react";
-export default function AdminLoginForm({onAuthenticated,onError}:{onAuthenticated:()=>void;onError:(message:string)=>void}) {
- const [password,setPassword]=useState(""); const [busy,setBusy]=useState(false);
- async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();onError("");setBusy(true);try{const r=await fetch("/api/admin/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Acesso recusado.");setPassword("");onAuthenticated();}catch(err){onError(err instanceof Error?err.message:"Não foi possível entrar.");}finally{setBusy(false);}}
- return <form onSubmit={submit} style={{display:"grid",gap:10,marginTop:22}}><label htmlFor="admin-password" style={{fontSize:12,fontWeight:700}}>Palavra-passe de administração</label><input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required style={{width:"100%",minHeight:48,padding:"0 13px",borderRadius:9,border:"1px solid #cbd6cc",background:"#fff",color:"#17221b",font:"inherit"}}/><button disabled={busy} className="button button-primary" style={{width:"100%"}}>{busy?"A validar…":"Entrar na administração"}</button></form>;
-}
