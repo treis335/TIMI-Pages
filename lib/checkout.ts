@@ -4,7 +4,7 @@ export const RESERVED_SLUGS = new Set([
 ]);
 
 export function normalizeSlug(value: string) {
-  return value.trim().toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "");
+  return value.trim().toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "");
 }
 
 export function validateSlug(value: string) {
