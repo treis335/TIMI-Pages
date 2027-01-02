@@ -7,6 +7,8 @@ type OrderResult = {
   hostname: string;
   expiresAt: string;
   message: string;
+  testPaymentEnabled?: boolean;
+  testPaid?: boolean;
 };
 
 export default function CheckoutPage() {
@@ -16,6 +18,7 @@ export default function CheckoutPage() {
   const [slug, setSlug] = useState("");
   const [availability, setAvailability] = useState("");
   const [loading, setLoading] = useState(false);
+  const [paying, setPaying] = useState(false);
   const [result, setResult] = useState<OrderResult | null>(null);
   const [error, setError] = useState("");
 
@@ -52,6 +55,26 @@ export default function CheckoutPage() {
     }
   }
 
+  async function simulatePayment() {
+    if (!result || paying) return;
+    setPaying(true);
+    setError("");
+    try {
+      const response = await fetch("/api/checkout/test-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId: result.orderId }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message ?? "Não foi possível simular o pagamento.");
+      setResult({ ...result, testPaid: true });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Ocorreu um erro.");
+    } finally {
+      setPaying(false);
+    }
+  }
+
   return (
     <main style={{ minHeight: "100vh", background: "#080d0c", color: "#f2f6f3", padding: "48px 18px", fontFamily: "Arial, sans-serif" }}>
       <section style={{ width: "min(520px, 100%)", margin: "0 auto" }}>
@@ -62,11 +85,19 @@ export default function CheckoutPage() {
 
         {result ? (
           <div style={{ marginTop: 28, padding: 24, border: "1px solid #a8f36b66", borderRadius: 12, background: "#101816" }}>
-            <p style={{ color: "#a8f36b", fontWeight: 800 }}>Pedido criado</p>
+            <p style={{ color: "#a8f36b", fontWeight: 800 }}>{result.testPaid ? "Pagamento de teste concluído" : "Pedido criado"}</p>
             <h2 style={{ overflowWrap: "anywhere" }}>{result.hostname}</h2>
-            <p style={{ color: "#9aa9a1", fontSize: 13 }}>{result.message}</p>
+            <p style={{ color: "#9aa9a1", fontSize: 13 }}>{result.testPaid ? "O pagamento fictício foi registado. A página de teste está ativa." : result.message}</p>
             <p style={{ fontSize: 12, color: "#9aa9a1" }}>Código do pedido: <strong style={{ color: "#fff" }}>{result.orderId}</strong></p>
-            <p style={{ fontSize: 12, color: "#9aa9a1" }}>Reserva válida até {new Date(result.expiresAt).toLocaleString("pt-PT")}.</p>
+            {!result.testPaid && <p style={{ fontSize: 12, color: "#9aa9a1" }}>Reserva válida até {new Date(result.expiresAt).toLocaleString("pt-PT")}.</p>}
+            {result.testPaid ? (
+              <a href={`/p/${slug}`} style={{ display: "block", marginTop: 20, textAlign: "center", textDecoration: "none", borderRadius: 8, padding: 15, background: "#a8f36b", color: "#10170e", fontSize: 13, fontWeight: 800 }}>Abrir página de teste</a>
+            ) : result.testPaymentEnabled ? (
+              <button type="button" disabled={paying} onClick={simulatePayment} style={{ ...primaryButton, width: "100%", marginTop: 20, opacity: paying ? 0.65 : 1 }}>
+                {paying ? "A simular pagamento..." : "Simular pagamento fictício"}
+              </button>
+            ) : null}
+            {result.testPaymentEnabled && <p style={{ color: "#e5bd70", fontSize: 11, lineHeight: 1.6, marginTop: 14 }}>Modo de teste: não será movimentado qualquer dinheiro.</p>}
           </div>
         ) : (
           <form onSubmit={submit} style={{ display: "grid", gap: 16, marginTop: 28 }}>
@@ -85,7 +116,8 @@ export default function CheckoutPage() {
             {error && <p role="alert" style={{ color: "#ff9d9d", fontSize: 13 }}>{error}</p>}
           </form>
         )}
-        <p style={{ color: "#718078", fontSize: 11, lineHeight: 1.7, marginTop: 24 }}>Nesta fase, o formulário apenas prepara o pedido e reserva o endereço. Não cobra nem inicia qualquer pagamento.</p>
+        {result && error && <p role="alert" style={{ color: "#ff9d9d", fontSize: 13, marginTop: 14 }}>{error}</p>}
+        <p style={{ color: "#718078", fontSize: 11, lineHeight: 1.7, marginTop: 24 }}>Nesta fase, o formulário apenas prepara o pedido e reserva o endereço. Não cobra nem inicia qualquer pagamento real.</p>
       </section>
     </main>
   );

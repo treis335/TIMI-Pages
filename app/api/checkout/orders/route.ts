@@ -92,6 +92,7 @@ export async function POST(request: NextRequest) {
       hostname: `${slugResult.slug}.${domain}`,
       expiresAt: expiresAt.toDate().toISOString(),
       status: "draft",
+      testPaymentEnabled: process.env.TEST_PAYMENTS_ENABLED === "true",
       message: "Pedido criado e endereço reservado temporariamente. Ainda não foi efetuado qualquer pagamento.",
     }, { status: 201 });
   } catch {
