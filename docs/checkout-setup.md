@@ -38,7 +38,9 @@ Depois de instalar as dependências e configurar as variáveis, testar:
 - `/api/checkout/availability?slug=teste` — verificação de disponibilidade.
 - `POST /api/checkout/orders` — criação do pedido e reserva transacional.
 
-A reserva dura 30 minutos. Um pedido criado fica em `draft`; não existe pagamento nem publicação nesta etapa.
+A reserva dura 30 minutos. Um pedido criado fica em `draft`. Com `TEST_PAYMENTS_ENABLED=true`, o checkout apresenta um botão de simulação. A simulação muda o estado para `paid_test`, regista `paymentMode=simulation` e cria um documento de página com `status=test_active` e `isTest=true`. A página fica acessível apenas no caminho `/p/{slug}` e mostra um aviso de teste; ainda não existe resolução de subdomínios wildcard. O endpoint só aceita encomendas com reserva válida e impede processamento duplicado.
+
+**Atenção:** este modo é exclusivamente para um ambiente de testes controlado. Não o deixar ativo num lançamento público e nunca o confundir com confirmação de fundos.
 
 ## Ainda por decidir
 
