@@ -256,3 +256,21 @@
   .timi-footer-links a{font-size:10px}
   .timi-footer>small{display:block;margin-top:12px}
 }
+
+.timi-video-consent{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:24px;text-align:center;
+  background:radial-gradient(ellipse at 50% 35%,#1d3524 0%,#080d0a 72%);
+}
+.timi-video-consent-icon{
+  width:54px;height:54px;display:grid;place-items:center;border:1px solid #c2ff7270;
+  border-radius:50%;background:#c2ff7215;color:var(--green);
+}
+.timi-video-consent strong{font:700 clamp(13px,2vw,17px) Manrope;color:#f3f8f1}
+.timi-video-consent p{max-width:390px;margin:0;color:#aab8ac;font-size:11px;line-height:1.6}
+.timi-video-consent button{
+  min-height:42px;padding:0 20px;border:1px solid #d5ff9b;border-radius:4px;
+  background:var(--green);color:#10170e;font-size:11px;font-weight:800;cursor:pointer;
+}
+.timi-video-consent button:hover{background:#d6ffa5}
+.timi-video-consent button:focus-visible{outline:2px solid #fff;outline-offset:4px}
