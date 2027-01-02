@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All customer, order, reservation and payment data is server-only.
+    // The Next.js server accesses Firestore through Firebase Admin.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
