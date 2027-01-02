@@ -3,19 +3,19 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacidade | TIMI Pages",
-  description: "Informação preliminar sobre os dados tratados pela plataforma independente TIMI Pages.",
+  title: "Privacidade | TIMI",
+  description: "Informação sobre privacidade nesta página independente de apresentação da TIMI.",
 };
 
 const sections = [
-  ["1. Responsável pelo tratamento", "A TIMI Pages é uma plataforma independente de criação e alojamento de landing pages. Esta página ainda não contém a identificação legal completa do responsável pelo tratamento nem os respetivos contactos. Esses elementos têm de ser preenchidos e confirmados antes da abertura comercial."],
-  ["2. Dados da conta", "Para criar uma conta são pedidos o nome, o número de telemóvel e uma palavra-passe. O número funciona apenas como identificador de acesso e não é confirmado por SMS. A autenticação é processada pelo Supabase Auth; a aplicação não guarda a palavra-passe em texto simples. Não enviamos emails, SMS ou códigos de autenticação."],
-  ["3. Dados da landing page", "O utilizador pode publicar nome, apresentação, localidade, contacto WhatsApp, fotografia e outros textos escolhidos por si. Estes conteúdos ficam visíveis publicamente no endereço da página. Não publiques dados pessoais de terceiros sem autorização."],
-  ["4. Formulários de contacto", "O formulário de contacto público está desativado por defeito. Só será ativado quando a política estiver completa e os textos de consentimento forem validados. Quando estiver ativo, poderá recolher nome, email, WhatsApp opcional e mensagem, para encaminhar o pedido ao responsável pela página. A TIMI Pages não verifica a identidade, a condição de representante, a veracidade dos dados ou a atividade TIMI."],
-  ["5. Fornecedores e alojamento", "A plataforma utiliza Supabase para autenticação, base de dados e armazenamento de fotografias, e Vercel para alojamento da aplicação. A localização, os papéis de cada fornecedor, os prazos de conservação e os mecanismos de transferência de dados devem ser confirmados e descritos em detalhe antes do lançamento comercial."],
-  ["6. Conservação e direitos", "Os prazos concretos de conservação ainda têm de ser definidos. Antes do lançamento, serão publicados os meios de contacto para solicitar acesso, retificação, apagamento, limitação ou oposição ao tratamento, bem como para apresentar reclamação à Comissão Nacional de Proteção de Dados, nos termos aplicáveis."],
-  ["7. Segurança", "A plataforma utiliza controlos de acesso, sessões protegidas, permissões de base de dados e limites de tentativas. Nenhum sistema pode garantir segurança absoluta."],
-  ["8. Atualizações", "Esta política será atualizada quando os dados tratados, fornecedores ou funcionalidades mudarem. A versão final e a data de entrada em vigor serão publicadas antes da abertura comercial."],
+  ["1. Âmbito desta página", "Esta é uma página independente de apresentação. Não disponibiliza contas, áreas reservadas, formulários de contacto, comentários ou funcionalidades para publicar perfis. Não pedimos que introduzas aqui o teu nome, email, telefone, palavra-passe ou outros dados pessoais."],
+  ["2. Registo na plataforma TIMI", "Quando selecionas um botão de registo, és encaminhado para um site externo da plataforma TIMI através de um link de referência. Qualquer informação que decidas fornecer nesse site é recolhida e tratada pelos responsáveis dessa plataforma, de acordo com os respetivos termos e políticas. Esta página não recebe os dados que introduzires no registo externo."],
+  ["3. Dados técnicos e alojamento", "Como acontece com qualquer site, o fornecedor de alojamento e a infraestrutura técnica podem processar informação necessária para entregar e proteger a página, como endereço IP, data e hora do pedido, endereço solicitado, navegador e dados técnicos de diagnóstico. Esta informação é tratada ao nível do serviço de alojamento, não através de formulários ou bases de dados próprios desta página. Os detalhes e prazos dependem dos registos e condições do fornecedor de alojamento."],
+  ["4. Vídeos, imagens e tipos de letra", "Os vídeos do YouTube só são incorporados depois de selecionares «Reproduzir vídeo». Nesse momento, o teu navegador liga-se ao YouTube e a Google poderá receber dados técnicos e informação sobre a reprodução. Algumas imagens podem ser carregadas a partir da Unsplash e os tipos de letra a partir do Google Fonts; esses fornecedores podem receber pedidos técnicos do teu navegador quando os recursos são carregados."],
+  ["5. Analítica, publicidade e armazenamento", "Esta página não tem formulários próprios, sistema de contas, base de dados de visitantes, ferramentas próprias de analítica ou publicidade configuradas intencionalmente. Não guardamos localmente os dados de registo da TIMI nem recebemos os dados submetidos na plataforma externa."],
+  ["6. Ligações externas", "Ao saíres desta página através de um link, passas a estar sujeito às políticas, termos e práticas do site de destino. Recomendamos que consultes a política de privacidade da TIMI antes de forneceres informação pessoal na respetiva plataforma."],
+  ["7. Responsável e contacto", "Esta apresentação é mantida de forma independente. Os dados de identificação e contacto do responsável por esta página devem ser disponibilizados neste documento antes de qualquer utilização comercial que os torne legalmente obrigatórios."],
+  ["8. Atualizações", "Esta informação será atualizada se forem adicionados formulários, funcionalidades, ferramentas de medição, publicidade ou outros serviços que alterem o tratamento de dados."],
 ];
 
 export default function PrivacyPage() {
@@ -24,10 +24,10 @@ export default function PrivacyPage() {
     <article className="legal-card">
       <div className="eyebrow">TRANSPARÊNCIA</div>
       <h1>Política de privacidade</h1>
-      <p className="legal-lead">Documento preliminar de pré-lançamento. A identificação legal do responsável, contactos, prazos de conservação e restantes elementos obrigatórios têm de ser completados e revistos antes da abertura comercial.</p>
+      <p className="legal-lead">Esta página serve apenas para apresentar informação sobre a TIMI e encaminhar visitantes para a plataforma externa. Não existe registo de utilizadores nem recolha de contactos através desta página.</p>
       {sections.map(([title,body])=><section key={title}><h2>{title}</h2><p>{body}</p></section>)}
-      <p className="legal-warning">Pré-lançamento: o formulário de contacto permanece desativado até à conclusão e validação desta política.</p>
-      <Link href="/demo" className="text-link">Ver os dois modelos <span>↗</span></Link>
+      <p className="legal-warning">Nota: o fornecedor de alojamento e os serviços externos podem tratar dados técnicos quando visitas a página ou reproduzes conteúdos. Esta política não substitui a política de privacidade da plataforma TIMI.</p>
+      <div className="legal-related-links"><Link href="/cookies" className="text-link">Política de cookies <span>↗</span></Link><Link href="/termos" className="text-link">Condições de utilização <span>↗</span></Link></div>
     </article>
   </main>;
 }

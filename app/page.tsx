@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ArrowUpRight, Bike, Globe2, Play, Sparkles } from "lucide-react";
 import "./timi-funnel.css";
+import ConsentVideo from "./components/consent-video";
 
 const REGISTER_URL = "https://timikfu.com/#/pages/login/registerView?code=da8l64";
 
 function JoinLink({ className = "" }: { className?: string }) {
   return (
     <a className={`timi-cta ${className}`} href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
-      Quero conhecer a TIMI <ArrowUpRight size={19} strokeWidth={2.3} />
+      Registar gratuitamente <ArrowUpRight size={19} strokeWidth={2.3} />
     </a>
   );
 }
@@ -17,7 +18,11 @@ export default function Home() {
     <main className="timi-page">
       <header className="timi-header">
         <Link href="/" className="timi-logo" aria-label="TIMI">TIMI<span>®</span></Link>
-        <JoinLink className="timi-header-cta" />
+        <nav className="timi-nav" aria-label="Navegação principal">
+          <a href="#video">Apresentação</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#videos">Vídeos</a>
+        </nav>
       </header>
 
       <section className="timi-hero">
@@ -30,7 +35,7 @@ export default function Home() {
             <JoinLink />
             <a className="timi-watch-link" href="#video"><Play size={16} fill="currentColor" /> Ver apresentação</a>
           </div>
-          <span className="timi-hero-note">Conhece o projeto. Explora a informação. Decide ao teu ritmo.</span>
+          <span className="timi-hero-note"><i /> Registo gratuito. Sem compromisso.</span>
         </div>
         <span className="timi-image-note">TIMI · MOBILIDADE PARTILHADA</span>
       </section>
@@ -48,26 +53,15 @@ export default function Home() {
           <p>Começa por conhecer melhor o projeto através desta apresentação.</p>
         </div>
         <div className="timi-video-frame">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/--sCm6fQ2_A"
-            title="Vídeo de apresentação da TIMI"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
-        </div>
-        <div className="timi-video-action">
-          <span>JÁ CONSEGUES IMAGINAR-TE NESTE PROJETO?</span>
-          <JoinLink />
+          <ConsentVideo videoId="--sCm6fQ2_A" title="Vídeo de apresentação da TIMI" />
         </div>
       </section>
 
-      <section className="timi-how">
+      <section className="timi-how" id="como-funciona">
         <div className="timi-section-heading">
           <span>COMEÇA POR AQUI</span>
           <h2>Conhecer é o primeiro passo.</h2>
-          <p>Uma forma simples de descobrires o que a TIMI tem para apresentar.</p>
+          <p>Conhece a proposta, explora a plataforma e decide com toda a informação.</p>
         </div>
         <div className="timi-steps">
           <article className="timi-step-card">
@@ -80,7 +74,7 @@ export default function Home() {
           </article>
           <article className="timi-step-card">
             <div className="timi-step-top"><span className="timi-step-icon"><ArrowUpRight size={23} /></span><span className="timi-step-number">03 <i>/ 03</i></span></div>
-            <div className="timi-step-copy"><h3>Conhece as condições</h3><p>Consulta as opções, os custos e as regras diretamente na plataforma TIMI.</p></div>
+            <div className="timi-step-copy"><h3>Decide ao teu ritmo</h3><p>Depois de conheceres a plataforma, decides se queres avançar para a ativação.</p></div>
           </article>
         </div>
       </section>
@@ -109,7 +103,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="timi-video-testimonials" aria-labelledby="timi-video-testimonials-title">
+      <section className="timi-video-testimonials" id="videos" aria-labelledby="timi-video-testimonials-title">
         <div className="timi-testimonials-heading">
           <span>CONHECE MELHOR A TIMI</span>
           <h2 id="timi-video-testimonials-title">Vídeos para descobrir <em>o projeto.</em></h2>
@@ -125,14 +119,7 @@ export default function Home() {
           ].map((video) => (
             <article className="timi-video-placeholder" key={video.id}>
               <div className="timi-video-embed">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-                  title={video.title}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
+                <ConsentVideo videoId={video.id} title={video.title} />
               </div>
               <div className="timi-video-placeholder-caption"><strong>{video.title}</strong><span>Vídeo TIMI</span></div>
             </article>
@@ -143,20 +130,25 @@ export default function Home() {
       <section className="timi-final">
         <span>O PRÓXIMO PASSO É TEU</span>
         <h2>O futuro está em movimento.<br /><em>Vem descobri-lo.</em></h2>
-        <p>Entra na plataforma TIMI e conhece todos os detalhes do projeto.</p>
+        <p>Cria a tua conta gratuitamente, conhece a plataforma e decide depois se queres avançar.</p>
         <JoinLink />
-        <small>O registo é efetuado diretamente na plataforma TIMI.</small>
+        <small>O registo é gratuito. A ativação é uma decisão posterior.</small>
       </section>
 
       <footer className="timi-footer">
         <div className="timi-footer-top">
           <Link href="/" className="timi-logo">TIMI<span>®</span></Link>
         </div>
-        <p className="timi-footer-disclosure">Página de apresentação independente. Não é o site oficial da TIMI nem representa a empresa. Consulta sempre a informação e as condições oficiais antes de qualquer adesão.</p>
-        <small>© {new Date().getFullYear()} · Apresentação da TIMI</small>
+        <p className="timi-footer-disclosure">Apresentação independente. Não representa a TIMI. Consulta as condições oficiais antes de aderir.</p>
+        <nav className="timi-footer-links" aria-label="Informação legal">
+          <Link href="/informacao">Sobre esta página</Link>
+          <Link href="/privacidade">Privacidade</Link>
+          <Link href="/cookies">Cookies</Link>
+          <Link href="/termos">Termos</Link>
+        </nav>
+        <small>© {new Date().getFullYear()} · Apresentação independente</small>
       </footer>
 
-      <div className="timi-mobile-cta"><JoinLink /></div>
     </main>
   );
 }

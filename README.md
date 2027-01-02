@@ -1,58 +1,30 @@
 # TIMI Pages
 
-Ferramenta independente para construir páginas de apresentação e venda da proposta TIMI, personalizadas com os dados de cada representante.
+Página estática e independente de apresentação da TIMI.
 
-## Experiência pretendida
+## Objetivo
 
-O percurso público começa diretamente no construtor:
-1. Introduzir nome, localidade opcional e WhatsApp.
-2. Ver a página TIMI a atualizar em tempo real.
-3. Publicar e partilhar um link pessoal (publicação anónima ainda em desenvolvimento).
+- Apresentar a proposta TIMI numa landing page única.
+- Mostrar vídeos e imagens informativos.
+- Encaminhar visitantes para o registo gratuito na plataforma externa TIMI através do link de referência.
+- Explicar que a página é independente e não representa oficialmente a TIMI.
 
-Não é necessário criar conta para experimentar o construtor. O produto não deve expor login, dashboard ou backoffice no percurso público.
-
-## Modelo público
-
-Todas as páginas usam o mesmo modelo de apresentação TIMI:
-- Apresentação dos equipamentos de mobilidade elétrica.
-- Explicação geral do modelo de parceria.
-- Identificação e contacto do representante.
-- Nota de transparência: preços, recompensas e condições devem ser confirmados na documentação oficial em vigor; não há rendimentos garantidos.
-
-Não são publicados exemplos de rendimentos como garantias, nem se valida a identidade ou o estatuto de representante TIMI.
-
-## Stack e independência
+## Arquitetura
 
 - Next.js 15 e React 19.
-- Supabase Postgres e Storage.
-- Vercel.
-
-A infraestrutura TIMI Pages é independente de outros projetos. Nunca reutilizar chaves, projetos ou contas do SiteFácil.
-
-## Variáveis de ambiente
-
-Usar `TIMI-ENV.example` como referência:
-
-- `TIMI_SUPABASE_URL`
-- `TIMI_SUPABASE_ANON_KEY`
-- `TIMI_SUPABASE_SERVICE_ROLE_KEY` — apenas server-side.
-- `TIMI_ADMIN_SECRET` — legado/admin, não faz parte do percurso público.
-- `TIMI_RATE_LIMIT_SECRET` — opcional.
-- `TIMI_LEADS_ENABLED=false` — manter desativado até concluir a revisão legal.
-- `NEXT_PUBLIC_SITE_URL` — URL pública da aplicação.
+- Vercel para alojamento.
+- Sem Supabase, base de dados, autenticação, contas, backoffice ou API própria.
+- Sem formulários de contacto, recolha de leads ou armazenamento de dados de visitantes.
+- Os dados introduzidos no registo são fornecidos diretamente à plataforma externa TIMI, fora deste site.
 
 ## Rotas
 
-- `/` — apresentação do construtor.
-- `/preview` — construtor e pré-visualização em tempo real.
-- `/p/[slug]` — página pública TIMI.
-- `/entrar` e `/dashboard` — redirecionam para o construtor.
-
-## Base de dados
-
-O projeto Supabase exclusivo é `rydrypucfwmahpbusvyz`. As páginas públicas são servidas através da vista `timi_public_profiles`, que usa `security_invoker` e expõe apenas os campos necessários.
-
-A publicação persistente sem login ainda precisa de ser implementada com controlo de edição anónimo, rate limiting e proteção contra abuso. Não aplicar alterações à base de dados sem migration revista.
+- `/` — landing page principal.
+- `/informacao` — informação sobre esta apresentação.
+- `/projeto` — informação geral e ligações oficiais.
+- `/privacidade` — política de privacidade.
+- `/cookies` — política de cookies.
+- `/termos` — condições de utilização.
 
 ## Desenvolvimento
 
@@ -63,7 +35,4 @@ npm run build
 npm run dev
 ```
 
-Antes do lançamento:
-- Implementar e testar a publicação anónima segura.
-- Completar a revisão legal e de privacidade.
-- Confirmar todos os conteúdos comerciais com a documentação oficial atualizada.
+Não adicionar autenticação, base de dados, formulários, tracking ou funcionalidades de backoffice sem uma decisão explícita.
