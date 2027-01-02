@@ -1,13 +1,2 @@
-TIMI_SUPABASE_URL=
-TIMI_SUPABASE_ANON_KEY=
-TIMI_SUPABASE_SERVICE_ROLE_KEY=
-NEXT_PUBLIC_SITE_URL=
-
-# Optional. If omitted, the server derives the HMAC key from the server-only service role key.
-TIMI_RATE_LIMIT_SECRET=
-
-# Required for the separate /admin area; use a random secret of at least 32 characters.
-TIMI_ADMIN_SECRET=
-
-# Keep false until the privacy policy and controller details are complete and reviewed.
-TIMI_LEADS_ENABLED=false
+# Optional canonical URL used by sitemap and metadata.
+NEXT_PUBLIC_SITE_URL=https://example.com
