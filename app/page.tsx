@@ -17,7 +17,11 @@ export default function Home() {
     <main className="timi-page">
       <header className="timi-header">
         <Link href="/" className="timi-logo" aria-label="TIMI">TIMI<span>®</span></Link>
-        <JoinLink className="timi-header-cta" />
+        <nav className="timi-nav" aria-label="Navegação principal">
+          <a href="#video">Apresentação</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#videos">Vídeos</a>
+        </nav>
       </header>
 
       <section className="timi-hero">
@@ -30,7 +34,7 @@ export default function Home() {
             <JoinLink />
             <a className="timi-watch-link" href="#video"><Play size={16} fill="currentColor" /> Ver apresentação</a>
           </div>
-          <span className="timi-hero-note">Registo gratuito · Conhece o projeto e decide ao teu ritmo.</span>
+          <span className="timi-hero-note"><i /> Registo gratuito. Sem compromisso.</span>
         </div>
         <span className="timi-image-note">TIMI · MOBILIDADE PARTILHADA</span>
       </section>
@@ -57,17 +61,13 @@ export default function Home() {
             allowFullScreen
           />
         </div>
-        <div className="timi-video-action">
-          <span>JÁ CONSEGUES IMAGINAR-TE NESTE PROJETO?</span>
-          <JoinLink />
-        </div>
       </section>
 
-      <section className="timi-how">
+      <section className="timi-how" id="como-funciona">
         <div className="timi-section-heading">
           <span>COMEÇA POR AQUI</span>
           <h2>Conhecer é o primeiro passo.</h2>
-          <p>Uma forma simples de descobrires o que a TIMI tem para apresentar.</p>
+          <p>Conhece a proposta, explora a plataforma e decide com toda a informação.</p>
         </div>
         <div className="timi-steps">
           <article className="timi-step-card">
@@ -80,7 +80,7 @@ export default function Home() {
           </article>
           <article className="timi-step-card">
             <div className="timi-step-top"><span className="timi-step-icon"><ArrowUpRight size={23} /></span><span className="timi-step-number">03 <i>/ 03</i></span></div>
-            <div className="timi-step-copy"><h3>Conhece as condições</h3><p>Consulta as opções, os custos e as regras diretamente na plataforma TIMI.</p></div>
+            <div className="timi-step-copy"><h3>Decide ao teu ritmo</h3><p>Depois de conheceres a plataforma, decides se queres avançar para a ativação.</p></div>
           </article>
         </div>
       </section>
@@ -109,7 +109,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="timi-video-testimonials" aria-labelledby="timi-video-testimonials-title">
+      <section className="timi-video-testimonials" id="videos" aria-labelledby="timi-video-testimonials-title">
         <div className="timi-testimonials-heading">
           <span>CONHECE MELHOR A TIMI</span>
           <h2 id="timi-video-testimonials-title">Vídeos para descobrir <em>o projeto.</em></h2>
@@ -143,9 +143,9 @@ export default function Home() {
       <section className="timi-final">
         <span>O PRÓXIMO PASSO É TEU</span>
         <h2>O futuro está em movimento.<br /><em>Vem descobri-lo.</em></h2>
-        <p>O registo é gratuito. Entra na plataforma TIMI e conhece todos os detalhes do projeto.</p>
+        <p>Cria a tua conta gratuitamente, conhece a plataforma e decide depois se queres avançar.</p>
         <JoinLink />
-        <small>Registo gratuito, diretamente na plataforma TIMI.</small>
+        <small>O registo é gratuito. A ativação é uma decisão posterior.</small>
       </section>
 
       <footer className="timi-footer">
@@ -156,7 +156,6 @@ export default function Home() {
         <small>© {new Date().getFullYear()} · Apresentação da TIMI</small>
       </footer>
 
-      <div className="timi-mobile-cta"><JoinLink /></div>
     </main>
   );
 }
