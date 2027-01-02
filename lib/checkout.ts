@@ -1,6 +1,6 @@
 export const RESERVED_SLUGS = new Set([
   "www", "api", "admin", "app", "checkout", "login", "register",
-  " suporte", "support", "help", "mail", "ftp", "status", "billing",
+  "support", "help", "mail", "ftp", "status", "billing",
 ]);
 
 export function normalizeSlug(value: string) {
