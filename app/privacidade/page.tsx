@@ -15,7 +15,8 @@ const sections = [
   ["5. Fornecedores e alojamento", "A plataforma utiliza Supabase para autenticação, base de dados e armazenamento de fotografias, e Vercel para alojamento da aplicação. A localização, os papéis de cada fornecedor, os prazos de conservação e os mecanismos de transferência de dados devem ser confirmados e descritos em detalhe antes do lançamento comercial."],
   ["6. Conservação e direitos", "Os prazos concretos de conservação ainda têm de ser definidos. Antes do lançamento, serão publicados os meios de contacto para solicitar acesso, retificação, apagamento, limitação ou oposição ao tratamento, bem como para apresentar reclamação à Comissão Nacional de Proteção de Dados, nos termos aplicáveis."],
   ["7. Segurança", "A plataforma utiliza controlos de acesso, sessões protegidas, permissões de base de dados e limites de tentativas. Nenhum sistema pode garantir segurança absoluta."],
-  ["8. Atualizações", "Esta política será atualizada quando os dados tratados, fornecedores ou funcionalidades mudarem. A versão final e a data de entrada em vigor serão publicadas antes da abertura comercial."],
+  ["8. Serviços externos", "A página pode carregar imagens da Unsplash, tipos de letra do Google Fonts e vídeos do YouTube. Estes fornecedores podem receber dados técnicos do teu dispositivo quando o respetivo conteúdo é solicitado. Os vídeos são carregados apenas depois de selecionares a opção de reprodução. Consulta a Política de Cookies para mais informação."],
+  ["9. Atualizações", "Esta política será atualizada quando os dados tratados, fornecedores ou funcionalidades mudarem. A versão final e a data de entrada em vigor serão publicadas antes da abertura comercial."],
 ];
 
 export default function PrivacyPage() {
@@ -27,7 +28,7 @@ export default function PrivacyPage() {
       <p className="legal-lead">Documento preliminar de pré-lançamento. A identificação legal do responsável, contactos, prazos de conservação e restantes elementos obrigatórios têm de ser completados e revistos antes da abertura comercial.</p>
       {sections.map(([title,body])=><section key={title}><h2>{title}</h2><p>{body}</p></section>)}
       <p className="legal-warning">Pré-lançamento: o formulário de contacto permanece desativado até à conclusão e validação desta política.</p>
-      <Link href="/demo" className="text-link">Ver os dois modelos <span>↗</span></Link>
+      <div className="legal-related-links"><Link href="/cookies" className="text-link">Política de cookies <span>↗</span></Link><Link href="/termos" className="text-link">Condições de utilização <span>↗</span></Link></div>
     </article>
   </main>;
 }
