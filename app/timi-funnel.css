@@ -893,3 +893,257 @@
     margin-top:15px!important;
   }
 }
+
+/* Premium responsive refinement — 2027 */
+.timi-page{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.timi-page img,.timi-page iframe{max-width:100%}
+.timi-page section{scroll-margin-top:28px}
+.timi-header,.timi-hero-content,.timi-video,.timi-how,.timi-testimonials,.timi-video-testimonials,.timi-footer{
+  width:min(1200px,calc(100% - 64px));
+}
+.timi-header{height:82px}
+.timi-header-cta{min-height:44px}
+.timi-hero{
+  min-height:min(790px,calc(100svh - 82px));
+  min-height:clamp(650px,calc(100svh - 82px),850px);
+}
+.timi-hero-image{background-position:center 52%}
+.timi-hero-content{padding-block:clamp(78px,10vh,132px)}
+.timi-eyebrow,.timi-video-heading>span,.timi-section-heading>span,.timi-testimonials-heading>span,.timi-final>span{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.timi-hero h1{
+  max-width:820px;
+  font-size:clamp(3.35rem,7.2vw,7rem);
+  line-height:.96;
+  letter-spacing:clamp(-7px,-.48vw,-2.5px);
+}
+.timi-hero-content>p{max-width:510px;font-size:clamp(15px,1.35vw,18px)}
+.timi-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:30px}
+.timi-hero-actions .timi-cta{min-width:245px}
+.timi-watch-link{display:inline-flex;align-items:center;gap:9px;min-height:48px;color:#e5eee3}
+.timi-watch-link:hover{color:#c2ff72}
+.timi-hero-note{font-size:11px;letter-spacing:.15px}
+.timi-cta{min-height:58px;padding-inline:clamp(20px,2.4vw,30px);border-radius:4px}
+.timi-cta:active{transform:translateY(0) scale(.985)}
+.timi-intro-strip{
+  width:min(1120px,calc(100% - 64px));
+  min-height:88px;
+  gap:clamp(18px,4vw,58px);
+  justify-content:space-between;
+  padding:22px 0;
+}
+.timi-intro-strip>div{gap:12px}
+.timi-intro-strip svg{width:20px;height:20px;flex:none;color:#c2ff72}
+.timi-intro-strip span{font-size:9px;letter-spacing:1.35px;white-space:nowrap}
+.timi-video,.timi-how,.timi-testimonials,.timi-video-testimonials{padding-block:clamp(76px,8.5vw,112px)}
+.timi-video-heading,.timi-section-heading,.timi-testimonials-heading{max-width:760px;margin-inline:auto}
+.timi-video-heading h2,.timi-section-heading h2,.timi-testimonials-heading h2{
+  font-size:clamp(2.4rem,4.8vw,4rem);
+  line-height:1.04;
+  letter-spacing:clamp(-3.8px,-.25vw,-1.5px);
+}
+.timi-video-heading p,.timi-section-heading>p,.timi-testimonials-heading>p{
+  max-width:580px;
+  margin:12px auto 0;
+  color:#aab8ac;
+  font-size:14px;
+  line-height:1.75;
+}
+.timi-video-frame,.timi-video-embed{
+  border-radius:7px;
+  background:#020403;
+  box-shadow:0 28px 90px #0009,0 0 0 1px #c2ff7212;
+}
+.timi-video-frame iframe,.timi-video-embed iframe{display:block}
+.timi-video-action{border-radius:5px}
+.timi-video-action>span{line-height:1.6}
+.timi-steps{
+  gap:14px;
+  border:0;
+}
+.timi-steps article,.timi-steps article+article{
+  min-width:0;
+  min-height:260px;
+  padding:26px 25px;
+  border:1px solid #c2ff7228;
+  border-radius:6px;
+  overflow:hidden;
+}
+.timi-steps article:after{right:-75px;top:-85px}
+.timi-step-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.timi-step-icon{margin:0;width:46px;height:46px;border-radius:4px}
+.timi-step-number{color:#c2ff72;font:700 11px Manrope,sans-serif;letter-spacing:1px}
+.timi-step-number i{color:#758276;font-style:normal}
+.timi-step-copy{margin-top:42px}
+.timi-steps h3{font-size:clamp(16px,1.4vw,19px)}
+.timi-steps p{font-size:12px;line-height:1.8}
+.timi-testimonial-grid{gap:16px}
+.timi-testimonial-tile{min-width:0;border-radius:6px}
+.timi-testimonial-tile blockquote{font-size:clamp(11px,.95vw,13px)}
+.timi-video-testimonial-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.timi-video-placeholder{min-width:0;overflow:hidden;border-radius:6px}
+.timi-video-embed{border-radius:0;box-shadow:none}
+.timi-video-placeholder-caption{min-width:0}
+.timi-video-placeholder-caption strong{min-width:0;font-size:13px}
+.timi-video-placeholder-caption span{font-size:9px}
+.timi-final{padding:clamp(78px,9vw,120px) 24px}
+.timi-final h2{font-size:clamp(2.6rem,5.7vw,4.8rem);line-height:1.02}
+.timi-final>p{max-width:560px;margin:0 auto 27px;line-height:1.75}
+.timi-final small{display:block;margin-top:14px;color:#aab8a9;font-size:10px}
+.timi-footer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px 36px}
+.timi-footer-top{grid-column:1/-1}
+.timi-footer-disclosure{max-width:760px}
+.timi-footer>small{justify-self:end;white-space:nowrap}
+
+/* Tablet */
+@media(max-width:1024px){
+  .timi-header,.timi-hero-content,.timi-video,.timi-how,.timi-testimonials,.timi-video-testimonials,.timi-footer{
+    width:calc(100% - 48px);
+  }
+  .timi-hero{min-height:690px}
+  .timi-hero h1{max-width:700px}
+  .timi-intro-strip{width:calc(100% - 48px);gap:18px}
+  .timi-intro-strip span{font-size:8px;letter-spacing:1px}
+  .timi-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .timi-steps article,.timi-steps article+article{padding:22px 18px;min-height:250px}
+  .timi-step-copy{margin-top:32px}
+  .timi-testimonial-tile{grid-template-columns:105px minmax(0,1fr)}
+  .timi-testimonial-tile blockquote{padding:16px;font-size:11px}
+  .timi-video-testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .timi-header{width:calc(100% - 36px);height:68px}
+  .timi-header-cta{min-height:41px;padding-inline:13px;font-size:10px}
+  .timi-hero{
+    min-height:0;
+    min-height:max(650px,calc(100svh - 68px));
+    align-items:flex-end;
+  }
+  .timi-hero-image{background-position:62% 25%;transform:none}
+  .timi-hero-content{
+    width:calc(100% - 40px);
+    padding:clamp(210px,42svh,310px) 0 52px;
+  }
+  .timi-hero h1{
+    max-width:11ch;
+    font-size:clamp(43px,11.4vw,66px);
+    line-height:.99;
+    letter-spacing:-3.2px;
+    margin:17px 0 15px;
+  }
+  .timi-hero-content>p{max-width:35ch;font-size:14px;line-height:1.7}
+  .timi-hero-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:22px}
+  .timi-hero-actions .timi-cta{width:100%;min-width:0}
+  .timi-watch-link{justify-content:center;min-height:42px}
+  .timi-hero-note{font-size:9px;line-height:1.6;margin-top:12px!important}
+  .timi-image-note{top:13px;right:13px;bottom:auto;font-size:7px}
+  .timi-intro-strip{
+    width:calc(100% - 40px);
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0;
+    padding:9px 0;
+  }
+  .timi-intro-strip>div{min-height:45px;gap:11px}
+  .timi-intro-strip>div+div{border-top:1px solid #c2ff7218}
+  .timi-intro-strip span{font-size:9px;letter-spacing:1.2px}
+  .timi-video,.timi-how,.timi-testimonials,.timi-video-testimonials,.timi-footer{
+    width:calc(100% - 40px);
+  }
+  .timi-video,.timi-how,.timi-testimonials,.timi-video-testimonials{padding-block:68px}
+  .timi-video-heading,.timi-section-heading,.timi-testimonials-heading{text-align:left}
+  .timi-video-heading h2,.timi-section-heading h2,.timi-testimonials-heading h2{
+    font-size:clamp(34px,9vw,46px);
+    line-height:1.04;
+    letter-spacing:-2.2px;
+    margin:12px 0 10px;
+  }
+  .timi-video-heading p,.timi-section-heading>p,.timi-testimonials-heading>p{
+    margin:0;
+    font-size:12px;
+    line-height:1.7;
+  }
+  .timi-video-frame{border-radius:5px}
+  .timi-video-action{display:flex;flex-direction:column;align-items:stretch;padding:16px;gap:12px;margin-top:14px}
+  .timi-video-action>span{font-size:8px}
+  .timi-video-action .timi-cta{width:100%;min-height:49px}
+  .timi-steps{grid-template-columns:1fr;gap:10px}
+  .timi-steps article,.timi-steps article+article{
+    min-height:0;
+    padding:19px;
+  }
+  .timi-step-copy{margin-top:22px}
+  .timi-steps p{max-width:38ch}
+  .timi-testimonials-heading{margin-bottom:23px}
+  .timi-testimonial-grid{grid-template-columns:1fr;gap:11px}
+  .timi-testimonial-tile{
+    grid-template-columns:104px minmax(0,1fr);
+    min-height:170px;
+    max-height:none;
+  }
+  .timi-testimonial-tile .timi-testimonial-person{min-height:170px;max-height:none}
+  .timi-testimonial-tile blockquote{padding:16px 14px;font-size:11px;line-height:1.65}
+  .timi-video-testimonial-grid{grid-template-columns:1fr;gap:14px}
+  .timi-video-placeholder-caption{min-height:52px;padding:12px}
+  .timi-video-placeholder-caption strong{font-size:12px}
+  .timi-final{padding:72px 20px 78px}
+  .timi-final h2{font-size:clamp(35px,9.5vw,48px);letter-spacing:-2.4px}
+  .timi-final>p{font-size:12px;line-height:1.7}
+  .timi-final>.timi-cta{width:100%}
+  .timi-footer{
+    display:block;
+    padding:25px 0 100px;
+  }
+  .timi-footer-top{padding-bottom:18px}
+  .timi-footer-disclosure{margin:15px 0 10px!important;font-size:9px!important;line-height:1.75}
+  .timi-footer>small{font-size:8px}
+  .timi-mobile-cta{
+    padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+  }
+  .timi-mobile-cta .timi-cta{min-height:48px}
+}
+@media(max-width:420px){
+  .timi-header,.timi-footer{width:calc(100% - 30px)}
+  .timi-hero-content,.timi-video,.timi-how,.timi-testimonials,.timi-video-testimonials{width:calc(100% - 32px)}
+  .timi-hero{min-height:max(620px,calc(100svh - 68px))}
+  .timi-hero-content{padding-top:clamp(205px,38svh,270px);padding-bottom:44px}
+  .timi-hero h1{font-size:clamp(41px,11.2vw,49px);letter-spacing:-2.7px}
+  .timi-testimonial-tile{grid-template-columns:88px minmax(0,1fr);min-height:166px}
+  .timi-testimonial-tile .timi-testimonial-person{min-height:166px}
+  .timi-testimonial-tile .timi-testimonial-person strong{font-size:10px}
+  .timi-testimonial-tile .timi-testimonial-person span{font-size:8px}
+  .timi-testimonial-tile blockquote{padding:13px 11px;font-size:10px}
+}
+@media(max-width:350px){
+  .timi-header-cta{font-size:9px;padding-inline:10px}
+  .timi-hero h1{font-size:39px}
+  .timi-testimonial-tile{grid-template-columns:78px minmax(0,1fr)}
+  .timi-testimonial-tile blockquote{font-size:9px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+  .timi-hero{min-height:560px}
+  .timi-hero-content{padding-top:120px;padding-bottom:38px}
+  .timi-hero h1{font-size:clamp(40px,7vw,58px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .timi-page *, .timi-page *:before, .timi-page *:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
