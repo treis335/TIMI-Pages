@@ -51,7 +51,7 @@ async function getPublicProfileSlugs(): Promise<string[]> {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "https://timipages.pt";
-  const staticPages = ["", "/demo", "/preview", "/privacidade", "/termos"].map((path) => ({
+  const staticPages = ["", "/demo", "/preview", "/informacao", "/privacidade", "/cookies", "/termos"].map((path) => ({
     url: new URL(path || "/", base).toString(),
     changeFrequency: path === "" ? "weekly" as const : "monthly" as const,
     priority: path === "" ? 1 : 0.5,
